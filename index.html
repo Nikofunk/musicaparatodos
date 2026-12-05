@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Música para Todos Creator · v88</title>
+<title>Música para Todos Creator · v89</title>
 <style>
 :root{--ac:#08b9e5;--bg:#0a0b0e;--p1:#111318;--p2:#171a20;--bd:#252a32;--tx:#e8edf0;--mu:#8793a0}
 *{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
@@ -772,6 +772,8 @@ h4{text-transform:none;letter-spacing:0;font-size:var(--fs2);font-weight:500;col
 #app.fixL #timeline{grid-column:2/5;grid-row:4;height:auto;min-height:0}
 #app.fixL #center{grid-column:5;grid-row:2/5;border-left:1px solid var(--bd)}
 #app.fixL #right>*{max-width:640px}
+#app.fixL #tlBar{overflow-x:auto;scrollbar-width:thin}
+#app.fixL #qaDock{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #app.fixL #tlBar .lbl,#app.fixL #tlBar .tlT{display:none}
 #app.fixL #tlBar #bSplit .lbl{display:none}
 #app.fixL #guideBtn span,#app.fixL #bFocus span{display:none}
@@ -779,6 +781,52 @@ h4{text-transform:none;letter-spacing:0;font-size:var(--fs2);font-weight:500;col
 #app.fixL #center{container-type:inline-size;container-name:pv}
 @container pv (max-width:560px){#transport{gap:6px;padding:7px 8px}#transport .tpC{gap:5px}#transport #zoomBox{gap:3px}#recBtn span,#recBtn .lbl{display:none}#transport #zOut,#transport #zIn{display:none}#transport button.sec{padding:6px 8px}#timeTxt{font-size:13px!important}}
 @container pv (max-width:470px){#transport #toStart{display:none}#transport #guideBtn{display:none}}
+
+/* ═══ v89 · pulido estilo Endel / Sonos: jerarquía tipográfica clara, controles de alto uniforme, CTA en píldora.
+   Solo tamaños, pesos y espaciado; colores, íconos, estructura y funciones no cambian. ═══ */
+/* solo escritorio: el móvil conserva sus medidas táctiles ya ajustadas */
+@media(min-width:1001px){
+:root{--fs1:11px;--fs2:12px;--fs3:13px;--fs4:16px;--fs5:20px;--ib:36px;--ibr:10px;--ctl:34px;--ctl-lg:40px;--trk-cap:.12em}
+html body{font-size:var(--fs3);line-height:1.5;letter-spacing:-.003em}
+/* títulos: más grandes y livianos, con tracking negativo (como Sonos) */
+html body #selTitle,html body #libTitle{font-size:var(--fs4);font-weight:600;letter-spacing:-.02em}
+html body #dlg h3,html body .mdlg h3,html body #chMk h3,html body #imgDlg h3,html body #expDlg h3,html body #useDlg h3{font-size:var(--fs5);font-weight:600;letter-spacing:-.022em;line-height:1.2}
+#projName{font-size:15px;font-weight:600;letter-spacing:-.015em}
+/* rótulos de sección: versalitas pequeñas con tracking amplio (como Endel) */
+html body h4,html body .ish{font-size:11px;font-weight:600;letter-spacing:var(--trk-cap);text-transform:uppercase;color:var(--mu)}
+/* filas de formulario: rótulo en gris liviano, valor en blanco */
+html body .row{font-size:var(--fs2);margin:9px 0}
+html body .row>label:first-child,html body .row>span:first-child{font-weight:400;color:var(--mu);letter-spacing:0}
+html body .row output{font-weight:500;color:var(--tx)}
+html body .hint{font-size:var(--fs2);line-height:1.5;color:var(--mu)}
+/* controles de alto uniforme */
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),html body select{min-height:var(--ctl);font-size:var(--fs3);padding:6px 10px;border-radius:var(--r3,10px)}
+html body button{min-height:var(--ctl);border-radius:var(--r3,10px);font-size:var(--fs3);font-weight:500;letter-spacing:-.003em;padding-left:14px;padding-right:14px}
+html body .btns button{min-height:var(--ctl)}
+html body aside .btns>button,html body aside>.btns button,html body #chEditClip,html body #chMkBtn{min-height:var(--ctl-lg);font-weight:600}
+/* botón principal en píldora (Exportar, Aplicar, Crear…) */
+html body #exportBtn,html body #mkAdd,html body #imgGo,html body #expGo,html body #syGo,html body #recGo,html body #chEditClip{border-radius:999px;padding-left:18px;padding-right:18px;font-weight:600;letter-spacing:-.006em}
+html body #top #exportBtn{min-height:38px;border-radius:999px}
+/* íconos de barra: cuadrados iguales */
+html body #top button.ic,html body #top .tbGrp button,html body #tlBar button.ic{min-height:var(--ib);min-width:var(--ib)}
+html body #tlBar button{min-height:32px;font-size:var(--fs2);padding-left:10px;padding-right:10px}
+/* pestañas del inspector y de la biblioteca */
+html body #insTabs button{min-height:40px;font-size:var(--fs3);font-weight:500;letter-spacing:-.005em}
+html body #insTabs button[aria-selected=true]{font-weight:600}
+/* barra lateral y columna Agregar: rótulos más legibles */
+html body .rb{font-size:11px;font-weight:500;letter-spacing:.01em;gap:5px}
+html body .qaD{font-size:11px;font-weight:500;letter-spacing:.01em}
+/* acordes del banco: chips de alto parejo */
+html body .chb{min-height:32px;font-size:var(--fs3);font-weight:500;border-radius:9px}
+/* transporte: tiempo más grande y claro */
+html body #timeTxt{font-size:16px;font-weight:500;letter-spacing:-.01em}html body #transport #play{min-width:44px;min-height:44px;border-radius:999px}
+/* casillas y diálogos con aire */
+html body .chk{gap:8px}
+html body #dlg .box,html body .mdlg .box,html body #chMk .box,html body #useDlg .box{border-radius:18px}
+/* botones chicos dentro de listas, clips y cabeceras de canal: conservan su tamaño compacto */
+html body .qaD,html body .qaB,html body .rb,html body .item button,html body .clip button,html body #tlLabels button,html body #tlLabels .lh button,html body .skin,html body .chv,html body .slotBtn{min-height:0}
+html body .item button{padding:4px 9px}
+}
 
 </style></head><body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><defs>
@@ -829,7 +877,7 @@ h4{text-transform:none;letter-spacing:0;font-size:var(--fs2);font-weight:500;col
 <h1>Tu música.<br><span>Tu espacio.</span></h1><p>Un estudio para crear videos verticales (9:16) u horizontales (16:9) para músicos: tablaturas, partituras, acordes e imágenes, sincronizados al milisegundo con tu video.</p><small>Para guitarristas, pianistas, bajistas, cantantes y todo músico que crea contenido.</small></div>
 <div id="projArea"><div class="phead"><h2>Mis proyectos</h2><div class="pacts"><button class="sec" id="impProj" title="Abrir un archivo .riff exportado desde Música para Todos Creator"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg>Importar proyecto</button><input type="file" id="projPicker" accept=".riff" hidden aria-label="Archivo de proyecto .riff"><button id="newProj"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Nuevo proyecto</button></div></div><div id="projGrid" role="list" aria-label="Proyectos guardados"></div><p class="hint" id="projNote"></p></div></div></section>
 <div id="app">
- <div id="top"><button class="sec" id="backProj" title="Volver a Mis proyectos" aria-label="Volver a Mis proyectos"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span class="lbl">Proyectos</span></button><div class="brand" title="Música para Todos Creator"><span class="mark">M</span><span class="bt">Música para Todos Creator</span></div><input id="projName" value="Proyecto sin título" aria-label="Nombre del proyecto" autocomplete="off"><button class="sec" id="fmtBtn" title="Cambiar el formato (9:16 o 16:9) y la plantilla de secciones"><svg class="i" aria-hidden="true"><use href="#i-ratio"/></svg><span class="t"><span class="ar">9:16</span><span class="nv"> · 1 video</span></span></button><div class="sp"></div><button class="sec" id="bFixL" type="button" aria-pressed="true" title="Vista previa fija a la derecha y línea de tiempo con su propio espacio (clic para volver al diseño clásico)"><svg class="i" aria-hidden="true"><use href="#i-layout"/></svg><span class="lbl">Diseño fijo</span></button><span id="saveState" aria-live="polite"></span><div class="tbGrp" role="group" aria-label="Historial"><button class="sec ic" id="bUndo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg><span class="lbl">Deshacer</span></button><button class="sec ic" id="bRedo" title="Rehacer (Ctrl+Shift+Z)" aria-label="Rehacer" disabled><svg class="i" aria-hidden="true"><use href="#i-redo"/></svg><span class="lbl">Rehacer</span></button></div><button class="sec" id="saveBtn" title="Guardar ahora (Ctrl+S)" aria-label="Guardar"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span class="lbl">Guardar</span></button><button class="sec" id="projExp" title="Guardar el proyecto completo (tab, videos y ajustes) en un archivo .riff" aria-label="Exportar proyecto"><svg class="i" aria-hidden="true"><use href="#i-pack"/></svg><span class="lbl">Exportar proyecto</span></button><button id="exportBtn" class="cta"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span id="exportLbl">Exportar…</span></button></div>
+ <div id="top"><button class="sec" id="backProj" title="Volver a Mis proyectos" aria-label="Volver a Mis proyectos"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span class="lbl">Proyectos</span></button><div class="brand" title="Música para Todos Creator"><span class="mark">M</span><span class="bt">Música para Todos Creator</span></div><input id="projName" value="Proyecto sin título" aria-label="Nombre del proyecto" autocomplete="off"><button class="sec" id="fmtBtn" title="Cambiar el formato (9:16 o 16:9) y la plantilla de secciones"><svg class="i" aria-hidden="true"><use href="#i-ratio"/></svg><span class="t"><span class="ar">9:16</span><span class="nv"> · 1 video</span></span></button><div class="sp"></div><button class="sec" id="bFixL" type="button" hidden aria-pressed="true" title="Vista previa fija a la derecha y línea de tiempo con su propio espacio (clic para volver al diseño clásico)"><svg class="i" aria-hidden="true"><use href="#i-layout"/></svg><span class="lbl">Diseño fijo</span></button><span id="saveState" aria-live="polite"></span><div class="tbGrp" role="group" aria-label="Historial"><button class="sec ic" id="bUndo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg><span class="lbl">Deshacer</span></button><button class="sec ic" id="bRedo" title="Rehacer (Ctrl+Shift+Z)" aria-label="Rehacer" disabled><svg class="i" aria-hidden="true"><use href="#i-redo"/></svg><span class="lbl">Rehacer</span></button></div><button class="sec" id="saveBtn" title="Guardar ahora (Ctrl+S)" aria-label="Guardar"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span class="lbl">Guardar</span></button><button class="sec" id="projExp" title="Guardar el proyecto completo (tab, videos y ajustes) en un archivo .riff" aria-label="Exportar proyecto"><svg class="i" aria-hidden="true"><use href="#i-pack"/></svg><span class="lbl">Exportar proyecto</span></button><button id="exportBtn" class="cta"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span id="exportLbl">Exportar…</span></button></div>
  <div id="main">
   <div id="rail"><div id="libTabs" role="tablist" aria-label="Biblioteca" aria-orientation="vertical"><button class="rb" role="tab" id="tabMedia" data-p="media" aria-selected="true" aria-controls="libMedia"><svg class="i" aria-hidden="true"><use href="#i-media"/></svg><span>Medios</span></button><button class="rb" role="tab" id="tabTab" data-p="tab" aria-selected="false" aria-controls="libTabP" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg><span>Tab</span></button><button class="rb" role="tab" id="tabScore" data-p="score" aria-selected="false" aria-controls="libScore" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-score"/></svg><span>Partituras</span></button><button class="rb" role="tab" id="tabChords" data-p="chords" aria-selected="false" aria-controls="libChords" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-chord"/></svg><span>Acordes</span></button><button class="rb" role="tab" id="tabText" data-p="text" aria-selected="false" aria-controls="libText" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-text"/></svg><span>Textos</span></button><button class="rb" role="tab" id="tabAudio" data-p="audio" aria-selected="false" aria-controls="libAudio" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg><span>Audio</span></button><button class="rb" role="tab" id="tabTpl" data-p="tpl" aria-selected="false" aria-controls="libTpl" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-tpl"/></svg><span>Plantillas</span></button></div><button class="rb" id="mbIns" aria-haspopup="dialog" title="Ajustes del clip seleccionado (inspector)"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg><span>Ajustes</span></button></div>
   <aside id="left" aria-label="Biblioteca"><div class="sheetHead"><span id="libTitle">Medios</span><button class="sec" data-close="left"><svg class="i sm" aria-hidden="true"><use href="#i-x"/></svg>Cerrar</button></div>
@@ -2420,7 +2468,7 @@ function loadRec(rec){
 }
 const RIFF_MAGIC='RIFFPROJ',RIFF_VER=1,fmtMB=n=>(n/1048576).toFixed(n<10485760?1:0)+' MB';
 function packProject(rec){
- const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Música para Todos Creator v88',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
+ const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Música para Todos Creator v89',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
   data:{clips:d.clips,ch:d.ch,nid:d.nid,tpl:d.tpl||null,fmt:d.fmt||'v',lv:d.lv||[],xl:d.xl||[],lm:d.lm||[],ls:d.ls||[],io:d.io||null,look:d.look||null,sk:d.sk||[],tabs:[],medias:[]}};let off=0;
  d.tabs.forEach(tb=>{const o={id:tb.id,name:tb.name,kind:tb.kind,off:0,len:0};if(tb.bytes){const u=tb.bytes instanceof Uint8Array?tb.bytes:new Uint8Array(tb.bytes);o.off=off;o.len=u.byteLength;off+=u.byteLength;parts.push(u)}head.data.tabs.push(o)});
  d.medias.forEach(m=>{if(!m.blob)return;head.data.medias.push({id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h,au:!!m.au,sc:!!m.sc,im:!!m.im,sys:m.sys||null,type:m.blob.type||'video/mp4',off,len:m.blob.size});off+=m.blob.size;parts.push(m.blob)});
@@ -3013,7 +3061,7 @@ function laneMenuPick(k){const row=LM_ROW;LM_ROW=null;laneMenu(false);
  const id=claimLane(k);if(id==null)return;const nm=laneName(id);
  if(k==='x'){addTextClip(TX.st||'titular','',t);return}
  if(k==='c'){openLib('chords');status('Canal '+nm+' listo · elige un acorde del banco y pulsa «Agregar al video»','ok');setTimeout(()=>{const e=$('#chSearch');if(e&&innerWidth>1000)e.focus()},60);return}
- if(k==='t'){status('Canal '+nm+' listo · elige el archivo Guitar Pro','ok');$('#gpPicker').click();return}
+ if(k==='t'){status('Canal '+nm+' listo · elige de dónde viene la tab','ok');pickTab();return}
  if(k==='s'){openLib('score');status('Canal '+nm+' listo · importa la partitura (imagen o PDF)','ok');return}
  if(k==='v'){pickSlot=null;status('Canal '+nm+' listo · elige el video','ok');$('#videoPicker').click();return}
  if(k==='a'){pickLane=id;status('Canal '+nm+' listo · elige el audio','ok');$('#audioPicker').click();return}
@@ -3078,7 +3126,7 @@ async function askImageUse(f){if(playing)pause();
 /* ═══ v77 · accesos rápidos en el lienzo vacío (no salen en el video) ═══ */
 const QA=[['t','music','Tab Guitar Pro','Importar un archivo Guitar Pro (.gp, .gp5, .gpx…): suena y avanza sincronizado'],['s','score','Partitura','Imagen o PDF de una partitura: avanza con un cursor a tu tempo'],
  ['c','chord','Acordes','Banco de 372 acordes con diagramas, o crea el tuyo'],['i','img','Imagen','Foto, logo o portada encima del video'],['a','wave','Audio','Pista, voz o metrónomo (MP3, WAV, M4A…)']];
-function quickAct(k){if(k==='t')$('#gpPicker').click();else if(k==='s'){openLib('score')}else if(k==='c'){openLib('chords');setTimeout(()=>{const e=$('#chSearch');if(e&&innerWidth>1000)e.focus()},60)}
+function quickAct(k){if(k==='t')pickTab();else if(k==='s'){openLib('score')}else if(k==='c'){openLib('chords');setTimeout(()=>{const e=$('#chSearch');if(e&&innerWidth>1000)e.focus()},60)}
  else if(k==='i'){pickImgLane=null;$('#imagePicker').click()}else if(k==='a'){pickLane=null;$('#audioPicker').click()}}
 function quickBar(n,sm){const w=document.createElement('div');w.className='qaBar tabCta'+(sm?' sm':'');w.setAttribute('role','group');w.setAttribute('aria-label','Agregar al video');
  if(FMT==='h'||n===1){w.style.top='auto';w.style.bottom='3%';w.style.transform='translate(-50%,0)';if(FMT==='h')w.classList.add('wide')}else{w.style.top=(n===2?50:33.4)+'%';w.classList.add('sm')}const h=document.createElement('span');h.className='qaT';h.textContent='Agregar al video';w.appendChild(h);
@@ -3592,6 +3640,17 @@ async function pickScore(){if(playing)pause();if($('#libScore').hidden)openLib('
   {k:'img',ic:'img',t:'Desde una imagen',d:'PNG o JPG de una o varias páginas, en orden.'},
   {k:'pdf',ic:'pdf',t:'Desde un PDF',d:'Eliges las páginas y se detectan los pentagramas.'}]);
  if(k==='img')$('#scPicker').click();else if(k==='pdf'){PDFUI.mode='s';$('#pdfPicker').click()}}
+/* v89 · «Tab»: elegir el origen (Guitar Pro, PDF o imagen) antes de abrir el archivo */
+async function pickTab(){if(playing)pause();
+ const k=await askChoice(T('Agregar tablatura'),T('¿De dónde viene tu tab?'),[
+  {k:'gp',ic:'music',t:T('Archivo Guitar Pro'),d:T('.gp, .gp3, .gp4, .gp5, .gpx, .gp7: suena y avanza con el video.')},
+  {k:'pdf',ic:'pdf',t:T('Desde un PDF'),d:T('Eliges las páginas y se leen los números de la tab.')},
+  {k:'img',ic:'img',t:T('Desde una imagen'),d:T('Captura o foto de una tab (texto o dibujada por Guitar Pro, Songsterr…).')}]);
+ if(k==='gp')$('#gpPicker').click();else if(k==='pdf'){PDFUI.mode='t';$('#pdfPicker').click()}else if(k==='img')openImgDlg()}
+Object.assign(I18N_EN,{'Agregar tablatura':'Add tab','¿De dónde viene tu tab?':'Where does your tab come from?','Archivo Guitar Pro':'Guitar Pro file',
+ '.gp, .gp3, .gp4, .gp5, .gpx, .gp7: suena y avanza con el video.':'.gp, .gp3, .gp4, .gp5, .gpx, .gp7: plays and scrolls with the video.',
+ 'Desde un PDF':'From a PDF','Eliges las páginas y se leen los números de la tab.':'Pick the pages and the tab numbers are read.',
+ 'Desde una imagen':'From an image','Captura o foto de una tab (texto o dibujada por Guitar Pro, Songsterr…).':'Screenshot or photo of a tab (text or drawn by Guitar Pro, Songsterr…).'});
 function scFiles(fs){fs=[...(fs||[])];const p=fs.find(f=>/\.pdf$/i.test(f.name||'')||f.type==='application/pdf');if(p)return openPdf(p,'s');scLoad(fs)}
 buildDock();{let qaC=null;const ro=new ResizeObserver(()=>{qaFit();const c=$('#qaDock').className;if(c!==qaC){qaC=c;applyView()}});ro.observe($('#stageWrap'))}
 
@@ -4500,18 +4559,22 @@ Object.assign(I18N_EN,{
 
 /* ═══ v88 · diseño fijo: la vista previa 9:16 ocupa una columna fija a la derecha (todo el alto)
    y la línea de tiempo tiene su propio espacio abajo a la izquierda; ya no compiten por el alto ═══ */
-const FIXL={on:LS.get('riff-fixl')!=='0',thF:null,thC:null};
-function fixOk(){return FIXL.on&&FMT==='v'&&!focusOn&&innerWidth>=1180&&innerHeight>=600&&innerWidth/innerHeight>=1.25}
+const FIXL={on:true,thF:null,thC:null};/* v89: siempre activo en escritorio, ya no es una opción */
+/* se decide con el tamaño real de la ventana o del visor que contiene la app (iframe del artefacto incluido) */
+function fixFits(){const w=document.documentElement.clientWidth||innerWidth,h=document.documentElement.clientHeight||innerHeight;return w>1000&&h>=320}
+function fixOk(){return FMT==='v'&&!focusOn&&fixFits()}
 function fixApply(){const a=$('#app');if(!a)return;const on=fixOk(),was=a.classList.contains('fixL');a.classList.toggle('fixL',on);
- const b=$('#bFixL');if(b){b.hidden=!(FMT==='v'&&innerWidth>=1180&&innerWidth/innerHeight>=1.25);b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on)}
+ const b=$('#bFixL');if(b){b.hidden=true;b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on)}
  /* cada diseño recuerda su propio alto de línea de tiempo */
- if(!on){if(was){FIXL.thF=lay.th;if(FIXL.thC!=null)lay.th=FIXL.thC;root.style.setProperty('--th',lay.th+'px')}return}
+ if(!on){const d=$('#qaDock');if(d)d.style.maxHeight='';if(was){FIXL.thF=lay.th;if(FIXL.thC!=null)lay.th=FIXL.thC;root.style.setProperty('--th',lay.th+'px')}return}
  const top=$('#top').offsetHeight||50,av=innerHeight-top;
  if(!was){FIXL.thC=lay.th;lay.th=FIXL.thF!=null?FIXL.thF:Math.max(lay.th,Math.round(av*.46))}
  lay.th=clamp(lay.th,150,av-230);root.style.setProperty('--th',lay.th+'px');
  /* ancho de la columna: lo que pide un lienzo 9:16 a todo el alto, más el dock «Agregar» y márgenes */
  const tp=$('#transport').offsetHeight||56,dk=($('#qaDock').offsetWidth||80)+18,hh=av-tp-30,pw=clamp(Math.round(hh*9/16)+dk+30,380,Math.round(innerWidth*.44));
- root.style.setProperty('--pw',pw+'px')}
+ root.style.setProperty('--pw',pw+'px');
+ /* el dock «Agregar» nunca pasa del alto del área del lienzo (si no cabe, se desplaza) */
+ requestAnimationFrame(()=>{const d=$('#qaDock'),w=$('#stageWrap');if(d&&w&&$('#app').classList.contains('fixL'))d.style.maxHeight=Math.max(120,w.clientHeight-20)+'px'})}
 var _applyLayout88=applyLayout;
 applyLayout=function(){_applyLayout88();fixApply()};
 var _fmtBtnUi88=typeof fmtBtnUi==='function'?fmtBtnUi:null;
