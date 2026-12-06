@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Música para Todos Creator · v92</title>
+<title>Música para Todos Creator · v93</title>
 <style>
 :root{--ac:#08b9e5;--bg:#0a0b0e;--p1:#111318;--p2:#171a20;--bd:#252a32;--tx:#e8edf0;--mu:#8793a0}
 *{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
@@ -906,6 +906,40 @@ html body .item button{padding:4px 9px}
 html body #app #tlBar #bASync .lbl{display:inline!important;font-weight:600}
 /* móvil: la barra de íconos se desplaza de lado si no caben (Proyecto suma un botón) */
 @media(max-width:1000px){#rail{overflow-x:auto!important;overflow-y:hidden;scrollbar-width:none}#rail::-webkit-scrollbar{display:none}#libTabs{flex:none!important}#rail .rb{flex:0 0 66px!important;width:66px!important;min-width:66px!important;padding:6px 4px 5px!important}#mbIns{flex:0 0 66px!important}}
+
+/* ═══ v93 ═══ */
+/* inspector en pantalla dividida: Ajustes (y Animación) a la izquierda, Estilo a la derecha, a la vez y cada uno con su desplazamiento */
+#right{container-type:inline-size;container-name:insp}
+#insSplit{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"aj es" "an es";column-gap:0}
+#insSplit>#insPAj{grid-area:aj;overflow:auto;min-height:0;border-right:1px solid var(--bd2,var(--bd))}
+#insSplit>#insPEs{grid-area:es;overflow:auto;min-height:0}
+#insSplit>#insPAn{grid-area:an;overflow:auto;min-height:0;border-right:1px solid var(--bd2,var(--bd))}
+#insSplit>#insPAj:only-child,#insSplit.one>#insPAj{border-right:0}
+#insSplit.one{grid-template-columns:minmax(0,1fr);grid-template-areas:"aj" "an"}
+#insSplit.noAn{grid-template-rows:minmax(0,1fr) 0}
+#insSplit.noAn>#insPAj{grid-row:1/3}
+@media(min-width:1001px){#right{overflow:hidden!important}#right .insP{flex:none}}
+#insSplit .insP .insSec{margin:0 -16px!important}
+#insSplit .insP+.insP .insSec{margin-top:0!important}
+#right.nosel .insSec{display:none!important}#right:not(.nosel) #insSplit .insP{padding-top:0}
+#insSplit .accB{cursor:default}#insSplit .accB .i{display:none}
+#insSplit .insP.col>:not(.insSec){display:revert!important}
+#insSplit .insP .insSec{position:sticky;top:0;z-index:2}
+/* en un inspector angosto (o en el celular) vuelven a ir una debajo de la otra */
+@container insp (max-width:520px){#insSplit{display:block;overflow:auto}#insSplit>.insP{overflow:visible!important;border-right:0!important}#insSplit .insP .insSec{position:static}}
+@media(max-width:1000px){#insSplit{display:block;overflow:visible}#insSplit>.insP{overflow:visible!important;border-right:0!important}}
+#insSplit .skGrid,#insSplit .vfGrid{grid-template-columns:repeat(auto-fill,minmax(68px,1fr))}
+/* marcadores warp en el clip de partitura */
+#tlInner .clip .wmk{position:absolute;top:-1px;bottom:-1px;width:12px;margin-left:-6px;z-index:3;cursor:ew-resize;touch-action:none}
+#tlInner .clip .wmk::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:2px;background:#ffd54a;box-shadow:0 0 0 1px #0007}
+#tlInner .clip .wmk::after{content:"";position:absolute;left:1px;top:0;border:5px solid transparent;border-top:6px solid #ffd54a}
+#tlInner .clip .wmk:hover::before,#tlInner .clip .wmk.drag::before{width:3px;left:4.5px;background:#fff1a8}
+#tlInner .clip .wsg{position:absolute;top:2px;font:600 10px/1 var(--sans,system-ui);color:#ffe58a;pointer-events:none;transform:translateX(-50%);text-shadow:0 1px 2px #000;white-space:nowrap}
+.wmBtns{flex-wrap:wrap}
+/* clips rectos y sin marcas de color en los bordes (los bordes siguen sirviendo para recortar o estirar: el cursor cambia) */
+html body #tlInner .clip{border-radius:0!important}
+html body #tlInner .clip .hl,html body #tlInner .clip .hr,html body #tlInner.stretch .clip .hl,html body #tlInner.stretch .clip .hr{background:transparent!important;width:8px}
+html body #tlInner .clip.sel{outline-offset:0}
 </style></head><body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
@@ -1049,11 +1083,12 @@ html body #app #tlBar #bASync .lbl{display:inline!important;font-weight:600}
     <div class="row two"><span>Mostrar</span><label class="chk"><input id="showInfo" type="checkbox">Sección, tempo y capo</label></div>
    </div>
    <div id="insScore" hidden>
-    <div class="row two"><label for="sBpm">Tempo (BPM)</label><input id="sBpm" type="number" min="30" max="260" step="1"></div>
+    <div class="row two"><label for="sBpm">Tempo (BPM)</label><input id="sBpm" type="number" min="10" max="260" step="1"></div>
     <div class="row two"><label for="sBars">Compases por sistema</label><input id="sBars" type="number" min="1" max="16" step="1"></div>
     <div class="row two"><label for="sBeats">Tiempos por compás</label><select id="sBeats"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="6">6</option></select></div>
     <div class="row"><label for="sZoom">Tamaño</label><input id="sZoom" type="range" min="50" max="200" step="5" value="100"><output id="sZoomO" for="sZoom">100%</output></div>
     <p class="hint">No suena: solo avanza a este tempo. La duración del clip se ajusta al cambiar tempo o compases.</p>
+    <h4 class="ish">Marcadores (warp)</h4><div class="btns wmBtns"><button class="sec" id="wmSys">Uno en cada sistema</button><button class="sec" id="wmCur">Uno en el cursor</button><button class="sec" id="wmClr" disabled>Quitar marcadores</button></div><p class="hint" id="wmHint">Pon marcadores y arrástralos en la línea de tiempo: cada parte se estira o se encoge para caer donde tú quieras, como el warp de Ableton. Doble clic en un marcador lo quita.</p>
    </div>
    <div id="insChord" hidden>
     <p id="chInsName"></p>
@@ -1062,7 +1097,7 @@ html body #app #tlBar #bASync .lbl{display:inline!important;font-weight:600}
    </div>
    <div id="insTime" hidden>
     <div class="row two"><label for="cStart">Inicio (s)</label><input id="cStart" type="number" step="0.05" min="0"></div>
-    <div class="row two"><label for="cDur">Duración (s)</label><input id="cDur" type="number" step="0.05" min="0.2"></div><div id="insSpeed" hidden><h4 class="ish">Velocidad</h4><div class="row two"><label for="cSp">Velocidad (%)</label><span class="spRow"><input id="cSp" type="number" min="25" max="400" step="1" value="100"><output id="cSpO" for="cSp">100 %</output></span></div><div class="btns"><button class="sec" id="cSpFit"><svg class="i" aria-hidden="true"><use href="#i-stretch"/></svg>Igualar con el video</button><button class="sec" id="cSp1">100 %</button></div><p class="hint">Más de 100 % = más rápido y más corto. También puedes activar <b>Estirar</b> en la línea de tiempo (R) y arrastrar el borde del clip.</p></div>
+    <div class="row two"><label for="cDur">Duración (s)</label><input id="cDur" type="number" step="0.05" min="0.2"></div><div id="insSpeed" hidden><h4 class="ish">Velocidad</h4><div class="row two"><label for="cSp">Velocidad (%)</label><span class="spRow"><input id="cSp" type="number" min="10" max="400" step="1" value="100"><output id="cSpO" for="cSp">100 %</output></span></div><div class="btns"><button class="sec" id="cSpFit"><svg class="i" aria-hidden="true"><use href="#i-stretch"/></svg>Igualar con el video</button><button class="sec" id="cSp1">100 %</button></div><p class="hint">Más de 100 % = más rápido y más corto. También puedes activar <b>Estirar</b> en la línea de tiempo (R) y arrastrar el borde del clip.</p></div>
     <div id="insAudio"><div class="row two"><span>Audio</span><label class="chk"><input id="cMute" type="checkbox">Silenciar este clip</label></div>
     <div class="row"><label for="cVol">Volumen</label><input id="cVol" type="range" min="0" max="100" value="100"><output id="cVolO" for="cVol">100%</output></div><div class="btns"><button class="sec" id="cASync" type="button" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg><span>Sync: alinear los demás con este clip…</span></button></div><p class="hint">Alinea con este clip las otras tomas y el audio externo comparando su sonido. Sirve una palmada o el primer acorde al grabar.</p></div>
    </div>
@@ -2549,7 +2584,7 @@ function loadRec(rec){
 }
 const RIFF_MAGIC='RIFFPROJ',RIFF_VER=1,fmtMB=n=>(n/1048576).toFixed(n<10485760?1:0)+' MB';
 function packProject(rec){
- const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Música para Todos Creator v92',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
+ const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Música para Todos Creator v93',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
   data:{clips:d.clips,ch:d.ch,nid:d.nid,tpl:d.tpl||null,fmt:d.fmt||'v',lv:d.lv||[],xl:d.xl||[],lm:d.lm||[],ls:d.ls||[],io:d.io||null,look:d.look||null,sk:d.sk||[],tabs:[],medias:[]}};let off=0;
  d.tabs.forEach(tb=>{const o={id:tb.id,name:tb.name,kind:tb.kind,off:0,len:0};if(tb.bytes){const u=tb.bytes instanceof Uint8Array?tb.bytes:new Uint8Array(tb.bytes);o.off=off;o.len=u.byteLength;off+=u.byteLength;parts.push(u)}head.data.tabs.push(o)});
  d.medias.forEach(m=>{if(!m.blob)return;head.data.medias.push({id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h,au:!!m.au,sc:!!m.sc,im:!!m.im,sys:m.sys||null,type:m.blob.type||'video/mp4',off,len:m.blob.size});off+=m.blob.size;parts.push(m.blob)});
@@ -3083,7 +3118,7 @@ function SP(c){return c&&c.sp>0?c.sp:1}
 function srcT(c,tm){return(c.in||0)+(tm-c.start)*SP(c)}
 function canSt(c){return !!c&&(c.kind==='t'||c.kind==='v'||c.kind==='a'||c.kind==='s')}
 function NOAUD(c){return c.kind==='x'||c.kind==='s'||c.kind==='i'}
-var SP_MIN=.25,SP_MAX=4;
+var SP_MIN=.1,SP_MAX=4;
 function srcLenOf(c){if(c.kind==='s')return scTotal(c);if(c.kind==='t'){const p=getPlan(c);return p?p.end:36e5}
  const m=c.media!=null?medias[c.media]:null;return m&&!m.im?m.dur*1000:36e5}
 const spPct=sp=>Math.round(sp*100)+' %';
@@ -4949,6 +4984,82 @@ Object.assign(I18N_EN,{'Recortar imagen':'Crop image','Recorte':'Crop','Aplicar 
 
 /* el botón de la ventana de sincronizar también dice «Sync» */
 syGoUi=function(){const g=$('#syGo');g.querySelector('span').textContent=SYD.done?T('Listo'):'Sync';$('#syNo').hidden=SYD.done};
+
+/* ═══ v93 · copiar/pegar varios clips, marcadores warp en partituras, más lento, inspector en pantalla dividida, clips rectos ═══ */
+/* ── copiar, pegar y duplicar el grupo seleccionado */
+var CLIPG=null;
+var _copySel93=copySel;copySel=function(){const g=[...grp()].map(byId).filter(Boolean);if(g.length<2){CLIPG=null;return _copySel93.apply(this,arguments)}
+ const t0=Math.min(...g.map(c=>c.start));CLIPG=g.map(c=>({o:JSON.parse(JSON.stringify({...c,el:null,gnode:null})),off:c.start-t0}));clip_=null;
+ status(g.length+' '+T('clips copiados · Ctrl+V los pega en el cursor'),'ok')};
+function pasteGroup(at){if(playing)pause();const ids=[],map={};let miss=0;
+ CLIPG.slice().sort((a,b)=>a.off-b.off).forEach(({o,off})=>{const n=JSON.parse(JSON.stringify(o));n.el=null;n.gnode=null;
+  if((n.kind==='v'||n.kind==='a'||n.kind==='i'||n.kind==='s')&&!medias[n.media]){miss++;return}
+  map[o.id]=nid;n.id=nid++;n.start=Math.round(at+off);if(n.kind==='v'||n.kind==='a')n.el=makeEl(medias[n.media]);
+  const fr=!clips.some(x=>x.lane===o.lane&&x.start<n.start+n.dur&&cEnd(x)>n.start)&&LANES(n.kind).includes(o.lane);n.lane=fr?o.lane:freeLane(n.kind,n.start,n.dur);clips.push(n);ids.push(n.id)});
+ clips.forEach(c=>{if(c.fz&&ids.includes(c.id)&&map[c.fzOf])c.fzOf=map[c.fzOf]});
+ selectIds(ids);syncVideos();drawLib();status(ids.length+' '+T('clips pegados')+(miss?' · '+miss+' '+T('sin su archivo original'):''),'ok');return ids}
+var _pasteClip93=pasteClip;pasteClip=function(){if(!CLIPG)return _pasteClip93.apply(this,arguments);return pasteGroup(Math.round(t))};
+var _dupSel93=dupSel;dupSel=function(){const g=[...grp()].map(byId).filter(Boolean);if(g.length<2)return _dupSel93.apply(this,arguments);
+ const keep=CLIPG,keepC=clip_,t0=Math.min(...g.map(c=>c.start)),e=Math.max(...g.map(cEnd));CLIPG=g.map(c=>({o:JSON.parse(JSON.stringify({...c,el:null,gnode:null})),off:c.start-t0}));
+ const ids=pasteGroup(e);CLIPG=keep;clip_=keepC;status(ids.length+' '+T('clips duplicados'),'ok')};
+
+/* ── más lento: velocidad desde 10 % y tempo de partitura desde 10 BPM */
+SP_MIN=.1;
+sOn('sBpm',(c,e)=>{const v=+e.value;if(v>=10&&v<=260){c.bpm=v;scFix(c)}});
+/* las partituras y tabs de imagen se estiran al arrastrar su borde (más largo = más lento); con Alt se recortan */
+tlI.addEventListener('pointerdown',e=>{if(dc&&dc.c&&dc.c.kind==='s'&&!dc.c.fz&&dc.mode!=='M')dc.st=STRETCH||!e.altKey});
+
+/* ── marcadores warp: c.wm=[{f,s}] · f = posición en el clip (0 a 1), s = punto de la partitura (ms del original).
+   Entre marcadores la partitura avanza en línea recta: mover un marcador estira una parte y encoge la otra */
+function wmEnds(c){const a=c.in||0;return[a,a+c.dur*SP(c)]}
+function wmPts(c){const[a,b]=wmEnds(c),P=[{f:0,s:a}];(c.wm||[]).filter(m=>m.s>a+1&&m.s<b-1&&m.f>0&&m.f<1).sort((x,y)=>x.s-y.s).forEach(m=>{if(m.f>P[P.length-1].f)P.push(m)});P.push({f:1,s:b});return P}
+function wmS(c,f){const P=wmPts(c);f=clamp(f,0,1);for(let i=1;i<P.length;i++)if(f<=P[i].f){const A=P[i-1],B=P[i];return A.s+(B.s-A.s)*((f-A.f)/Math.max(1e-9,B.f-A.f))}return P[P.length-1].s}
+function wmF(c,s){const P=wmPts(c);for(let i=1;i<P.length;i++)if(s<=P[i].s){const A=P[i-1],B=P[i];return A.f+(B.f-A.f)*((s-A.s)/Math.max(1e-9,B.s-A.s))}return 1}
+var _srcT93=srcT;srcT=function(c,tm){if(c&&c.kind==='s'&&!c.fz&&c.wm&&c.wm.length&&c.dur>0)return wmS(c,(tm-c.start)/c.dur);return _srcT93(c,tm)};
+function wmTidy(c){if(!c.wm)return;const[a,b]=wmEnds(c);c.wm=c.wm.filter(m=>m.s>a+1&&m.s<b-1&&m.f>.001&&m.f<.999).sort((x,y)=>x.s-y.s);if(!c.wm.length)delete c.wm}
+function wmAddSys(c){if(!c||c.kind!=='s')return;const sd=scSysMs(c),[a,b]=wmEnds(c),add=[];for(let i=1;i<c.sys.length;i++){const s=i*sd;if(s>a+1&&s<b-1&&!(c.wm||[]).some(m=>Math.abs(m.s-s)<2))add.push({f:wmF(c,s),s})}
+ if(!add.length)return status(T('No hay más sistemas dentro de este clip'),'err');c.wm=(c.wm||[]).concat(add);wmTidy(c);renderTL();syncInspector();status(add.length+' '+T('marcadores puestos · arrástralos en la línea de tiempo para estirar cada parte'),'ok')}
+function wmAddCur(c){if(!c||c.kind!=='s')return;if(t<=c.start+50||t>=cEnd(c)-50)return status(T('Pon el cursor dentro del clip para agregar un marcador ahí'),'err');
+ const f=(t-c.start)/c.dur,s=srcT(c,t);c.wm=(c.wm||[]).concat([{f,s}]);wmTidy(c);renderTL();syncInspector();status(T('Marcador agregado en el cursor'),'ok')}
+$('#wmSys').onclick=()=>wmAddSys(selClip());$('#wmCur').onclick=()=>wmAddCur(selClip());$('#wmClr').onclick=()=>{const c=selClip();if(c&&c.wm){delete c.wm;renderTL();syncInspector();status(T('Marcadores quitados: la partitura vuelve a avanzar pareja'),'ok')}};
+var WD=null,WT={k:null,t:0};
+tlI.addEventListener('pointerdown',e=>{const mk=e.target.closest&&e.target.closest('.wmk');if(!mk||e.button)return;e.stopPropagation();e.preventDefault();
+ const el=mk.closest('.clip'),c=byId(+el.dataset.id),i=+mk.dataset.i;if(!c||!c.wm||!c.wm[i])return;if(playing)pause();const n=performance.now(),k=c.id+':'+i;
+ if(WT.k===k&&n-WT.t<450){WT={k:null,t:0};c.wm.splice(i,1);wmTidy(c);renderTL();syncInspector();status(T('Marcador quitado'),'ok');return}WT={k,t:n};
+ if(sel!==c.id)select(c.id);WD={c,i,r:el.getBoundingClientRect(),s:c.wm[i].s};mk.classList.add('drag')},true);
+addEventListener('pointermove',e=>{if(!WD)return;const c=WD.c,P=wmPts(c),j=P.findIndex(p=>p.s===WD.s);if(j<1)return;
+ const f=clamp((e.clientX-WD.r.left)/WD.r.width,P[j-1].f+.004,P[j+1].f-.004),m=c.wm.find(x=>x.s===WD.s);if(m){m.f=f;renderTL();try{rsInv()}catch(x){}
+  const k=document.querySelector('.clip[data-id="'+c.id+'"] .wmk[data-s="'+WD.s+'"]');if(k)k.classList.add('drag')}});
+addEventListener('pointerup',()=>{if(WD){WD=null;syncInspector()}});
+function wmPaint(){tlI.querySelectorAll('.clip.s').forEach(d=>{const c=byId(+d.dataset.id);if(!c||c.fz||!c.wm||!c.wm.length)return;const P=wmPts(c);
+ c.wm.forEach((m,i)=>{if(!P.includes(m))return;const k=document.createElement('i');k.className='wmk';k.dataset.i=i;k.dataset.s=m.s;k.style.left=(m.f*100)+'%';
+  const j=P.indexOf(m),sp=(P[j].s-P[j-1].s)/Math.max(1,(P[j].f-P[j-1].f)*c.dur);k.title=T('Marcador: arrástralo para estirar la parte anterior y la siguiente · doble clic lo quita');d.appendChild(k)});
+ for(let j=1;j<P.length;j++){const w=(P[j].f-P[j-1].f)*c.dur,sp=(P[j].s-P[j-1].s)/Math.max(1,w);if(Math.abs(sp-1)<.02)continue;const g=document.createElement('span');g.className='wsg';g.style.left=((P[j].f+P[j-1].f)/2*100)+'%';g.textContent=Math.round(sp*100)+'%';d.appendChild(g)}})}
+function wmIns(c){const b=$('#wmClr');if(!b)return;b.disabled=!(c&&c.wm&&c.wm.length);$('#wmHint').textContent=c&&c.wm&&c.wm.length?c.wm.length+' '+T('marcadores · arrástralos en la línea de tiempo; doble clic en uno lo quita. El % de cada parte es su velocidad.'):T('Pon marcadores y arrástralos en la línea de tiempo: cada parte se estira o se encoge para caer donde tú quieras, como el warp de Ableton. Doble clic en un marcador lo quita.')}
+/* dividir una partitura con marcadores: cada mitad se lleva los suyos */
+var _splitSel93=splitSel;splitSel=function(){const c=selClip();if(!(c&&c.kind==='s'&&!c.fz&&c.wm&&c.wm.length&&t>c.start&&t<cEnd(c)))return _splitSel93.apply(this,arguments);
+ const ss=srcT(c,t),f0=(t-c.start)/c.dur,end=wmEnds(c)[1],wm=c.wm.map(m=>({...m})),r=_splitSel93.apply(this,arguments),n=selClip();if(!n||n===c)return r;
+ c.wm=wm.filter(m=>m.f<f0).map(m=>({f:m.f/f0,s:m.s}));c.sp=(ss-(c.in||0))/c.dur;n.in=ss;n.wm=wm.filter(m=>m.f>f0).map(m=>({f:(m.f-f0)/(1-f0),s:m.s}));n.sp=(end-ss)/n.dur;
+ [c,n].forEach(x=>{if(Math.abs(x.sp-1)<.004)delete x.sp;wmTidy(x)});renderTL();syncInspector();return r};
+
+/* ── inspector en pantalla dividida: Ajustes | Estilo a la vez (sin pestañas, sin acordeón) */
+(()=>{const R=$('#right'),box=document.createElement('div');box.id='insSplit';const aj=$('#insPAj');aj.parentNode.insertBefore(box,aj);['insPAj','insPEs','insPAn'].forEach(id=>box.appendChild($('#'+id)));
+ document.querySelectorAll('#right .accB').forEach(b=>{b.onclick=null;b.removeAttribute('aria-expanded');b.tabIndex=-1;b.setAttribute('role','presentation')});
+ ['insPAj','insPEs','insPAn'].forEach(id=>$('#'+id).classList.remove('col'))})();
+accUi=function(){};
+var _insTabSet93=insTabSet;insTabSet=function(){const r=_insTabSet93.apply(this,arguments);const b=$('#insSplit');if(b){const none=$('#insTabs').hidden;b.classList.toggle('one',$('#insPEs').hidden);b.classList.toggle('noAn',$('#insPAn').hidden);$('#right').classList.toggle('nosel',none)}return r};
+var _syncInspector93=syncInspector;syncInspector=function(){const r=_syncInspector93.apply(this,arguments);try{wmIns(selClip())}catch(e){}return r};
+var _renderTL93=renderTL;renderTL=function(){const r=_renderTL93.apply(this,arguments);try{wmPaint()}catch(e){console.error(e)}return r};
+try{insTabSet(INSP)}catch(e){}
+
+Object.assign(I18N_EN,{'clips copiados · Ctrl+V los pega en el cursor':'clips copied · Ctrl+V pastes them at the cursor','clips pegados':'clips pasted','sin su archivo original':'without their original file','clips duplicados':'clips duplicated',
+ 'No hay más sistemas dentro de este clip':'There are no more systems inside this clip','marcadores puestos · arrástralos en la línea de tiempo para estirar cada parte':'markers placed · drag them on the timeline to stretch each part',
+ 'Pon el cursor dentro del clip para agregar un marcador ahí':'Put the cursor inside the clip to add a marker there','Marcador agregado en el cursor':'Marker added at the cursor',
+ 'Marcadores quitados: la partitura vuelve a avanzar pareja':'Markers removed: the sheet music scrolls evenly again','Marcador quitado':'Marker removed',
+ 'Marcador: arrástralo para estirar la parte anterior y la siguiente · doble clic lo quita':'Marker: drag it to stretch the part before and after · double-click removes it',
+ 'marcadores · arrástralos en la línea de tiempo; doble clic en uno lo quita. El % de cada parte es su velocidad.':'markers · drag them on the timeline; double-click one to remove it. The % of each part is its speed.',
+ 'Pon marcadores y arrástralos en la línea de tiempo: cada parte se estira o se encoge para caer donde tú quieras, como el warp de Ableton. Doble clic en un marcador lo quita.':'Add markers and drag them on the timeline: each part stretches or shrinks to land where you want, like Ableton warp. Double-click a marker to remove it.',
+ 'Marcadores (warp)':'Markers (warp)','Uno en cada sistema':'One on each system','Uno en el cursor':'One at the cursor','Quitar marcadores':'Remove markers'});
 
 i18nBoot();
 </script></body></html>
