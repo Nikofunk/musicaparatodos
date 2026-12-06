@@ -4,7 +4,7 @@ Editor web para crear videos verticales (9:16) y horizontales (16:9) para músic
 
 Sitio: https://creator.musicaparatodos.app
 
-- `index.html`: la app completa en un solo archivo (versión v89). Funciona sin servidor ni conexión a otros sitios.
+- `index.html`: la app completa en un solo archivo (versión v92). Funciona sin servidor ni conexión a otros sitios.
 - `CNAME`: dominio propio para GitHub Pages.
 
 Para publicar una versión nueva, reemplaza `index.html` por el nuevo `riff_studio_vNN.html` y sube el cambio.

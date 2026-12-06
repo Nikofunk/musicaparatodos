@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Música para Todos Creator · v89</title>
+<title>Música para Todos Creator · v92</title>
 <style>
 :root{--ac:#08b9e5;--bg:#0a0b0e;--p1:#111318;--p2:#171a20;--bd:#252a32;--tx:#e8edf0;--mu:#8793a0}
 *{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
@@ -828,6 +828,84 @@ html body .qaD,html body .qaB,html body .rb,html body .item button,html body .cl
 html body .item button{padding:4px 9px}
 }
 
+
+/* ═══ v91 ═══ */
+/* inspector: Ajustes, Estilo y Animación a la vez, cada uno con su encabezado (sin pestañas estiradas) */
+#insTabs{display:none!important}
+#right .insSec{margin:0;padding:16px 0 8px;font:600 11px/1.2 var(--sans,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+#right .insP+.insP .insSec{border-top:1px solid var(--bd2,var(--bd));margin-top:14px;padding-top:16px}
+#insTabs[hidden]~.insP .insSec{display:none}
+#insPAj[hidden]+.insP .insSec{border-top:0;margin-top:0}
+/* Estilo: sin X, Y, ancho y alto (se arrastra en el lienzo) */
+#insRect .row{display:none}
+#insFrz .ish{display:flex;align-items:center;gap:6px}#insFrz .ish .i{color:#8fd3ff}
+/* cabecera de canal: volumen propio y canal seleccionado */
+#tlLabels div.hv{position:relative;padding-bottom:11px}
+#tlLabels .lvol{-webkit-appearance:none;appearance:none;position:absolute;left:8px;right:auto;width:calc(100% - 16px);bottom:1px;height:12px;margin:0;padding:0;background:transparent;cursor:pointer;--v:66.7%}
+#tlLabels .lvol:focus-visible{outline:2px solid var(--ac);outline-offset:0;border-radius:4px}
+#tlLabels .lvol::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--kch,var(--ac)) var(--v),var(--p3,#3a3530) var(--v))}
+#tlLabels .lvol::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-4px;border-radius:50%;border:0;background:var(--tx,#fff);box-shadow:0 0 0 2px var(--bg0,#000)}
+#tlLabels .lvol::-moz-range-track{height:3px;border-radius:2px;background:var(--p3,#3a3530)}
+#tlLabels .lvol::-moz-range-progress{height:3px;border-radius:2px;background:var(--kch,var(--ac))}
+#tlLabels .lvol::-moz-range-thumb{width:11px;height:11px;border-radius:50%;border:0;background:var(--tx,#fff)}
+#tlLabels div[data-lane]{cursor:default}
+#tlLabels div.lsel{background:color-mix(in srgb,var(--ac) 16%,var(--p1,#16140f));box-shadow:inset 3px 0 0 var(--ac),inset 0 0 0 1px color-mix(in srgb,var(--ac) 55%,transparent)}
+#tlLabels div.lsel .ln{color:var(--tx)}
+.lane.lsel{background:color-mix(in srgb,var(--ac) 7%,transparent)}
+#tlLabels .lfree .ln{font-style:italic}
+/* Congelar imagen: la parte quieta, rayada en azul hielo */
+#tlInner .clip.frz{background:repeating-linear-gradient(135deg,rgba(125,205,255,.34) 0 6px,rgba(125,205,255,.16) 6px 12px);border-color:#8fd3ff;color:#e6f6ff}
+#tlInner .clip.frz .n{gap:4px}#tlInner .clip.frz .frzT{font-weight:600;color:#bfe8ff}
+/* insertar sistema por sistema */
+#scSplitRow{margin:4px 0 10px}#scSplitRow .scSplitL{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:0 0 6px}
+.scSeg{display:flex;gap:4px;padding:3px;border:1px solid var(--bd);border-radius:10px;background:var(--p0,#0e0d0c)}
+.scSeg button{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 8px;border-radius:7px;background:transparent;color:var(--tx2,var(--mu));font-weight:500;min-height:32px}
+.scSeg button[aria-checked="true"]{background:var(--p2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--ks,var(--ac))}
+#scSplitRow .hint{margin:6px 0 0}
+
+/* ═══ v92 ═══ */
+/* panel Tab: cuadrícula de botones parejos */
+.tTiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.tTiles .tTile{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;min-height:84px;padding:12px;text-align:left;border-radius:12px;white-space:normal;line-height:1.2}
+.tTiles .tTile .i{width:20px;height:20px;color:var(--kt,var(--ac));margin-bottom:4px}
+.tTiles .tTile b{font-weight:600;font-size:var(--fs3,13px);color:var(--tx)}
+.tTiles .tTile small{font-size:11px;color:var(--mu);font-weight:400}
+#tabUsed .item{cursor:pointer}#tabUsed .item .tm{margin-left:auto;font-size:11px;color:var(--mu);font-variant-numeric:tabular-nums;flex:none}
+#tabUsed .item span:first-of-type{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tabUsed .item.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--p2))}
+/* inspector en acordeón (estilo Premiere): barras con flecha, todo en un solo desplazamiento */
+@media(min-width:1001px){#right{overflow:auto}#right .insP{flex:none;overflow:visible;min-height:auto}}
+#right .insSec{padding:0!important;margin:0 -16px!important;border:0!important}
+#right .insP+.insP .insSec{margin-top:0!important}
+#insTabs:not([hidden])~.insP{padding-top:0}#insTabs:not([hidden])~.insP+.insP .insSec .accB{border-top:0}
+#right .insSec .accB{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:0 16px;border:0;border-top:1px solid var(--bd2,var(--bd));border-bottom:1px solid var(--bd2,var(--bd));border-radius:0;background:var(--p0,#0e0d0c);color:var(--tx2,var(--mu));font:600 11px/1 var(--sans,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;text-align:left;justify-content:flex-start}
+#right .insSec .accB:hover{color:var(--tx);background:var(--p2)}
+#right .insSec .accB .i{transition:transform .16s var(--ease,ease);flex:none}
+#right .insSec .accB[aria-expanded=false] .i{transform:rotate(-90deg)}
+#right .insSec+*{margin-top:12px}
+#insTabs:not([hidden])~.insP.col>:not(.insSec){display:none!important}
+#insTabs:not([hidden])~.insP.col{padding-bottom:0}
+/* selección múltiple y recuadro de selección */
+#tlInner .clip.msel{outline:2px solid var(--sel,var(--ac));outline-offset:1px}
+#tlMarq{position:absolute;z-index:30;border:1px solid var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent);border-radius:3px;pointer-events:none}
+#libProj #insProj{display:block}#libProj #insProj[hidden]{display:block!important}
+#crDlg .box{max-width:min(860px,94vw)}
+.crStage{position:relative;margin:12px auto;width:max-content;max-width:100%;user-select:none;touch-action:none;background:repeating-conic-gradient(#2a2622 0 25%,#1d1a17 0 50%) 0 0/16px 16px;border-radius:6px;overflow:hidden}
+#crImg{display:block;max-width:min(800px,88vw);max-height:58vh;pointer-events:none}
+.crDim{position:absolute;inset:0;pointer-events:none}
+#crSel{position:absolute;box-shadow:0 0 0 1.5px #fff,0 0 0 3px #0009,0 0 0 9999px rgba(0,0,0,.58);cursor:move}
+#crSel:focus-visible{outline:2px solid var(--ac)}
+#crSel::before,#crSel::after{content:"";position:absolute;inset:33.33% 0;border-top:1px solid #ffffff55;border-bottom:1px solid #ffffff55;pointer-events:none}
+#crSel::after{inset:0 33.33%;border:0;border-left:1px solid #ffffff55;border-right:1px solid #ffffff55}
+#crSel i{position:absolute;width:16px;height:16px;background:#fff;border:1.5px solid #111;border-radius:3px;box-shadow:0 1px 4px #0008;z-index:1}
+#crSel i[data-h=nw]{left:0;top:0;cursor:nwse-resize}#crSel i[data-h=ne]{right:0;top:0;cursor:nesw-resize}#crSel i[data-h=se]{right:0;bottom:0;cursor:nwse-resize}#crSel i[data-h=sw]{left:0;bottom:0;cursor:nesw-resize}
+#crSel i[data-h=n],#crSel i[data-h=s]{left:calc(50% - 12px);width:24px;height:8px;cursor:ns-resize}#crSel i[data-h=n]{top:0}#crSel i[data-h=s]{bottom:0}
+#crSel i[data-h=e],#crSel i[data-h=w]{top:calc(50% - 12px);width:8px;height:24px;cursor:ew-resize}#crSel i[data-h=e]{right:0}#crSel i[data-h=w]{left:0}
+#crDlg .acts{display:flex;gap:8px;justify-content:flex-end}
+/* el botón de sincronizar por audio siempre dice «Sync» */
+html body #app #tlBar #bASync .lbl{display:inline!important;font-weight:600}
+/* móvil: la barra de íconos se desplaza de lado si no caben (Proyecto suma un botón) */
+@media(max-width:1000px){#rail{overflow-x:auto!important;overflow-y:hidden;scrollbar-width:none}#rail::-webkit-scrollbar{display:none}#libTabs{flex:none!important}#rail .rb{flex:0 0 66px!important;width:66px!important;min-width:66px!important;padding:6px 4px 5px!important}#mbIns{flex:0 0 66px!important}}
 </style></head><body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
@@ -871,7 +949,7 @@ html body .item button{padding:4px 9px}
 <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M5 3h5v8a2 2 0 0 0 4 0V3h5v8a7 7 0 0 1-14 0z"/><path d="M5 8h5M14 8h5"/></symbol>
 <symbol id="i-tpl" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 12v9"/></symbol>
 <symbol id="i-media" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol>
-<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 9h10M7 12h10M7 15h10"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 9h10M7 12h10M7 15h10"/></symbol><symbol id="i-frz" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/><path d="M9.3 4.3 12 7l2.7-2.7M9.3 19.7 12 17l2.7 2.7M4.2 11.1l3.6 1-1 3.6M19.8 12.9l-3.6-1 1-3.6M6.8 4.7l1 3.6-3.6 1M17.2 19.3l-1-3.6 3.6-1"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol>
 <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.5-5.5L5 20"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h7"/></symbol><symbol id="i-stretch" viewBox="0 0 24 24"><path d="M4 12h16M7 8l-4 4 4 4M17 8l4 4-4 4"/><path d="M10 6v12M14 6v12" opacity=".55"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.1-.9-1.4-.9-2.4 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.5-4-8.2-9-8.2z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="7.8" r="1.2"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol></defs></svg>
 <section id="home"><div class="langSw" role="group" aria-label="Idioma · Language" translate="no"><button type="button" class="sec" data-l="es" aria-pressed="true">Español</button><button type="button" class="sec" data-l="en" aria-pressed="false">English</button></div><div class="hwrap"><div class="hero"><div class="brand"><span class="mark">M</span>Música para Todos<span class="cr">Creator</span></div>
 <h1>Tu música.<br><span>Tu espacio.</span></h1><p>Un estudio para crear videos verticales (9:16) u horizontales (16:9) para músicos: tablaturas, partituras, acordes e imágenes, sincronizados al milisegundo con tu video.</p><small>Para guitarristas, pianistas, bajistas, cantantes y todo músico que crea contenido.</small></div>
@@ -879,20 +957,30 @@ html body .item button{padding:4px 9px}
 <div id="app">
  <div id="top"><button class="sec" id="backProj" title="Volver a Mis proyectos" aria-label="Volver a Mis proyectos"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span class="lbl">Proyectos</span></button><div class="brand" title="Música para Todos Creator"><span class="mark">M</span><span class="bt">Música para Todos Creator</span></div><input id="projName" value="Proyecto sin título" aria-label="Nombre del proyecto" autocomplete="off"><button class="sec" id="fmtBtn" title="Cambiar el formato (9:16 o 16:9) y la plantilla de secciones"><svg class="i" aria-hidden="true"><use href="#i-ratio"/></svg><span class="t"><span class="ar">9:16</span><span class="nv"> · 1 video</span></span></button><div class="sp"></div><button class="sec" id="bFixL" type="button" hidden aria-pressed="true" title="Vista previa fija a la derecha y línea de tiempo con su propio espacio (clic para volver al diseño clásico)"><svg class="i" aria-hidden="true"><use href="#i-layout"/></svg><span class="lbl">Diseño fijo</span></button><span id="saveState" aria-live="polite"></span><div class="tbGrp" role="group" aria-label="Historial"><button class="sec ic" id="bUndo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg><span class="lbl">Deshacer</span></button><button class="sec ic" id="bRedo" title="Rehacer (Ctrl+Shift+Z)" aria-label="Rehacer" disabled><svg class="i" aria-hidden="true"><use href="#i-redo"/></svg><span class="lbl">Rehacer</span></button></div><button class="sec" id="saveBtn" title="Guardar ahora (Ctrl+S)" aria-label="Guardar"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span class="lbl">Guardar</span></button><button class="sec" id="projExp" title="Guardar el proyecto completo (tab, videos y ajustes) en un archivo .riff" aria-label="Exportar proyecto"><svg class="i" aria-hidden="true"><use href="#i-pack"/></svg><span class="lbl">Exportar proyecto</span></button><button id="exportBtn" class="cta"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span id="exportLbl">Exportar…</span></button></div>
  <div id="main">
-  <div id="rail"><div id="libTabs" role="tablist" aria-label="Biblioteca" aria-orientation="vertical"><button class="rb" role="tab" id="tabMedia" data-p="media" aria-selected="true" aria-controls="libMedia"><svg class="i" aria-hidden="true"><use href="#i-media"/></svg><span>Medios</span></button><button class="rb" role="tab" id="tabTab" data-p="tab" aria-selected="false" aria-controls="libTabP" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg><span>Tab</span></button><button class="rb" role="tab" id="tabScore" data-p="score" aria-selected="false" aria-controls="libScore" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-score"/></svg><span>Partituras</span></button><button class="rb" role="tab" id="tabChords" data-p="chords" aria-selected="false" aria-controls="libChords" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-chord"/></svg><span>Acordes</span></button><button class="rb" role="tab" id="tabText" data-p="text" aria-selected="false" aria-controls="libText" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-text"/></svg><span>Textos</span></button><button class="rb" role="tab" id="tabAudio" data-p="audio" aria-selected="false" aria-controls="libAudio" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg><span>Audio</span></button><button class="rb" role="tab" id="tabTpl" data-p="tpl" aria-selected="false" aria-controls="libTpl" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-tpl"/></svg><span>Plantillas</span></button></div><button class="rb" id="mbIns" aria-haspopup="dialog" title="Ajustes del clip seleccionado (inspector)"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg><span>Ajustes</span></button></div>
+  <div id="rail"><div id="libTabs" role="tablist" aria-label="Biblioteca" aria-orientation="vertical"><button class="rb" role="tab" id="tabMedia" data-p="media" aria-selected="true" aria-controls="libMedia"><svg class="i" aria-hidden="true"><use href="#i-media"/></svg><span>Medios</span></button><button class="rb" role="tab" id="tabTab" data-p="tab" aria-selected="false" aria-controls="libTabP" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg><span>Tab</span></button><button class="rb" role="tab" id="tabScore" data-p="score" aria-selected="false" aria-controls="libScore" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-score"/></svg><span>Partituras</span></button><button class="rb" role="tab" id="tabChords" data-p="chords" aria-selected="false" aria-controls="libChords" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-chord"/></svg><span>Acordes</span></button><button class="rb" role="tab" id="tabText" data-p="text" aria-selected="false" aria-controls="libText" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-text"/></svg><span>Textos</span></button><button class="rb" role="tab" id="tabAudio" data-p="audio" aria-selected="false" aria-controls="libAudio" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg><span>Audio</span></button><button class="rb" role="tab" id="tabTpl" data-p="tpl" aria-selected="false" aria-controls="libTpl" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-tpl"/></svg><span>Plantillas</span></button><button class="rb" role="tab" id="tabProj" data-p="proj" aria-selected="false" aria-controls="libProj" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-layout"/></svg><span>Proyecto</span></button></div><button class="rb" id="mbIns" aria-haspopup="dialog" title="Ajustes del clip seleccionado (inspector)"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg><span>Ajustes</span></button></div>
   <aside id="left" aria-label="Biblioteca"><div class="sheetHead"><span id="libTitle">Medios</span><button class="sec" data-close="left"><svg class="i sm" aria-hidden="true"><use href="#i-x"/></svg>Cerrar</button></div>
+   <div id="libProj" role="tabpanel" aria-labelledby="tabProj" hidden>
+   <div id="insProj"><div class="row two"><span>Formato</span><b id="insFmtTxt">Vertical 9:16 · 1 video</b></div><div class="btns"><button class="sec" id="insFmtBtn"><svg class="i" aria-hidden="true"><use href="#i-ratio"/></svg>Cambiar formato o plantilla</button></div>
+    <div class="row two"><label for="langSel">Idioma</label><select id="langSel" translate="no"><option value="es">Español</option><option value="en">English</option></select></div>
+    <div class="btns"><button class="sec" id="insSave" title="Guardar ahora en este navegador (Ctrl+S)"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>Guardar</button><button class="sec" id="insPack" title="Guardar el proyecto completo (tab, videos y ajustes) en un archivo .riff"><svg class="i" aria-hidden="true"><use href="#i-pack"/></svg>Exportar proyecto</button></div>
+    <h4 class="ish">Encabezado del canal</h4>
+    <div class="row two"><span>Encabezado</span><label class="chk"><input id="chShow" type="checkbox" checked>Mostrar</label></div>
+    <div class="row two"><label for="logoPicker">Logo</label><input id="logoPicker" type="file" accept="image/*"></div>
+    <div class="row two"><label for="nameIn">Nombre</label><input id="nameIn" type="text" placeholder="Nombre del canal"></div>
+    <div class="row two"><label for="capIn">Texto</label><input id="capIn" type="text" placeholder="Texto junto al nombre"></div>
+   </div>
+   </div>
    <div id="libMedia" role="tabpanel" aria-labelledby="tabMedia">
    <h4>Videos</h4><div id="vidList" class="lst" data-empty="Todavía no hay videos. Impórtalos aquí o arrástralos al lienzo."></div>
    <button class="sec" style="width:100%" id="addVideo"><svg class="i" aria-hidden="true"><use href="#i-film"/></svg>Importar video</button><input id="videoPicker" type="file" aria-label="Archivo de video" hidden accept="video/*">
    <p class="hint">Puedes importar varias tomas (toma 1, toma 2…) y ponerlas donde quieras. Con una plantilla de 2 o 3 videos usa los botones + del lienzo.</p><h4>Imágenes</h4><div id="imgList" class="lst" data-empty="Fotos, logos o portadas para poner encima del video."></div><button class="sec" style="width:100%" id="addImage"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg>Importar imagen</button><input id="imagePicker" type="file" aria-label="Imagen para el lienzo" hidden multiple accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,image/svg+xml"><input id="pdfPicker" type="file" aria-label="Archivo PDF" hidden accept=".pdf,application/pdf"><p class="hint">La imagen se agrega en el cursor (5 s) en su canal IMAGEN, encima de los videos. Muévela y cambia su tamaño en el lienzo.</p>
    </div>
    <div id="libTabP" role="tabpanel" aria-labelledby="tabTab" hidden>
-   <h4>Tablaturas</h4><div id="tabList" class="lst" data-empty="Todavía no hay tablaturas."></div>
-   <button class="sec" style="width:100%" id="addTab"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Importar Guitar Pro</button><input id="gpPicker" type="file" aria-label="Archivo Guitar Pro" hidden accept=".gp,.gp3,.gp4,.gp5,.gpx,.gp7,.gp8,.guitarpro">
-   <p class="hint">.gp3 · .gp4 · .gp5 · .gpx · .gp7 · .gp8</p>
-   <button class="sec" style="width:100%" id="addTabImg"><svg class="i" aria-hidden="true"><use href="#i-scan"/></svg>Tab desde imagen o texto</button><input id="imgPicker" type="file" aria-label="Imagen de tablatura" hidden accept="image/png,image/jpeg,image/webp,image/gif,image/bmp">
-   <p class="hint">Captura de una tab de texto (ASCII). La lee, puedes corregirla y avanza como al reproducir.</p><button class="sec" style="width:100%" id="addTabPdf"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg>Tab desde PDF</button><p class="hint">Elige las páginas del PDF: se leen con el mismo lector de tabs de texto.</p>
-   <p class="hint">La tab suena y avanza sincronizada con el video. Selecciónala para cambiar su skin, pista y ventana en el inspector.</p>
+   <h4>Agregar tablatura</h4>
+   <div class="tTiles"><button class="sec tTile" id="addTab" title="Archivo Guitar Pro: la tab suena y avanza nota por nota"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg><b>Guitar Pro</b><small>.gp3 a .gp8 · suena</small></button><button class="sec tTile" id="addTabImg" title="Imagen o captura: se ve tal cual y avanza con un cursor"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><b>Imagen</b><small>PNG o JPG · avanza</small></button><button class="sec tTile" id="addTabPdf" title="PDF: eliges páginas, se ve tal cual y avanza con un cursor"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg><b>PDF</b><small>Páginas · avanza</small></button><button class="sec tTile" id="addTabRead" title="Opcional: lee los números de una tab de imagen o texto para que suene"><svg class="i" aria-hidden="true"><use href="#i-scan"/></svg><b>Leer números</b><small>Imagen o texto · suena</small></button></div><input id="gpPicker" type="file" aria-label="Archivo Guitar Pro" hidden accept=".gp,.gp3,.gp4,.gp5,.gpx,.gp7,.gp8,.guitarpro"><input id="imgPicker" type="file" aria-label="Imagen de tablatura" hidden accept="image/png,image/jpeg,image/webp,image/gif,image/bmp">
+   <h4>En el video</h4><div id="tabUsed" class="lst" data-empty="Todavía no hay tabs en el video."></div>
+   <h4>Biblioteca de tabs</h4><div id="tabList" class="lst" data-empty="Todavía no hay tablaturas."></div>
+   <p class="hint">Toca una tab de «En el video» para seleccionarla y cambiar su skin, pista o tempo en el inspector.</p>
    </div>
    <div id="libScore" role="tabpanel" aria-labelledby="tabScore" hidden>
    <h4>Partituras</h4><div id="scList" class="lst" data-empty="Todavía no hay partituras."></div>
@@ -900,6 +988,7 @@ html body .item button{padding:4px 9px}
    <p class="hint">Desde una imagen (PNG o JPG, una o varias páginas en orden) o desde un PDF. Se detecta cada sistema de pentagramas y se unen en una tira que avanza con un cursor a tu tempo.</p>
    <div id="scNew" hidden>
     <p id="scSum" aria-live="polite"></p>
+    <div id="scSplitRow" hidden><span class="scSplitL" id="scSplitL">Cómo insertarla</span><div class="scSeg" id="scSplit" role="radiogroup" aria-labelledby="scSplitL"><button type="button" role="radio" data-m="all" aria-checked="true">Todo completo</button><button type="button" role="radio" data-m="each" aria-checked="false" tabindex="-1">Sistema por sistema</button></div><p class="hint" id="scSplitH">Una sola tira que avanza de principio a fin.</p></div>
     <div class="btns scActs"><button id="scCreate"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Agregar al video</button><button class="sec" id="scCancel">Descartar</button></div>
     <div class="row two"><label for="scBpm">Tempo (BPM)</label><input id="scBpm" type="number" min="30" max="260" step="1" value="90"></div>
     <div class="row two"><label for="scBars">Compases por sistema</label><input id="scBars" type="number" min="1" max="16" step="1" value="4"></div>
@@ -948,17 +1037,9 @@ html body .item button{padding:4px 9px}
   <aside id="right" aria-label="Inspector"><div class="sheetHead"><span>Inspector</span><button class="sec" data-close="right"><svg class="i sm" aria-hidden="true"><use href="#i-x"/></svg>Cerrar</button></div>
    <div id="insHead"><b id="selTitle">Proyecto</b></div>
    <div id="insTabs" role="tablist" aria-label="Secciones del inspector" hidden><button role="tab" id="ipAj" data-p="aj" aria-selected="true" aria-controls="insPAj">Ajustes</button><button role="tab" id="ipEs" data-p="es" aria-selected="false" aria-controls="insPEs" tabindex="-1">Estilo</button><button role="tab" id="ipAn" data-p="an" aria-selected="false" aria-controls="insPAn" tabindex="-1">Animación</button></div>
-   <div id="insPAj" class="insP" role="tabpanel" aria-labelledby="ipAj">
+   <div id="insPAj" class="insP" role="group" aria-labelledby="isAj"><h3 class="insSec" id="isAj"><button type="button" class="accB" aria-expanded="true" aria-controls="insPAj" data-p="insPAj"><svg class="i sm" aria-hidden="true"><use href="#i-chev"/></svg><span>Ajustes</span></button></h3>
+   <div id="insFrz" hidden><h4 class="ish"><svg class="i sm" aria-hidden="true"><use href="#i-frz"/></svg>Imagen congelada</h4><p class="hint" id="frzTxt"></p><div class="row two"><label for="frzDur">Quieta durante (s)</label><input id="frzDur" type="number" min="0.2" max="600" step="0.1" value="2"></div><div class="btns"><button class="sec" id="frzDel"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Quitar el congelado</button></div></div>
    <p class="hint" id="insNone">Haz clic en un clip del lienzo o de la línea de tiempo. Arrástralo para moverlo y usa las esquinas para cambiar su tamaño.</p>
-   <div id="insProj"><div class="row two"><span>Formato</span><b id="insFmtTxt">Vertical 9:16 · 1 video</b></div><div class="btns"><button class="sec" id="insFmtBtn"><svg class="i" aria-hidden="true"><use href="#i-ratio"/></svg>Cambiar formato o plantilla</button></div>
-    <div class="row two"><label for="langSel">Idioma</label><select id="langSel" translate="no"><option value="es">Español</option><option value="en">English</option></select></div>
-    <div class="btns"><button class="sec" id="insSave" title="Guardar ahora en este navegador (Ctrl+S)"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>Guardar</button><button class="sec" id="insPack" title="Guardar el proyecto completo (tab, videos y ajustes) en un archivo .riff"><svg class="i" aria-hidden="true"><use href="#i-pack"/></svg>Exportar proyecto</button></div>
-    <h4 class="ish">Encabezado del canal</h4>
-    <div class="row two"><span>Encabezado</span><label class="chk"><input id="chShow" type="checkbox" checked>Mostrar</label></div>
-    <div class="row two"><label for="logoPicker">Logo</label><input id="logoPicker" type="file" accept="image/*"></div>
-    <div class="row two"><label for="nameIn">Nombre</label><input id="nameIn" type="text" placeholder="Nombre del canal"></div>
-    <div class="row two"><label for="capIn">Texto</label><input id="capIn" type="text" placeholder="Texto junto al nombre"></div>
-   </div>
    <div id="insText" hidden>
     <textarea id="xText" rows="3" aria-label="Texto del clip" placeholder="Escribe aquí…"></textarea>
    </div>
@@ -986,7 +1067,7 @@ html body .item button{padding:4px 9px}
     <div class="row"><label for="cVol">Volumen</label><input id="cVol" type="range" min="0" max="100" value="100"><output id="cVolO" for="cVol">100%</output></div><div class="btns"><button class="sec" id="cASync" type="button" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg><span>Sync: alinear los demás con este clip…</span></button></div><p class="hint">Alinea con este clip las otras tomas y el audio externo comparando su sonido. Sirve una palmada o el primer acorde al grabar.</p></div>
    </div>
    </div>
-   <div id="insPEs" class="insP" role="tabpanel" aria-labelledby="ipEs" hidden>
+   <div id="insPEs" class="insP" role="group" aria-labelledby="isEs" hidden><h3 class="insSec" id="isEs"><button type="button" class="accB" aria-expanded="true" aria-controls="insPEs" data-p="insPEs"><svg class="i sm" aria-hidden="true"><use href="#i-chev"/></svg><span>Estilo</span></button></h3>
    <div id="insTabS" hidden>
     <div class="btns skBtns"><button class="sec skNew" title="Crear un skin con tus colores, fondo y esquinas"><svg class="i" aria-hidden="true"><use href="#i-palette"/></svg>Crear skin</button><button class="sec skEdit" hidden title="Cambiar los colores de este skin propio">Editar este skin</button></div><div id="skinGrid" role="group" aria-label="Skin de la tablatura"></div>
     <div class="row"><label for="op">Opacidad</label><input id="op" type="range" min="30" max="100" value="100"><output id="opO" for="op">100%</output></div>
@@ -1014,7 +1095,7 @@ html body .item button{padding:4px 9px}
     <div class="row two"><span>Mostrar</span><span style="display:flex;gap:14px;flex-wrap:wrap"><label class="chk"><input id="chShowName" type="checkbox" checked>Nombre</label><label class="chk"><input id="chFing" type="checkbox" checked>Dedos</label></span></div>
     <div class="row two"><span>Guitarra</span><label class="chk"><input id="chLeft" type="checkbox">Zurdo (espejo)</label></div>
    </div>
-   <div id="insImgS" hidden><div class="row two"><label for="iFit">Ajuste</label><select id="iFit"><option value="contain">Imagen completa</option><option value="cover">Llenar el recuadro</option><option value="fill">Estirar al recuadro</option></select></div><div class="row"><label for="iRad">Esquinas</label><input id="iRad" type="range" min="0" max="50" value="0"><output id="iRadO" for="iRad">0%</output></div><div class="row two"><span>Efecto</span><label class="chk"><input id="iSh" type="checkbox">Sombra</label></div><div class="row"><label for="iOp">Opacidad</label><input id="iOp" type="range" min="5" max="100" value="100"><output id="iOpO" for="iOp">100%</output></div><div class="btns"><button class="sec" id="iRatio">Proporción original</button></div></div><div id="insTextS" hidden>
+   <div id="insImgS" hidden><div class="btns"><button class="sec" id="iCrop"><svg class="i" aria-hidden="true"><use href="#i-crop"/></svg>Recortar imagen</button></div><div class="row two"><label for="iFit">Ajuste</label><select id="iFit"><option value="contain">Imagen completa</option><option value="cover">Llenar el recuadro</option><option value="fill">Estirar al recuadro</option></select></div><div class="row"><label for="iRad">Esquinas</label><input id="iRad" type="range" min="0" max="50" value="0"><output id="iRadO" for="iRad">0%</output></div><div class="row two"><span>Efecto</span><label class="chk"><input id="iSh" type="checkbox">Sombra</label></div><div class="row"><label for="iOp">Opacidad</label><input id="iOp" type="range" min="5" max="100" value="100"><output id="iOpO" for="iOp">100%</output></div><div class="btns"><button class="sec" id="iRatio">Proporción original</button></div></div><div id="insTextS" hidden>
     <div id="xStyleGrid" class="txGrid" role="group" aria-label="Estilo del texto"></div>
     <div class="row two"><label for="xFont">Fuente</label><select id="xFont"></select></div>
     <div class="row two"><label for="xColor">Color</label><span class="cpair"><input id="xColor" type="color"><label class="chk"><input id="xGrad" type="checkbox">Degradado</label><input id="xColor2" type="color" aria-label="Segundo color del degradado"></span></div>
@@ -1035,7 +1116,7 @@ html body .item button{padding:4px 9px}
     <div class="btns"><button class="sec" id="vfAll" title="Usar este filtro y esta intensidad en todos los videos del proyecto">Aplicar a todos los videos</button></div>
     <p class="hint" id="vFrHint" hidden>Video en su sección: arrástralo para mover la sección y usa las esquinas para cambiar su tamaño. Con Mayús + arrastrar mueves la imagen dentro de la sección.</p>
    </div>
-   <div id="insRect" hidden><h4 class="ish">Posición y tamaño</h4>
+   <div id="insRect" hidden><h4 class="ish">Posición</h4><p class="hint rectHint">Arrastra el elemento en el lienzo para moverlo y usa sus esquinas para cambiar el tamaño.</p>
     <div class="row"><label for="rx">X</label><input id="rx" type="range" aria-label="Posición X" min="-20" max="100" value="5"><output id="rxO" for="rx"></output></div>
     <div class="row"><label for="ry">Y</label><input id="ry" type="range" aria-label="Posición Y" min="-20" max="100" value="10"><output id="ryO" for="ry"></output></div>
     <div class="row"><label for="rw">Ancho</label><input id="rw" type="range" min="15" max="120" value="80"><output id="rwO" for="rw"></output></div>
@@ -1043,7 +1124,7 @@ html body .item button{padding:4px 9px}
     <div class="btns"><button class="sec" id="tCenter">Centrar horizontal</button></div>
    </div>
    </div>
-   <div id="insPAn" class="insP" role="tabpanel" aria-labelledby="ipAn" hidden>
+   <div id="insPAn" class="insP" role="group" aria-labelledby="isAn" hidden><h3 class="insSec" id="isAn"><button type="button" class="accB" aria-expanded="true" aria-controls="insPAn" data-p="insPAn"><svg class="i sm" aria-hidden="true"><use href="#i-chev"/></svg><span>Animación</span></button></h3>
    <div id="insTextA" hidden>
     <div class="row two"><label for="xAnim">Entrada</label><select id="xAnim"><option value="none">Ninguna</option><option value="fade">Fundido</option><option value="up">Subir</option><option value="pop">Zoom</option><option value="type">Máquina de escribir</option></select></div>
     <p class="hint">La entrada se ve al empezar el clip, en la vista previa y en el video exportado. La tab y los acordes ya entran y salen con un fundido suave.</p>
@@ -1053,7 +1134,7 @@ html body .item button{padding:4px 9px}
  </div>
  <div class="hsplit" id="splT" tabindex="0" role="separator" aria-orientation="horizontal" aria-label="Alto de la línea de tiempo" title="Arrastra o usa las flechas para agrandar el lienzo o la línea de tiempo · doble clic o Inicio para restablecer"></div>
  <div id="timeline">
-  <div id="tlBar"><b class="tlT">LÍNEA DE TIEMPO</b><button class="sec" id="bLane" aria-haspopup="menu" aria-expanded="false" title="Agregar un canal libre o de video, tablatura, partitura, acordes, texto, imagen o audio"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Canal</button><button class="sec" id="bSplit" aria-label="Dividir" title="Dividir en el cursor (S)"><svg class="i" aria-hidden="true"><use href="#i-cut"/></svg><span class="lbl">Dividir</span></button><button class="sec" id="bDup" aria-label="Duplicar" title="Duplicar (Ctrl+D)"><svg class="i" aria-hidden="true"><use href="#i-dup"/></svg><span class="lbl">Duplicar</span></button><button class="sec" id="bCopy" aria-label="Copiar" title="Copiar (Ctrl+C)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span class="lbl">Copiar</span></button><button class="sec" id="bPaste" aria-label="Pegar" title="Pegar en el cursor (Ctrl+V)"><svg class="i" aria-hidden="true"><use href="#i-paste"/></svg><span class="lbl">Pegar</span></button><button class="sec" id="bDel" aria-label="Eliminar" title="Eliminar (Supr / Retroceso)"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg><span class="lbl">Eliminar</span></button><span class="tlSep"></span><button class="sec" id="bASync" aria-haspopup="dialog" title="Sincronizar por audio: alinea las tomas y el audio externo comparando su sonido (palmada, primer acorde). Abre las opciones."><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg><span class="lbl">Sync</span></button><span class="tlSep"></span><button class="sec" id="bIn" title="Marcar la entrada de la región a exportar en el cursor (I)">Entrada</button><button class="sec" id="bOut" title="Marcar la salida de la región a exportar en el cursor (O)">Salida</button><button class="sec" id="bIOClr" title="Quitar la región marcada" aria-label="Quitar región" hidden><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><span class="tlSep"></span><button class="sec" id="bMag" aria-pressed="true" title="Magnético: al mover o recortar, los clips se pegan a los bordes de otros clips y al cursor"><svg class="i" aria-hidden="true"><use href="#i-magnet"/></svg><span class="lbl">Magnético</span></button><button class="sec" id="bStretch" aria-pressed="false" aria-keyshortcuts="R"><svg class="i" aria-hidden="true"><use href="#i-stretch"/></svg><span class="lbl">Estirar</span></button><span id="tlInfo"></span></div>
+  <div id="tlBar"><b class="tlT">LÍNEA DE TIEMPO</b><button class="sec" id="bLane" aria-haspopup="menu" aria-expanded="false" title="Agregar un canal libre o de video, tablatura, partitura, acordes, texto, imagen o audio"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Canal</button><button class="sec" id="bSplit" aria-label="Dividir" title="Dividir en el cursor (S)"><svg class="i" aria-hidden="true"><use href="#i-cut"/></svg><span class="lbl">Dividir</span></button><button class="sec" id="bFrz" aria-label="Congelar imagen" title="Congelar imagen: la tab o partitura seleccionada empieza quieta y luego avanza"><svg class="i" aria-hidden="true"><use href="#i-frz"/></svg><span class="lbl">Congelar imagen</span></button><button class="sec" id="bDup" aria-label="Duplicar" title="Duplicar (Ctrl+D)"><svg class="i" aria-hidden="true"><use href="#i-dup"/></svg><span class="lbl">Duplicar</span></button><button class="sec" id="bCopy" aria-label="Copiar" title="Copiar (Ctrl+C)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span class="lbl">Copiar</span></button><button class="sec" id="bPaste" aria-label="Pegar" title="Pegar en el cursor (Ctrl+V)"><svg class="i" aria-hidden="true"><use href="#i-paste"/></svg><span class="lbl">Pegar</span></button><button class="sec" id="bDel" aria-label="Eliminar" title="Eliminar (Supr / Retroceso)"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg><span class="lbl">Eliminar</span></button><span class="tlSep"></span><button class="sec" id="bASync" aria-haspopup="dialog" title="Sincronizar por audio: alinea las tomas y el audio externo comparando su sonido (palmada, primer acorde). Abre las opciones."><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg><span class="lbl">Sync</span></button><span class="tlSep"></span><button class="sec" id="bIn" title="Marcar la entrada de la región a exportar en el cursor (I)">Entrada</button><button class="sec" id="bOut" title="Marcar la salida de la región a exportar en el cursor (O)">Salida</button><button class="sec" id="bIOClr" title="Quitar la región marcada" aria-label="Quitar región" hidden><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><span class="tlSep"></span><button class="sec" id="bMag" aria-pressed="true" title="Magnético: al mover o recortar, los clips se pegan a los bordes de otros clips y al cursor"><svg class="i" aria-hidden="true"><use href="#i-magnet"/></svg><span class="lbl">Magnético</span></button><button class="sec" id="bStretch" aria-pressed="false" aria-keyshortcuts="R"><svg class="i" aria-hidden="true"><use href="#i-stretch"/></svg><span class="lbl">Estirar</span></button><span id="tlInfo"></span></div>
   <div id="tlBody"><div id="tlLabels"><div>TEXTO 2</div><div>TEXTO 1</div><div>ACORDES</div><div>TAB 2</div><div>TAB 1</div><div>VIDEO 3</div><div>VIDEO 2</div><div>VIDEO 1</div></div>
    <div id="tlScroll"><div id="tlInner" role="group" aria-label="Clips de la línea de tiempo"><canvas id="ruler" aria-hidden="true"></canvas><div id="playhead"></div></div></div></div>
   <div id="tlNav" role="group" aria-label="Navegación de la línea de tiempo"><div id="tlMini" role="scrollbar" aria-orientation="horizontal" aria-controls="tlScroll" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Barra de zoom: arrastra para moverte, arrastra un borde para acercar o alejar, doble clic para ver todo" title="Arrastra para moverte · arrastra un borde para acercar o alejar · doble clic: ver todo (\)"><canvas id="tlMiniCv" aria-hidden="true"></canvas><div id="tlThumb"><span class="h l" aria-hidden="true"></span><span class="h r" aria-hidden="true"></span></div></div><div class="tfG" role="group" aria-labelledby="tfZL" title="Zoom horizontal: = acerca, − aleja, \ ver todo (Ctrl + rueda sobre la línea de tiempo)"><svg class="i" aria-hidden="true"><use href="#i-zoom"/></svg><span class="tfL" id="tfZL">Zoom</span><button class="sec ic" id="tlZOut" title="Alejar (−)" aria-label="Alejar la línea de tiempo" aria-keyshortcuts="-"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><input id="tlZoom" type="range" min="0" max="1000" value="764" aria-label="Zoom horizontal de la línea de tiempo"><button class="sec ic" id="tlZIn" title="Acercar (=)" aria-label="Acercar la línea de tiempo" aria-keyshortcuts="="><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button><button class="sec" id="tlFit" title="Ver todo el proyecto (\)" aria-keyshortcuts="\">Ver todo</button></div><span class="tfSep" aria-hidden="true"></span><div class="tfG" title="Alto de las pistas (Alt + rueda sobre la línea de tiempo)"><svg class="i" aria-hidden="true"><use href="#i-rows"/></svg><label for="tlH" class="tfL">Alto</label><input id="tlH" type="range" min="28" max="140" value="40"></div></div>
@@ -1139,7 +1220,7 @@ html body .item button{padding:4px 9px}
 </div>
 <div class="acts"><button class="sec" id="imgPick">Otra imagen</button><span class="sp"></span><button class="sec" id="imgNo">Cancelar</button><button id="imgGo" disabled><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Crear tab</button></div>
 </div></div>
-<div id="useDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="useT"><div class="box"><h3 id="useT"></h3><p id="useP" class="hint"></p><div id="useOpts" role="group"></div><div class="acts"><button class="sec" id="useNo">Cancelar</button></div></div></div><div id="skDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="skT"><div class="box"><h3 id="skT">Crear skin</h3><div class="skBody"><div class="skF"><div class="row two" id="skBaseRow"><label for="skBase">Partir de</label><select id="skBase"></select></div><div class="row two"><label for="skName">Nombre</label><input id="skName" type="text" maxlength="24" autocomplete="off"></div><div class="row two"><label for="skPanel">Fondo</label><select id="skPanel"><option value="glass">Cristal esmerilado</option><option value="solid">Sólido</option><option value="scrim">Banda de sombra</option><option value="none">Sin fondo</option></select></div><div class="row two" id="skBgRow"><label for="skBg">Color del fondo</label><input id="skBg" type="color"></div><div class="row" id="skBgARow"><label for="skBgA">Opacidad</label><input id="skBgA" type="range" min="0" max="90" value="45"><output id="skBgAO" for="skBgA"></output></div><div class="row two"><label for="skStr">Cuerdas y líneas</label><input id="skStr" type="color"></div><div class="row"><label for="skStrA">Intensidad</label><input id="skStrA" type="range" min="15" max="100" value="62"><output id="skStrAO" for="skStrA"></output></div><div class="row two"><label for="skTx">Números y texto</label><input id="skTx" type="color"></div><div class="row two"><label for="skAcc">Acento (nota que suena)</label><input id="skAcc" type="color"></div><div class="row"><label for="skR">Esquinas</label><input id="skR" type="range" min="0" max="30" value="16"><output id="skRO" for="skR"></output></div><div class="row two"><span>Efecto</span><label class="chk"><input id="skGlow" type="checkbox">Brillo neón</label></div><h4 class="ish">Fondo con imagen</h4><p class="hint">Opcional: una imagen tuya (foto, guitarra, logo) que va difuminada dentro del recuadro de la tab cada vez que uses este skin.</p><div class="bgRow"><canvas id="skBgTh" width="128" height="80" aria-hidden="true"></canvas><div class="btns"><button class="sec" id="skBgPick" type="button"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><span>Elegir imagen</span></button><button class="sec" id="skBgDel" type="button" hidden>Quitar</button></div></div><input type="file" id="skBgPicker" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden aria-label="Imagen de fondo del skin"><div id="skBgOpts" hidden><div class="row two"><label for="skBgM">Tratamiento</label><select id="skBgM"><option value="blur">Desenfoque</option><option value="duo">Duotono del skin</option><option value="left">Retrato a la izquierda</option></select></div><div class="row"><label for="skBgB">Desenfoque</label><input id="skBgB" type="range" min="0" max="100" value="55"><output id="skBgBO" for="skBgB">55%</output></div><div class="row"><label for="skBgD">Oscurecer</label><input id="skBgD" type="range" min="0" max="90" value="30"><output id="skBgDO" for="skBgD">30%</output></div><div class="row"><label for="skBgY">Encuadre</label><input id="skBgY" type="range" min="0" max="100" value="35"><output id="skBgYO" for="skBgY">35%</output></div><div class="row two"><span>Efecto</span><label class="chk"><input id="skBgG" type="checkbox">Grano</label></div><p class="hint">Se oscurece sola si hace falta para que los números se lean (contraste AA).</p></div></div><div class="skP"><canvas id="skCv" width="300" height="400" role="img" aria-label="Vista previa del skin en una tab y un acorde"></canvas><p class="hint">Sirve para la tab, las partituras y los acordes. Se guarda en este navegador y viaja dentro del proyecto.</p></div></div><div class="acts"><button class="sec danger" id="skDel" hidden>Borrar skin</button><span class="sp"></span><button class="sec" id="skNo">Cancelar</button><button id="skOk">Guardar skin</button></div></div></div><div id="pdfDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="pdfT"><div class="box"><h3 id="pdfT">Importar PDF</h3><p id="pdfInfo" class="hint" aria-live="polite"></p><div class="pdfBar"><span id="pdfSelN"></span><button class="sec" id="pdfAll">Todas</button><button class="sec" id="pdfNone">Ninguna</button></div><div id="pdfPages" role="group" aria-label="Páginas del PDF: pulsa para elegir"></div><p class="hint" id="pdfHint">¿Qué hay en las páginas elegidas?</p><div class="pdfActs"><button class="sec" id="pdfTab"><svg class="i" aria-hidden="true"><use href="#i-scan"/></svg><span><b>Tab de texto</b><small>Leer los números (tab ASCII)</small></span></button><button class="sec" id="pdfScore"><svg class="i" aria-hidden="true"><use href="#i-score"/></svg><span><b>Partitura</b><small>Pentagramas con cursor</small></span></button><button class="sec" id="pdfImg"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><span><b>Imagen</b><small>Cada página sobre el video</small></span></button></div><div class="acts"><button class="sec" id="pdfNo">Cancelar</button></div></div></div><div id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="box"><h3 id="dlgT"></h3><p id="dlgP"></p><div class="acts"><button class="sec" id="dlgNo">Cancelar</button><button class="danger" id="dlgYes">Aceptar</button></div></div></div>
+<div id="crDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="crT"><div class="box"><h3 id="crT">Recortar imagen</h3><p class="hint">Arrastra las esquinas o los bordes para recortar; arrastra el recuadro para moverlo. Mayús mantiene la proporción.</p><div class="crStage" id="crStage"><img id="crImg" alt="Imagen a recortar"><div class="crDim" id="crDim"></div><div id="crSel" tabindex="0" role="group" aria-label="Recuadro de recorte: flechas lo mueven, Mayús + flechas cambian su tamaño"><i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i><i data-h="e"></i><i data-h="se"></i><i data-h="s"></i><i data-h="sw"></i><i data-h="w"></i></div></div><p class="hint" id="crInfo"></p><div class="acts"><button class="sec" id="crReset">Sin recorte</button><button class="sec" id="crNo">Cancelar</button><button id="crOk">Aplicar recorte</button></div></div></div><div id="useDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="useT"><div class="box"><h3 id="useT"></h3><p id="useP" class="hint"></p><div id="useOpts" role="group"></div><div class="acts"><button class="sec" id="useNo">Cancelar</button></div></div></div><div id="skDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="skT"><div class="box"><h3 id="skT">Crear skin</h3><div class="skBody"><div class="skF"><div class="row two" id="skBaseRow"><label for="skBase">Partir de</label><select id="skBase"></select></div><div class="row two"><label for="skName">Nombre</label><input id="skName" type="text" maxlength="24" autocomplete="off"></div><div class="row two"><label for="skPanel">Fondo</label><select id="skPanel"><option value="glass">Cristal esmerilado</option><option value="solid">Sólido</option><option value="scrim">Banda de sombra</option><option value="none">Sin fondo</option></select></div><div class="row two" id="skBgRow"><label for="skBg">Color del fondo</label><input id="skBg" type="color"></div><div class="row" id="skBgARow"><label for="skBgA">Opacidad</label><input id="skBgA" type="range" min="0" max="90" value="45"><output id="skBgAO" for="skBgA"></output></div><div class="row two"><label for="skStr">Cuerdas y líneas</label><input id="skStr" type="color"></div><div class="row"><label for="skStrA">Intensidad</label><input id="skStrA" type="range" min="15" max="100" value="62"><output id="skStrAO" for="skStrA"></output></div><div class="row two"><label for="skTx">Números y texto</label><input id="skTx" type="color"></div><div class="row two"><label for="skAcc">Acento (nota que suena)</label><input id="skAcc" type="color"></div><div class="row"><label for="skR">Esquinas</label><input id="skR" type="range" min="0" max="30" value="16"><output id="skRO" for="skR"></output></div><div class="row two"><span>Efecto</span><label class="chk"><input id="skGlow" type="checkbox">Brillo neón</label></div><h4 class="ish">Fondo con imagen</h4><p class="hint">Opcional: una imagen tuya (foto, guitarra, logo) que va difuminada dentro del recuadro de la tab cada vez que uses este skin.</p><div class="bgRow"><canvas id="skBgTh" width="128" height="80" aria-hidden="true"></canvas><div class="btns"><button class="sec" id="skBgPick" type="button"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><span>Elegir imagen</span></button><button class="sec" id="skBgDel" type="button" hidden>Quitar</button></div></div><input type="file" id="skBgPicker" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" hidden aria-label="Imagen de fondo del skin"><div id="skBgOpts" hidden><div class="row two"><label for="skBgM">Tratamiento</label><select id="skBgM"><option value="blur">Desenfoque</option><option value="duo">Duotono del skin</option><option value="left">Retrato a la izquierda</option></select></div><div class="row"><label for="skBgB">Desenfoque</label><input id="skBgB" type="range" min="0" max="100" value="55"><output id="skBgBO" for="skBgB">55%</output></div><div class="row"><label for="skBgD">Oscurecer</label><input id="skBgD" type="range" min="0" max="90" value="30"><output id="skBgDO" for="skBgD">30%</output></div><div class="row"><label for="skBgY">Encuadre</label><input id="skBgY" type="range" min="0" max="100" value="35"><output id="skBgYO" for="skBgY">35%</output></div><div class="row two"><span>Efecto</span><label class="chk"><input id="skBgG" type="checkbox">Grano</label></div><p class="hint">Se oscurece sola si hace falta para que los números se lean (contraste AA).</p></div></div><div class="skP"><canvas id="skCv" width="300" height="400" role="img" aria-label="Vista previa del skin en una tab y un acorde"></canvas><p class="hint">Sirve para la tab, las partituras y los acordes. Se guarda en este navegador y viaja dentro del proyecto.</p></div></div><div class="acts"><button class="sec danger" id="skDel" hidden>Borrar skin</button><span class="sp"></span><button class="sec" id="skNo">Cancelar</button><button id="skOk">Guardar skin</button></div></div></div><div id="pdfDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="pdfT"><div class="box"><h3 id="pdfT">Importar PDF</h3><p id="pdfInfo" class="hint" aria-live="polite"></p><div class="pdfBar"><span id="pdfSelN"></span><button class="sec" id="pdfAll">Todas</button><button class="sec" id="pdfNone">Ninguna</button></div><div id="pdfPages" role="group" aria-label="Páginas del PDF: pulsa para elegir"></div><p class="hint" id="pdfHint">¿Qué hay en las páginas elegidas?</p><div class="pdfActs"><button class="sec" id="pdfTab"><svg class="i" aria-hidden="true"><use href="#i-scan"/></svg><span><b>Tab de texto</b><small>Leer los números (tab ASCII)</small></span></button><button class="sec" id="pdfScore"><svg class="i" aria-hidden="true"><use href="#i-score"/></svg><span><b>Partitura</b><small>Pentagramas con cursor</small></span></button><button class="sec" id="pdfImg"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg><span><b>Imagen</b><small>Cada página sobre el video</small></span></button></div><div class="acts"><button class="sec" id="pdfNo">Cancelar</button></div></div></div><div id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="box"><h3 id="dlgT"></h3><p id="dlgP"></p><div class="acts"><button class="sec" id="dlgNo">Cancelar</button><button class="danger" id="dlgYes">Aceptar</button></div></div></div>
 <script>/*!
  * alphaTab v1.6.0 (, build 19)
  *
@@ -1359,16 +1440,16 @@ function clipNode(c){
  if(c.el){const s=ac.createMediaElementSource(c.el);s.connect(c.gnode);c.gnode.connect(ac.destination);c.gnode.connect(recDest)}else c.gnode.connect(master);
  return c.gnode;
 }
-function applyGains(){clips.forEach(c=>{if(c.gnode)c.gnode.gain.value=audible(c)?c.vol:0})}
+function applyGains(){clips.forEach(c=>{if(c.gnode)c.gnode.gain.value=audible(c)?c.vol*laneV(c.lane):0})}
 function ks(m){if(cache[m])return cache[m];const sr=ac.sampleRate,f=440*Math.pow(2,(m-69)/12),N=Math.max(2,Math.round(sr/f)),len=Math.floor(sr*2.6),b=ac.createBuffer(1,len,sr),d=b.getChannelData(0);
  let p=0;for(let i=0;i<N;i++){p=p*.45+(Math.random()*2-1)*.55;d[i]=p}for(let i=N;i<len;i++)d[i]=.4988*(d[i-N]+d[i>N?i-N-1:i-N]);return cache[m]=b}
 function stopSrc(){srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[]}
 const clock=()=>playing?Math.max(startT,startT+(ac.currentTime-startAt)*1000):t;
 function play(){
  if(playing)return;if(t>=projDur()-20)t=0;ensureAudio();ac.resume();startT=t;startAt=ac.currentTime+.08;stopSrc();
- clips.forEach(c=>{if(NOAUD(c))return;const g=clipNode(c);g.gain.value=audible(c)?c.vol:0;
+ clips.forEach(c=>{if(NOAUD(c))return;const g=clipNode(c);g.gain.value=audible(c)?c.vol*laneV(c.lane):0;
   if(c.kind==='c'){if(c.start>=startT-1)strum(c.shape,startAt+(c.start-startT)/1000,g,Math.min(2.4,c.dur/1000));return}
-  if(c.kind!=='t')return;const plan=getPlan(c);if(!plan)return;
+  if(c.kind!=='t'||c.fz)return;const plan=getPlan(c);if(!plan)return;
   const sp=SP(c),se=c.in+c.dur*sp;plan.notes.forEach(n=>{if(n.start<c.in||n.start>=se)return;const a=c.start+(n.start-c.in)/sp;if(a<startT-1)return;
    const s=ac.createBufferSource(),g2=ac.createGain(),w=startAt+(a+(n.off||0)/sp-startT)/1000,d=n.dead?.06:Math.max(.15,Math.min(n.dur,se-n.start)/sp/1000);
    s.buffer=n.dead?deadBuf():ks(n.midi);g2.gain.setValueAtTime(n.dead?.2:.25,w);g2.gain.setTargetAtTime(0,w+d,.07);s.connect(g2);g2.connect(g);s.start(w);s.stop(w+d+.6);srcs.push(s)})});
@@ -1945,7 +2026,7 @@ function renderTL(){
  drawRuler();
  const fc=document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('clip')?document.activeElement.dataset.id:null;
  tlI.querySelectorAll('.clip,.lane').forEach(e=>e.remove());
- for(const l of curVL){const d=document.createElement('div');d.className='lane'+(l<0?' free':'');d.style.top=rowTop(l)+'px';if(l<0){const h=document.createElement('span');h.className='fh';h.textContent=clips.length?'Canal libre · arrastra un clip aquí o elige qué va con +':'Canal libre · elige qué va aquí con + o usa la biblioteca';d.appendChild(h)}tlI.appendChild(d)}
+ for(const l of curVL){const d=document.createElement('div');d.className='lane'+(l<0?' free':'');d.style.top=rowTop(l)+'px';if(l<0){const h=document.createElement('span');h.className='fh';h.textContent=T('Aún no hay canales · agrega uno con + Canal o desde la biblioteca');d.appendChild(h)}tlI.appendChild(d)}
  clips.forEach(c=>{const d=document.createElement('div'),m=c.media!=null?medias[c.media]:null;d.className='clip '+c.kind+(c.id===sel?' sel':'')+(c.kind!=='x'&&!laneOn(c.lane)?' lm':'')+(laneHid.has(c.lane)?' hid':'');d.dataset.id=c.id;
   d.style.left=(c.start/1000*pps())+'px';d.style.width=Math.max(18,c.dur/1000*pps())+'px';d.style.top=rowTop(c.lane)+'px';
   const nm=c.media!=null?(m?m.name:'archivo'):c.kind==='c'?c.name:c.kind==='x'?String(c.text||'Texto').replace(/\s+/g,' ').slice(0,80):(tabsLib.find(x=>x.id===c.tab)||{}).name;
@@ -2163,7 +2244,7 @@ function addLane(k,quiet){if(XL.length>=24){if(!quiet)status('Ya hay demasiados 
 async function removeLane(l){const o=xlOf(l);if(!o)return;const n=clips.filter(c=>c.lane===l).length,nm=xlName(l);
  if(n&&!(await askDlg('Quitar canal','Se quitará '+nm+' con '+(n===1?'su clip':'sus '+n+' clips')+'. Puedes deshacerlo con Ctrl+Z.','Quitar canal')))return;
  if(playing)pause();clips.filter(c=>c.lane===l).forEach(removeClip);XL=XL.filter(x=>x!==o);laneMute.delete(l);laneSolo.delete(l);laneHid.delete(l);applyGains();renderTL();syncVideos();status('Canal '+nm+' quitado','ok')}
-function laneMenu(open,anc){const m=$('#laneMenu'),b=anc||$('#bLane');if(open===undefined)open=m.hidden;if(!open)document.querySelectorAll('[aria-expanded=true].lb.add').forEach(x=>x.setAttribute('aria-expanded','false'));if(!anc&&open)LM_ROW=null;m.querySelector('[data-k=g]').hidden=LM_ROW!=null;m.hidden=!open;b.setAttribute('aria-expanded',open);
+function laneMenu(open,anc){const m=$('#laneMenu'),b=anc||$('#bLane');if(open===undefined)open=m.hidden;if(!open)document.querySelectorAll('[aria-expanded=true].lb.add').forEach(x=>x.setAttribute('aria-expanded','false'));if(!anc&&open)LM_ROW=null;m.querySelector('[data-k=g]').hidden=true;m.hidden=!open;b.setAttribute('aria-expanded',open);
  if(open){const r=b.getBoundingClientRect(),h=m.offsetHeight;m.style.left=Math.min(r.left,innerWidth-m.offsetWidth-8)+'px';m.style.top=(r.top-h-6>8?r.top-h-6:r.bottom+6)+'px';m.querySelector('button').focus()}}
 $('#bLane').onclick=e=>{e.stopPropagation();laneMenu()};
 $('#laneMenu').querySelectorAll('button').forEach(b=>b.onclick=()=>laneMenuPick(b.dataset.k));
@@ -2415,7 +2496,7 @@ const b64u8=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const root=document.documentElement,DEF={lw:250,rw:300,th:clamp(Math.round(innerHeight*.3),170,270)};let lay={...DEF};let focusOn=false,prevLay=null;
 try{Object.assign(lay,JSON.parse(LS.get('riff-layout')||'{}'))}catch(e){}
-function applyLayout(){lay.lw=clamp(lay.lw,0,480);lay.rw=clamp(lay.rw,0,560);lay.th=clamp(lay.th,36,Math.round(innerHeight*.8));
+function applyLayout(){lay.lw=clamp(lay.lw,0,480);lay.rw=clamp(lay.rw,0,560);lay.th=clamp(lay.th,36,Math.round(innerHeight*.9));
  root.style.setProperty('--lw',(lay.lw<90?0:lay.lw)+'px');root.style.setProperty('--rw',(lay.rw<90?0:lay.rw)+'px');root.style.setProperty('--th',lay.th+'px');
  $('#left').classList.toggle('col',lay.lw<90);$('#main').classList.toggle('libc',lay.lw<90);$('#right').classList.toggle('col',lay.rw<90)}
 function saveLayout(){if(!focusOn)LS.set('riff-layout',JSON.stringify(lay))}
@@ -2449,7 +2530,7 @@ let curProj=null,lastSig='';
 const DEMO_PLAN=(()=>{const sc=parseTex(DEMO);return buildPlan(sc,firstTrack(sc))})();
 const stripC=c=>{const o={...c};delete o.el;delete o.gnode;return o};
 function snapshot(){return{clips:clips.map(stripC),tabs:tabsLib.map(tb=>({id:tb.id,name:tb.name,kind:tb.kind,bytes:tb.bytes})),medias:Object.values(medias).map(m=>({id:m.id,name:m.name,blob:m.blob,dur:m.dur,w:m.w,h:m.h,au:!!m.au,sc:!!m.sc,im:!!m.im,sys:m.sys||null})),look:LOOK,sk:usedSkins(),ch:{show:C.show,name:C.name,cap:C.cap},nid,tpl,fmt:FMT,lv:[...laneHid],xl:XL.map(o=>({...o})),lm:[...laneMute],ls:[...laneSolo],io:{...io}}}
-const sigNow=()=>JSON.stringify({f:FMT,lv:[...laneHid],xl:XL,tp:tpl,lm:[...laneMute],ls:[...laneSolo],io,lk:LOOK,c:clips.map(stripC),ch:[C.show,C.name,C.cap],n:$('#projName').value,m:Object.keys(medias),t:tabsLib.map(x=>x.name)});
+const sigNow=()=>JSON.stringify({f:FMT,lv:[...laneHid],xl:XL,tp:tpl,lm:[...laneMute],ls:[...laneSolo],io,lk:LOOK,lvol:typeof LVOL==='object'?LVOL:null,c:clips.map(stripC),ch:[C.show,C.name,C.cap],n:$('#projName').value,m:Object.keys(medias),t:tabsLib.map(x=>x.name)});
 function thumbOf(){const tc=document.createElement('canvas');const hz=FMT==='h';tc.width=hz?240:135;tc.height=hz?135:240;try{tc.getContext('2d').drawImage(stage,0,0,tc.width,tc.height);return tc.toDataURL('image/jpeg',.72)}catch(e){return null}}
 async function saveProject(){
  if(!curProj)return;const rec={id:curProj.id,name:$('#projName').value||'Sin título',updated:Date.now(),thumb:thumbOf(),data:snapshot()};
@@ -2468,7 +2549,7 @@ function loadRec(rec){
 }
 const RIFF_MAGIC='RIFFPROJ',RIFF_VER=1,fmtMB=n=>(n/1048576).toFixed(n<10485760?1:0)+' MB';
 function packProject(rec){
- const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Música para Todos Creator v89',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
+ const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Música para Todos Creator v92',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
   data:{clips:d.clips,ch:d.ch,nid:d.nid,tpl:d.tpl||null,fmt:d.fmt||'v',lv:d.lv||[],xl:d.xl||[],lm:d.lm||[],ls:d.ls||[],io:d.io||null,look:d.look||null,sk:d.sk||[],tabs:[],medias:[]}};let off=0;
  d.tabs.forEach(tb=>{const o={id:tb.id,name:tb.name,kind:tb.kind,off:0,len:0};if(tb.bytes){const u=tb.bytes instanceof Uint8Array?tb.bytes:new Uint8Array(tb.bytes);o.off=off;o.len=u.byteLength;off+=u.byteLength;parts.push(u)}head.data.tabs.push(o)});
  d.medias.forEach(m=>{if(!m.blob)return;head.data.medias.push({id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h,au:!!m.au,sc:!!m.sc,im:!!m.im,sys:m.sys||null,type:m.blob.type||'video/mp4',off,len:m.blob.size});off+=m.blob.size;parts.push(m.blob)});
@@ -2841,8 +2922,8 @@ const SCORE=(()=>{
  function otsu(L){const hs=new Float64Array(256);for(let i=0;i<L.length;i++)hs[L[i]]++;const n=L.length;let sa=0;for(let i=0;i<256;i++)sa+=i*hs[i];
   let sb=0,wb=0,best=0,th=128;for(let i=0;i<256;i++){wb+=hs[i];if(!wb)continue;const wf=n-wb;if(!wf)break;sb+=i*hs[i];const mb=sb/wb,mf=(sa-sb)/wf,v=wb*wf*(mb-mf)*(mb-mf);if(v>best){best=v;th=i}}
   return Math.min(th,200)}
- function detect(g){
-  const{w,h,L}=g,t=otsu(L),ink=new Uint8Array(w*h);for(let i=0;i<w*h;i++)ink[i]=L[i]<=t?1:0;
+ function detect(g,tt){
+  const{w,h,L}=g,t=tt||otsu(L),ink=new Uint8Array(w*h);for(let i=0;i<w*h;i++)ink[i]=L[i]<=t?1:0;
   const rf=new Float32Array(h);for(let y=0;y<h;y++){let n=0;const o=y*w;for(let x=0;x<w;x++)n+=ink[o+x];rf[y]=n/w}
   let mx=0;for(let y=0;y<h;y++)if(rf[y]>mx)mx=rf[y];const th=Math.max(.18,mx*.5),thick=Math.max(5,h*.008);
   const lines=[];for(let y=0;y<h;){if(rf[y]>=th){let y1=y;while(y1+1<h&&rf[y1+1]>=th)y1++;if(y1-y+1<=thick)lines.push((y+y1)/2);y=y1+1}else y++}
@@ -2891,7 +2972,7 @@ const SCORE=(()=>{
    p.det.sys.forEach(s=>{n++;x.strokeStyle='#7b5cff';x.fillStyle='rgba(123,92,255,.1)';x.fillRect(s.x0*k,y+s.y0*k,(s.x1-s.x0)*k,(s.y1-s.y0)*k);x.strokeRect(s.x0*k,y+s.y0*k,(s.x1-s.x0)*k,(s.y1-s.y0)*k);
     x.fillStyle='#7b5cff';x.fillRect(s.x0*k,y+s.y0*k,22,18);x.fillStyle='#fff';x.font='700 12px sans-serif';x.textAlign='center';x.fillText(n,s.x0*k+11,y+s.y0*k+13)});y+=hh+8});
   return cv.toDataURL('image/jpeg',.82)}
- async function run(files){const pages=[];for(const f of files){const{im,u}=await loadImg(f);const g=gray(im);URL.revokeObjectURL(u);let det=detect(g);
+ async function run(files){const pages=[];for(const f of files){const{im,u}=await loadImg(f);const g=gray(im);URL.revokeObjectURL(u);let det=detect(g);if(!det.sys.length){const hs=new Uint32Array(256);for(let q=0;q<g.L.length;q++)hs[g.L[q]]++;let bg=0;for(let q=1;q<256;q++)if(hs[q]>hs[bg])bg=q;if(bg-30>det.t){const d2=detect(g,bg-30);if(d2.sys.length)det=d2}}
    if(!det.sys.length)det={...det,sys:[{x0:0,x1:g.w-1,y0:0,y1:g.h-1,gap:Math.max(4,g.h/40),staves:0}],none:true};pages.push({g,det,name:f.name})}
   return{pages,prev:preview(pages),strip:await build(pages)}}
  return{run,detect,gray,build}})();
@@ -2904,8 +2985,8 @@ const scT=document.createElement('canvas');
 function drawScoreClip(c,cl,tm,u,W,H){
  const m=medias[cl.media],img=scImg(m);if(!img||!cl.sys||!cl.sys.length)return;
  const k=flatSk(SKINS[skinId(cl.skin)]),R=tabPx(cl,W,H);let op=cl.op==null?1:cl.op;
- if(tm!=null){const a=tm-cl.start,b=cl.start+cl.dur-tm;op*=Math.min(clamp(a/160,0,1),clamp(b/160,0,1))}if(op<=0)return;
- const tt=(tm==null?0:(tm-cl.start)*SP(cl))+(cl.in||0),sd=scSysMs(cl),ns=cl.sys.length,i=clamp(Math.floor(tt/sd),0,ns-1),f=clamp((tt-i*sd)/sd,0,1),S=cl.sys[i],xNow=S.x+f*S.w;
+ if(tm!=null){const jn=fzJoin(cl),a=jn.i?1e9:tm-cl.start,b=jn.o?1e9:cl.start+cl.dur-tm;op*=Math.min(clamp(a/160,0,1),clamp(b/160,0,1))}if(op<=0)return;
+ const tt=tm==null?(cl.fz?cl.fzAt||0:cl.in||0):srcT(cl,tm),sd=scSysMs(cl),ns=cl.sys.length,i=clamp(Math.floor(tt/sd),0,ns-1),f=clamp((tt-i*sd)/sd,0,1),S=cl.sys[i],xNow=S.x+f*S.w;
  c.save();c.globalAlpha=op;chordPanel(c,k,R,u,W);
  const pad=Math.min(R.h*.08,12*u),s=(R.h-pad*2)/cl.sh*(cl.zoom||1),playX=R.x+R.w*.3,dy=R.y+R.h/2-cl.sh*s/2;
  const tw=Math.max(2,Math.ceil(R.w)),th=Math.max(2,Math.ceil(R.h));if(scT.width!==tw||scT.height!==th){scT.width=tw;scT.height=th}
@@ -2932,7 +3013,7 @@ function addScoreClip(m,start){
  if(!c.sys.length)c.sys=[{x:0,w:m.w}];c.dur=scTotal(c);c.lane=freeLane('s',c.start,c.dur);clips.push(c);select(c.id);renderTL();
  status('Partitura agregada en '+laneName(c.lane)+' · '+c.sys.length+' sistema'+(c.sys.length===1?'':'s')+' a '+c.bpm+' BPM (no suena)','ok');return c}
 function drawScoreLib(){const L=$('#scList');if(!L)return;L.innerHTML='';
- Object.values(medias).filter(m=>m.sc).forEach(m=>{const d=document.createElement('div');d.className='item';d.innerHTML=ico('score')+'<span></span><button class="sec" title="Agregar a la línea de tiempo">'+ico('plus','sm')+'</button><button class="sec" title="Quitar de la biblioteca">'+ico('trash','sm')+'</button>';
+ Object.values(medias).filter(m=>m.sc&&!m.tb).forEach(m=>{const d=document.createElement('div');d.className='item';d.innerHTML=ico('score')+'<span></span><button class="sec" title="Agregar a la línea de tiempo">'+ico('plus','sm')+'</button><button class="sec" title="Quitar de la biblioteca">'+ico('trash','sm')+'</button>';
   d.querySelector('span').textContent=m.name+' · '+((m.sys||[]).length)+' sist.';const[a,b]=d.querySelectorAll('button');a.setAttribute('aria-label','Agregar '+m.name);b.setAttribute('aria-label','Quitar '+m.name+' de la biblioteca');
   a.onclick=()=>addScoreClip(m);b.onclick=()=>{clips.filter(c=>c.media===m.id).forEach(removeClip);try{URL.revokeObjectURL(m.url)}catch(e){}delete medias[m.id];drawLib();renderTL()};L.appendChild(d)})}
 async function scLoad(files){files=[...files].filter(f=>f&&/^image\//.test(f.type));if(!files.length)return status('Elige una imagen PNG o JPG de la partitura.','err');
@@ -2953,7 +3034,7 @@ $('#scCreate').onclick=()=>{if(!scPend)return;const p=scPend;scPend=null;$('#scN
 function syncScoreIns(c){const set=(id,v)=>{const e=$('#'+id);if(e!==document.activeElement)e.value=v};set('sBpm',c.bpm);set('sBars',c.bars);$('#sBeats').value=String(c.beats);set('sZoom',Math.round((c.zoom||1)*100));$('#sZoomO').textContent=Math.round((c.zoom||1)*100)+'%';
  c.skin=skinId(c.skin);document.querySelectorAll('#skinGrid .skin').forEach(b=>{const a=b.dataset.id===c.skin;b.classList.toggle('active',a);b.setAttribute('aria-pressed',a)});
  const e=$('#op');if(e!==document.activeElement)e.value=Math.round((c.op==null?1:c.op)*100);$('#opO').textContent=Math.round((c.op==null?1:c.op)*100)+'%'}
-const scFix=c=>{c.in=Math.min(c.in||0,scTotal(c)-200);c.dur=Math.max(200,Math.round((scTotal(c)-c.in)/SP(c)));renderTL()};
+const scFix=c=>{if(c.fz){renderTL();return}c.in=Math.min(c.in||0,scTotal(c)-200);c.dur=Math.max(200,Math.round((scTotal(c)-c.in)/SP(c)));renderTL()};
 const sOn=(id,fn,ev)=>{$('#'+id)[ev||'oninput']=e=>{const c=selClip();if(!c||c.kind!=='s')return;fn(c,e.target);syncInspector(true)}};
 sOn('sBpm',(c,e)=>{const v=+e.value;if(v>=30&&v<=260){c.bpm=v;scFix(c)}});sOn('sBars',(c,e)=>{const v=Math.round(+e.value);if(v>=1&&v<=16){c.bars=v;scFix(c)}});
 sOn('sBeats',(c,e)=>{c.beats=+e.value||4;scFix(c)},'onchange');sOn('sZoom',(c,e)=>{c.zoom=clamp(e.value/100,.5,2)});
@@ -3040,7 +3121,7 @@ function syncSpeed(c){const box=$('#insSpeed');if(!box)return;box.hidden=!canSt(
 var CLAIM=new Map(),FREEX=0,LM_ROW=null,FREEMIN=4;
 function visL(){const used=new Set(clips.map(c=>c.lane));
  const typed=lord().filter(l=>l>=8||used.has(l)||CLAIM.has(l)||laneHid.has(l)||laneMute.has(l)||laneSolo.has(l));
- const n=Math.max(1,FREEMIN-typed.length)+FREEX,fr=[];for(let i=1;i<=n;i++)fr.push(-i);return fr.concat(typed)}
+ const n=(typed.length?0:1)+FREEX,fr=[];for(let i=1;i<=n;i++)fr.push(-i);return fr.concat(typed)}
 function claimFirst(k,L){const c=[...CLAIM.keys()].filter(l=>CLAIM.get(l)===k&&L.includes(l));return c.concat(L.filter(l=>!c.includes(l)))}
 function claimLane(k){const vis=visL();let id=LANES(k).find(l=>l<8&&!clips.some(x=>x.lane===l)&&!vis.includes(l));
  if(id==null)id=LANES(k).find(l=>l>=8&&!clips.some(x=>x.lane===l)&&!CLAIM.has(l));if(id==null)id=addLane(k,true);if(id==null)return null;
@@ -3052,7 +3133,7 @@ function dropFree(c){const d=dc;if(d&&d.nl!=null&&xlOf(d.nl))return d.nl;
 function dragEnd(d){if(d.nl!=null&&!clips.some(x=>x.lane===d.nl))XL=XL.filter(o=>o.id!==d.nl);
  if(d.lane0!=null&&d.c.lane!==d.lane0&&!curVL.includes(d.c.lane)){if(FREEX>0)FREEX--;status('Canal libre → '+laneName(d.c.lane),'ok')}}
 function freeLabel(l){const d=document.createElement('div');d.dataset.lane=l;d.className='lfree';
- d.innerHTML='<span class="ln">Canal libre</span>';d.title='Canal libre: elige qué va aquí con + o arrastra un clip';
+ d.innerHTML='<span class="ln">Sin canales</span>';d.title=T('Aún no hay canales · agrega uno con + Canal o desde la biblioteca');
  const b=document.createElement('button');b.type='button';b.className='lb add';b.innerHTML=ico('plus','sm');b.setAttribute('aria-label','Elegir qué va en este canal libre');b.setAttribute('aria-haspopup','menu');
  b.title='Elegir qué va en este canal: video, tab, partitura, acordes, texto, imagen o audio';b.onclick=e=>{e.stopPropagation();LM_ROW=l;laneMenu(true,b)};d.appendChild(b);return d}
 function laneMenuPick(k){const row=LM_ROW;LM_ROW=null;laneMenu(false);
@@ -3088,12 +3169,12 @@ async function loadImages(files,lane){files=[...files].filter(Boolean);let st=t,
 const imT=document.createElement('canvas');
 function drawImageClip(c,cl,tm,u,W,H){const m=medias[cl.media],img=scImg(m);if(!img)return;const R=tabPx(cl,W,H);let op=cl.op==null?1:cl.op;
  if(tm!=null)op*=Math.min(clamp((tm-cl.start)/160,0,1),clamp((cl.start+cl.dur-tm)/160,0,1));if(op<=0||R.w<2||R.h<2)return;
- const iw=m.w||img.naturalWidth,ih=m.h||img.naturalHeight;let dx=R.x,dy=R.y,dw=R.w,dh=R.h,sx=0,sy=0,sw=iw,sh=ih;
+ let iw=m.w||img.naturalWidth,ih=m.h||img.naturalHeight,ox=0,oy=0;{const q=cl.icrop;if(q){ox=q.x*iw;oy=q.y*ih;iw=q.w*iw;ih=q.h*ih}}let dx=R.x,dy=R.y,dw=R.w,dh=R.h,sx=0,sy=0,sw=iw,sh=ih;
  if(cl.fit==='cover'){const k=Math.max(R.w/iw,R.h/ih);sw=R.w/k;sh=R.h/k;sx=(iw-sw)/2;sy=(ih-sh)/2}
  else if(cl.fit!=='fill'){const k=Math.min(R.w/iw,R.h/ih);dw=iw*k;dh=ih*k;dx=R.x+(R.w-dw)/2;dy=R.y+(R.h-dh)/2}
  const r=clamp(cl.rad||0,0,50)/100*Math.min(dw,dh),tw=Math.max(1,Math.ceil(dw)),th=Math.max(1,Math.ceil(dh));
  if(imT.width!==tw||imT.height!==th){imT.width=tw;imT.height=th}const g=imT.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,tw,th);
- g.save();if(r>0){rr(g,0,0,tw,th,r);g.clip()}g.imageSmoothingEnabled=true;try{g.imageSmoothingQuality='high'}catch(e){}g.drawImage(img,sx,sy,sw,sh,0,0,tw,th);g.restore();
+ g.save();if(r>0){rr(g,0,0,tw,th,r);g.clip()}g.imageSmoothingEnabled=true;try{g.imageSmoothingQuality='high'}catch(e){}g.drawImage(img,sx+ox,sy+oy,sw,sh,0,0,tw,th);g.restore();
  c.save();c.globalAlpha=op;if(cl.sh){c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=22*u;c.shadowOffsetY=7*u}c.drawImage(imT,0,0,tw,th,dx,dy,dw,dh);c.restore()}
 function drawImages(c,tm,u,W,H){clips.filter(x=>x.kind==='i'&&showsAt(x,tm)).sort((a,b)=>zOf(a)-zOf(b)).forEach(x=>drawImageClip(c,x,tm,u,W,H))}
 function drawImgLib(){const L=$('#imgList');if(!L)return;L.innerHTML='';
@@ -3623,7 +3704,7 @@ $('#libScore').addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfe
 $('#imgView').addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f&&(/\.pdf$/i.test(f.name)||f.type==='application/pdf')){e.preventDefault();e.stopImmediatePropagation();$('#imgView').classList.remove('over');closeImgDlg();openPdf(f,'t')}},true);
 
 /* ══ v78: accesos rápidos al costado del lienzo, partitura desde imagen o PDF ══ */
-var QA8=[['t','music','Tab','Tab de Guitar Pro (.gp, .gp5, .gpx…): suena y avanza sincronizada'],['s','score','Partitura','Partitura desde una imagen o un PDF: avanza con un cursor a tu tempo'],
+var QA8=[['t','music','Tab','Guitar Pro (suena), o imagen o PDF de una tab (avanza con un cursor)'],['s','score','Partitura','Partitura desde una imagen o un PDF: avanza con un cursor a tu tempo'],
  ['c','chord','Acordes','Banco de acordes con diagramas, o crea el tuyo'],['x','text','Texto','Título, letra o nota encima del video'],['i','img','Imagen','Foto, logo o portada encima del video'],['a','wave','Audio','Pista, voz o metrónomo (MP3, WAV, M4A…)'],['k','palette','Skin','Crea tu propio skin: colores, fondo y esquinas para la tab, la partitura y los acordes']];
 function qaIsOpen(){try{return localStorage.getItem('riff-qa')!=='0'}catch(e){return true}}
 function qaPad(){const d=$('#qaDock'),w=$('#stageWrap');if(!d||!w)return 0;const x=d.offsetParent?d.offsetWidth+10:0;const p=(12+x)+'px';if(w.style.paddingLeft!==p)w.style.paddingLeft=p;return x}
@@ -3644,9 +3725,21 @@ async function pickScore(){if(playing)pause();if($('#libScore').hidden)openLib('
 async function pickTab(){if(playing)pause();
  const k=await askChoice(T('Agregar tablatura'),T('¿De dónde viene tu tab?'),[
   {k:'gp',ic:'music',t:T('Archivo Guitar Pro'),d:T('.gp, .gp3, .gp4, .gp5, .gpx, .gp7: suena y avanza con el video.')},
-  {k:'pdf',ic:'pdf',t:T('Desde un PDF'),d:T('Eliges las páginas y se leen los números de la tab.')},
-  {k:'img',ic:'img',t:T('Desde una imagen'),d:T('Captura o foto de una tab (texto o dibujada por Guitar Pro, Songsterr…).')}]);
- if(k==='gp')$('#gpPicker').click();else if(k==='pdf'){PDFUI.mode='t';$('#pdfPicker').click()}else if(k==='img')openImgDlg()}
+  {k:'img',ic:'img',t:T('Desde una imagen'),d:T('PNG o JPG: la tab se ve tal cual y avanza con un cursor, igual que una partitura.')},
+  {k:'pdf',ic:'pdf',t:T('Desde un PDF'),d:T('Eliges las páginas: la tab se ve tal cual y avanza con un cursor, igual que una partitura.')},
+  {k:'read',ic:'scan',t:T('Leer los números de la tab'),d:T('Opcional: convierte una tab de imagen o texto en notas que suenan.')}]);
+ if(k==='gp')$('#gpPicker').click();else if(k==='pdf')tabAsScore('pdf');else if(k==='img')tabAsScore('img');else if(k==='read')openImgDlg()}
+/* v90 · Tab desde imagen o PDF = mismo flujo que Partitura (detecta los sistemas de 6 líneas y los une en una tira que avanza) */
+function tabAsScore(k){if(playing)pause();if($('#libScore').hidden)openLib('score');status(T('Tab como imagen: se detectan los sistemas y avanzan con un cursor, igual que una partitura'),'ok');
+ if(k==='pdf'){PDFUI.mode='s';$('#pdfPicker').click()}else $('#scPicker').click()}
+$('#addTabImg').onclick=()=>tabAsScore('img');$('#addTabPdf').onclick=()=>tabAsScore('pdf');$('#addTabRead').onclick=()=>openImgDlg();
+Object.assign(I18N_EN,{'PNG o JPG: la tab se ve tal cual y avanza con un cursor, igual que una partitura.':'PNG or JPG: the tab is shown as is and scrolls with a cursor, just like sheet music.',
+ 'Eliges las páginas: la tab se ve tal cual y avanza con un cursor, igual que una partitura.':'Pick the pages: the tab is shown as is and scrolls with a cursor, just like sheet music.',
+ 'Leer los números de la tab':'Read the tab numbers','Opcional: convierte una tab de imagen o texto en notas que suenan.':'Optional: turns an image or text tab into notes that play.',
+ 'Tab como imagen: se detectan los sistemas y avanzan con un cursor, igual que una partitura':'Tab as an image: the systems are detected and scroll with a cursor, just like sheet music',
+ 'Tab desde imagen':'Tab from image','Tab desde PDF':'Tab from PDF',
+ 'Imagen o PDF: se muestra la tab tal cual, avanzando con un cursor a tu tempo, igual que en Partitura.':'Image or PDF: the tab is shown as is, scrolling with a cursor at your tempo, just like Sheet music.',
+ 'Opcional: lee una tab de imagen o texto para que suene y avance nota por nota (puedes corregirla antes).':'Optional: reads an image or text tab so it plays and moves note by note (you can fix it first).'});
 Object.assign(I18N_EN,{'Agregar tablatura':'Add tab','¿De dónde viene tu tab?':'Where does your tab come from?','Archivo Guitar Pro':'Guitar Pro file',
  '.gp, .gp3, .gp4, .gp5, .gpx, .gp7: suena y avanza con el video.':'.gp, .gp3, .gp4, .gp5, .gpx, .gp7: plays and scrolls with the video.',
  'Desde un PDF':'From a PDF','Eliges las páginas y se leen los números de la tab.':'Pick the pages and the tab numbers are read.',
@@ -4569,7 +4662,7 @@ function fixApply(){const a=$('#app');if(!a)return;const on=fixOk(),was=a.classL
  if(!on){const d=$('#qaDock');if(d)d.style.maxHeight='';if(was){FIXL.thF=lay.th;if(FIXL.thC!=null)lay.th=FIXL.thC;root.style.setProperty('--th',lay.th+'px')}return}
  const top=$('#top').offsetHeight||50,av=innerHeight-top;
  if(!was){FIXL.thC=lay.th;lay.th=FIXL.thF!=null?FIXL.thF:Math.max(lay.th,Math.round(av*.46))}
- lay.th=clamp(lay.th,150,av-230);root.style.setProperty('--th',lay.th+'px');
+ lay.th=clamp(lay.th,150,Math.max(150,av-110));root.style.setProperty('--th',lay.th+'px');
  /* ancho de la columna: lo que pide un lienzo 9:16 a todo el alto, más el dock «Agregar» y márgenes */
  const tp=$('#transport').offsetHeight||56,dk=($('#qaDock').offsetWidth||80)+18,hh=av-tp-30,pw=clamp(Math.round(hh*9/16)+dk+30,380,Math.round(innerWidth*.44));
  root.style.setProperty('--pw',pw+'px');
@@ -4593,6 +4686,269 @@ Object.assign(I18N_EN,{'Diseño fijo':'Fixed layout','Cambiar trastes, dedos, no
  'Diseño fijo: la vista previa queda a la derecha y la línea de tiempo tiene su propio espacio':'Fixed layout: the preview stays on the right and the timeline gets its own space',
  'Diseño clásico: la línea de tiempo va debajo de la vista previa':'Classic layout: the timeline goes below the preview',
  'Vista previa fija a la derecha y línea de tiempo con su propio espacio (clic para volver al diseño clásico)':'Preview fixed on the right and the timeline with its own space (click to go back to the classic layout)'});
+
+/* ═══ v90 · lienzo vacío: el botón + ofrece agregar cualquier cosa ═══ */
+async function pickAny(slot){if(playing)pause();const O=[{k:'v',ic:'film',t:T('Video'),d:T('Una toma o varias; también puedes soltarla aquí.')}];
+ QA8.forEach(([k,ic,t,tip])=>{if(k!=='k')O.push({k,ic,t:T(t),d:T(tip)})});
+ const k=await askChoice(T('Agregar al video'),T('¿Qué quieres agregar?'),O);if(!k)return;
+ if(k==='v'){pickSlot=slot==null?null:slot;$('#videoPicker').click()}else qaAct(k)}
+function canvasEmpty(){return !exporting&&!!curProj&&!clips.length}
+var _renderSlotLayer90=renderSlotLayer;
+renderSlotLayer=function(){_renderSlotLayer90.apply(this,arguments);const L=$('#slotLayer');if(!L)return;const em=canvasEmpty();
+ L.querySelectorAll('.slotBtn').forEach((b,i)=>{const any=em&&L.querySelectorAll('.slotBtn').length===1;if(b.dataset.any===String(any))return;b.dataset.any=String(any);
+  if(any){b.lastChild.textContent=T('Agregar');b.title=T('Agregar video, tab, partitura, acordes, texto, imagen o audio (o suelta un video aquí)');b.setAttribute('aria-label',T('Agregar al video'));const sl=b.onclick;b._v=sl;b.onclick=()=>pickAny(0)}});
+ let c=L.querySelector('.anyBtn');const need=em&&!L.querySelector('.slotBtn');
+ if(need&&!c){c=document.createElement('button');c.type='button';c.className='slotBtn anyBtn';c.style.left='50%';c.style.top='50%';c.innerHTML='<span class="pl">'+ico('plus')+'</span><span></span>';c.lastChild.textContent=T('Agregar');
+  c.title=T('Agregar video, tab, partitura, acordes, texto, imagen o audio (o suelta un video aquí)');c.setAttribute('aria-label',T('Agregar al video'));c.onclick=()=>pickAny(null);L.appendChild(c)}
+ else if(!need&&c)c.remove()};
+/* el botón también se refresca cuando cambia la cantidad de clips (agregar, borrar, deshacer) */
+{let n0=-1;setInterval(()=>{if(!curProj||exporting)return;const n=clips.length;if((n===0)!==(n0===0)){n0=n;slotKey='';renderSlotLayer()}else n0=n},400)}
+Object.assign(I18N_EN,{'Guitar Pro (suena), o imagen o PDF de una tab (avanza con un cursor)':'Guitar Pro (plays), or an image or PDF of a tab (scrolls with a cursor)','Agregar':'Add','¿Qué quieres agregar?':'What do you want to add?','Una toma o varias; también puedes soltarla aquí.':'One take or several; you can also drop it here.',
+ 'Agregar video, tab, partitura, acordes, texto, imagen o audio (o suelta un video aquí)':'Add video, tab, sheet music, chords, text, image or audio (or drop a video here)'});
+/* ═══ v91 · canales con volumen propio y Supr para quitarlos, sin «Canal libre», inspector sin pestañas, línea de tiempo más alta,
+   partitura/tab de imagen o PDF sistema por sistema y «Congelar imagen» ═══ */
+/* ── volumen por canal: LVOL[l] (0 a 1.5) multiplica el volumen de cada clip del canal */
+var LVOL={},LSEL=null;
+function laneV(l){const v=LVOL[l];return typeof v==='number'&&isFinite(v)?v:1}
+function lvolUi(inp,l){const v=Math.round(laneV(l)*100);inp.value=v;inp.style.setProperty('--v',(v/150*100)+'%');const tx=T('Volumen del canal')+' '+laneName(l)+': '+v+'%';inp.title=tx+' · '+T('doble clic: 100%');inp.setAttribute('aria-valuetext',v+'%')}
+function setLaneVol(l,v){v=clamp(+v,0,150)/100;if(Math.abs(v-1)<.005)delete LVOL[l];else LVOL[l]=v;applyGains()}
+var _drawLabels91=drawLabels;
+drawLabels=function(){const lb=$('#tlLabels'),xk=LSEL+'|'+(LH>=34);if(lb.dataset.x!==xk){lb.dataset.k='';lb.dataset.x=xk}const k0=lb.dataset.k;_drawLabels91();if(lb.dataset.k===k0)return;
+ lb.querySelectorAll(':scope>div[data-lane]').forEach(d=>{const l=+d.dataset.lane;if(l<0)return;d.classList.toggle('lsel',l===LSEL);
+  if(laneHasAudio(l)&&LH>=34){const r=document.createElement('input');r.type='range';r.className='lvol';r.min=0;r.max=150;r.step=1;r.setAttribute('aria-label',T('Volumen del canal')+' '+laneName(l));lvolUi(r,l);
+   r.oninput=()=>{setLaneVol(l,r.value);lvolUi(r,l)};r.ondblclick=e=>{e.stopPropagation();setLaneVol(l,100);lvolUi(r,l)};r.onpointerdown=e=>e.stopPropagation();r.onclick=e=>e.stopPropagation();
+   d.classList.add('hv');d.appendChild(r)}
+  d.addEventListener('click',e=>{if(e.target.closest('button,input'))return;laneSel(LSEL===l?null:l)})})};
+/* seleccionar un canal (clic en su cabecera) y quitarlo con Supr */
+function laneSel(l){LSEL=l;if(l!=null&&sel!=null)select(null);document.querySelectorAll('#tlLabels>div[data-lane]').forEach(d=>d.classList.toggle('lsel',+d.dataset.lane===l));
+ document.querySelectorAll('#tlInner .lane').forEach(d=>d.classList.remove('lsel'));if(l!=null){const i=curVL.indexOf(l),ln=[...document.querySelectorAll('#tlInner .lane')][i];if(ln)ln.classList.add('lsel');
+  status(T('Canal')+' '+laneName(l)+' '+T('seleccionado · Supr lo quita'),'ok')}$('#tlLabels').dataset.x=LSEL+'|'+(LH>=34)}
+async function delLane(l){if(l==null||l<0)return;if(xlOf(l)){await removeLane(l);if(!xlOf(l)){delete LVOL[l];LSEL=null;renderTL()}return}
+ const n=clips.filter(c=>c.lane===l).length,nm=laneName(l);
+ if(n&&!(await askDlg(T('Quitar canal'),T('Se quitará')+' '+nm+' '+(n===1?T('con su clip'):T('con sus')+' '+n+' clips')+'. '+T('Puedes deshacerlo con Ctrl+Z.'),T('Quitar canal'))))return;
+ if(playing)pause();clips.filter(c=>c.lane===l).forEach(removeClip);CLAIM.delete(l);laneMute.delete(l);laneSolo.delete(l);laneHid.delete(l);delete LVOL[l];LSEL=null;applyGains();renderTL();syncVideos();status(T('Canal')+' '+nm+' '+T('quitado'),'ok')}
+addEventListener('keydown',e=>{if(LSEL==null||(e.code!=='Delete'&&e.code!=='Backspace'))return;const tg=e.target;
+ if(/INPUT|SELECT|TEXTAREA/.test(tg.tagName)&&tg.type!=='range'&&tg.type!=='checkbox')return;if(tg.isContentEditable)return;
+ if(document.querySelector('.mdlg:not([hidden])')||!$('#dlg').hidden)return;if(sel!=null)return;
+ e.preventDefault();e.stopImmediatePropagation();delLane(LSEL)},true);
+var _select91=select;select=function(id){if(id!=null&&LSEL!=null){LSEL=null;document.querySelectorAll('#tlLabels .lsel,#tlInner .lane.lsel').forEach(d=>d.classList.remove('lsel'));$('#tlLabels').dataset.x=''}return _select91.apply(this,arguments)};
+addEventListener('pointerdown',e=>{if(LSEL!=null&&!e.target.closest('#tlLabels,#dlg,.mdlg'))laneSel(null)},true);
+/* guardar el volumen de cada canal con el proyecto */
+var _snapshot91=snapshot;snapshot=function(){const o=_snapshot91();o.lvol={...LVOL};return o};
+var _loadRec91=loadRec;loadRec=function(rec){const r=_loadRec91.apply(this,arguments);LVOL={};LSEL=null;const v=rec&&rec.data&&rec.data.lvol;if(v&&typeof v==='object')for(const k in v){const n=+k,x=+v[k];if(Number.isInteger(n)&&n>=0&&n<64&&isFinite(x))LVOL[n]=clamp(x,0,1.5)}applyGains();$('#tlLabels').dataset.k='';renderTL();lastSig=sigNow();return r};
+var _resetState91=resetState;resetState=function(){LVOL={};LSEL=null;return _resetState91.apply(this,arguments)};
+
+/* ── inspector: Ajustes, Estilo y Animación a la vez (las pestañas siguen como API interna: insTabSet solo recuerda la sección) */
+insTabSet=function(p){INSP=p||'aj';document.querySelectorAll('#insTabs [role=tab]').forEach(b=>{const a=b.dataset.p===INSP;b.setAttribute('aria-selected',a?'true':'false');b.tabIndex=a?0:-1});
+ const none=$('#insTabs').hidden;$('#insPAj').hidden=false;$('#insPEs').hidden=none||$('#ipEs').hidden;$('#insPAn').hidden=none||$('#ipAn').hidden};
+
+/* ── PDF o imagen: todo completo o cada sistema como un clip independiente */
+var SCSPLIT='all';
+function scSplitUi(){const n=scPend&&scPend.sys?scPend.sys.length:0;$('#scSplitRow').hidden=n<2;
+ $('#scSplit').querySelectorAll('[role=radio]').forEach(b=>{const on=b.dataset.m===SCSPLIT;b.setAttribute('aria-checked',on?'true':'false');b.tabIndex=on?0:-1});
+ $('#scSplitH').textContent=SCSPLIT==='each'?T('Cada sistema va en su propio clip, uno tras otro: puedes moverlos, borrarlos o cambiar su tempo por separado.')+(n?' ('+n+' clips)':''):T('Una sola tira que avanza de principio a fin.')}
+$('#scSplit').querySelectorAll('[role=radio]').forEach(b=>b.onclick=()=>{SCSPLIT=b.dataset.m;scSplitUi()});
+$('#scSplit').addEventListener('keydown',e=>{if(!/^Arrow(Left|Right|Up|Down)$/.test(e.key))return;e.preventDefault();e.stopPropagation();SCSPLIT=SCSPLIT==='all'?'each':'all';scSplitUi();$('#scSplit [aria-checked="true"]').focus()});
+var _scLoad91=scLoad;scLoad=async function(){const r=await _scLoad91.apply(this,arguments);scSplitUi();return r};
+const blobImg=b=>new Promise((res,rej)=>{const u=URL.createObjectURL(b),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=e=>{URL.revokeObjectURL(u);rej(e)};im.src=u});
+var _scCreate91=$('#scCreate').onclick;
+$('#scCreate').onclick=async function(){if(!scPend)return;const p=scPend;if(SCSPLIT!=='each'||!p.sys||p.sys.length<2)return _scCreate91.apply(this,arguments);
+ scPend=null;$('#scNew').hidden=true;if(playing)pause();status(T('Separando los sistemas…'));
+ try{const img=await blobImg(p.blob),S=p.sys,out=[];let st=t,lane=null;
+  for(let i=0;i<S.length;i++){const a=S[i],x0=i?Math.round((S[i-1].x+S[i-1].w+a.x)/2):0,x1=i<S.length-1?Math.round((a.x+a.w+S[i+1].x)/2):p.w,w=Math.max(2,x1-x0);
+   const cv=document.createElement('canvas');cv.width=w;cv.height=p.h;cv.getContext('2d').drawImage(img,x0,0,w,p.h,0,0,w,p.h);
+   const b=await new Promise(r=>cv.toBlob(r,'image/png'));if(!b)throw new Error('toBlob');
+   const m={id:nid++,name:p.name+' · '+T('sistema')+' '+(i+1),url:URL.createObjectURL(b),blob:b,dur:36000,w,h:p.h,sc:true,sys:[{x:a.x-x0,w:a.w}]};medias[m.id]=m;
+   const c=addScoreClip(m,st);if(lane==null)lane=c.lane;else if(c.lane!==lane&&!clips.some(x=>x!==c&&x.lane===lane&&x.start<cEnd(c)&&cEnd(x)>c.start))c.lane=lane;st=cEnd(c);out.push(c)}
+  drawLib();if(out[0])select(out[0].id);renderTL();status(S.length+' '+T('sistemas agregados como clips separados, uno tras otro'),'ok')}
+ catch(e){console.error(e);status(T('No pude separar los sistemas. Prueba con «Todo completo».'),'err')}};
+
+/* ── Congelar imagen: una parte «quieta» (clip fz) que muestra el primer instante del clip y luego este avanza.
+   El clip congelado va en el mismo canal, justo antes; se ve rayado en azul hielo y sigue el estilo del clip original. */
+var _srcT91=srcT;srcT=function(c,tm){return c&&c.fz?(c.fzAt||0):_srcT91(c,tm)};
+var _srcLenOf91=srcLenOf;srcLenOf=function(c){return c&&c.fz?(c.in||0)+36e5:_srcLenOf91(c)};
+var _canSt91=canSt;canSt=function(c){return !!c&&!c.fz&&_canSt91(c)};
+function fzPart(c){return c?clips.find(x=>x.fz&&x.fzOf===c.id):null}
+function fzJoin(cl){const r={i:false,o:false};if(!cl||cl.id==null)return r;
+ if(cl.fz)r.o=clips.some(x=>x!==cl&&!x.fz&&x.lane===cl.lane&&x.kind===cl.kind&&Math.abs(x.start-cl.start-cl.dur)<3);
+ else r.i=clips.some(x=>x.fz&&x.lane===cl.lane&&x.kind===cl.kind&&Math.abs(x.start+x.dur-cl.start)<3);return r}
+const FZK=new Set(['id','kind','start','in','dur','lane','fz','fzAt','fzOf','fzMv','el','gnode','sp','mute','vol','src']);
+function fzSync(cl){if(!cl||cl.id==null||!clips.length)return;let a,b;if(cl.fz){a=cl;b=byId(cl.fzOf)}else{b=cl;a=fzPart(cl)}if(!a||!b)return;
+ const src=sel===a.id?a:sel===b.id?b:null;if(!src)return;const dst=src===a?b:a;
+ for(const k in src){if(FZK.has(k))continue;const v=src[k];if(v&&typeof v==='object'){const j=JSON.stringify(v);if(JSON.stringify(dst[k])!==j)dst[k]=JSON.parse(j)}else if(dst[k]!==v)dst[k]=v}}
+function fzSyncSel(){if(sel==null)return;const c=byId(sel);if(c&&(c.fz||fzPart(c)))fzSync(c)}
+var _frame91=frame;frame=function(){try{fzSyncSel()}catch(e){}return _frame91.apply(this,arguments)};
+var _drawTabClip91=drawTabClip;drawTabClip=function(c,cl){fzSync(cl);return _drawTabClip91.apply(this,arguments)};
+var _drawScoreClip91=drawScoreClip;drawScoreClip=function(c,cl){fzSync(cl);return _drawScoreClip91.apply(this,arguments)};
+function freezeSel(){const c=selClip();
+ if(!c)return status(T('Selecciona una tab o una partitura y pulsa Congelar imagen'),'err');
+ if(c.fz){$('#frzDur').focus();return status(T('Esta parte ya está congelada · cambia cuánto dura en el inspector o arrastrando su borde'),'ok')}
+ if(c.kind!=='t'&&c.kind!=='s')return status(c.kind==='i'?T('Una imagen ya está quieta: Congelar imagen sirve para tabs y partituras (también las de imagen o PDF)'):T('Congelar imagen sirve para tabs y partituras (también las de imagen o PDF)'),'err');
+ if(fzPart(c))return status(T('Este clip ya empieza congelado · cambia cuánto dura en el inspector'),'ok');
+ if(playing)pause();
+ const prev=clips.filter(x=>x!==c&&x.lane===c.lane&&cEnd(x)<=c.start+1).map(cEnd),pe=prev.length?Math.max(...prev):0;let st,D,mv=0;
+ if(c.start-pe>=200){st=pe;D=Math.round(c.start-pe)}
+ else{D=(t>c.start+200&&t<cEnd(c)-200)?Math.round(t-c.start):2000;st=c.start;const s0=c.start;clips.forEach(x=>{if(x.lane===c.lane&&x.start>=s0-1)x.start+=D});mv=D}
+ const f=cloneClip(c);f.fz=true;f.fzAt=Math.round(_srcT91(c,c.start));f.fzOf=c.id;f.fzMv=mv;f.start=st;f.dur=D;f.in=36e5;f.mute=true;delete f.sp;delete f.lk0;
+ clips.push(f);select(f.id);renderTL();syncVideos();syncInspector();
+ status(mv?T('Imagen congelada')+' '+(D/1000).toFixed(1)+' s '+T('al inicio del clip; el clip y lo que sigue en su canal se corrieron para dejarle espacio'):T('Imagen congelada')+' '+(D/1000).toFixed(1)+' s '+T('antes de que arranque (ocupa el espacio vacío del canal)'),'ok')}
+$('#bFrz').onclick=freezeSel;
+function frzSync(){const c=selClip(),f=c?(c.fz?c:fzPart(c)):null,box=$('#insFrz');box.hidden=!f;if(!f)return;
+ const m=byId(f.fzOf),nm=m?(m.kind==='s'?T('La partitura'):T('La tab')):T('El clip');$('#frzTxt').textContent=nm+' '+T('se ve quieta')+' '+(f.dur/1000).toFixed(1)+' s '+T('y luego avanza. En la línea de tiempo la parte quieta va rayada en azul.');
+ const e=$('#frzDur');if(e!==document.activeElement)e.value=(f.dur/1000).toFixed(1)}
+var _syncInspector91=syncInspector;syncInspector=function(){const r=_syncInspector91.apply(this,arguments);try{frzSync()}catch(e){}return r};
+$('#frzDur').onchange=e=>{const c=selClip(),f=c?(c.fz?c:fzPart(c)):null;if(!f)return;const v=+e.target.value;if(!(v>=.2&&v<=600)){frzSync();return}
+ const nd=Math.round(v*1000),d=nd-f.dur;if(!d)return;if(playing)pause();
+ if(f.fzMv){const e0=cEnd(f);clips.forEach(x=>{if(x!==f&&x.lane===f.lane&&x.start>=e0-1)x.start+=d});f.dur=nd;f.fzMv=Math.max(0,f.fzMv+d)}
+ else{const ns=f.start-d;if(ns<0){f.dur=f.dur+f.start;f.start=0}else{f.start=ns;f.dur=nd}}
+ renderTL();syncVideos();syncInspector()};
+$('#frzDel').onclick=()=>{const c=selClip(),f=c?(c.fz?c:fzPart(c)):null;if(!f)return;if(playing)pause();const m=byId(f.fzOf),e0=cEnd(f),d=f.dur,mv=f.fzMv;removeClip(f);
+ if(mv)clips.forEach(x=>{if(x.lane===f.lane&&x.start>=e0-1)x.start=Math.max(0,x.start-d)});if(m)select(m.id);renderTL();syncVideos();syncInspector();status(T('Congelado quitado'),'ok')};
+var _renderTL91=renderTL;renderTL=function(){const r=_renderTL91.apply(this,arguments);
+ tlI.querySelectorAll('.clip').forEach(d=>{const c=byId(+d.dataset.id);if(!c||!c.fz)return;d.classList.add('frz');const mb=d.querySelector('.mbtn');if(mb)mb.remove();const cv=d.querySelector('canvas');if(cv)cv.remove();
+  const n=d.querySelector('.n');if(n){n.innerHTML=ico('frz','sm')+'<span class="frzT"></span>';n.lastChild.textContent=T('Congelada')}d.title=T('Imagen congelada: aquí la tab o partitura está quieta');
+  d.setAttribute('aria-label',T('Imagen congelada')+', '+mss(c.start)+' a '+mss(cEnd(c))+'. '+T('Intro selecciona, Supr elimina'))});
+ if(LSEL!=null){const i=curVL.indexOf(LSEL);if(i<0)LSEL=null;else{const ln=[...tlI.querySelectorAll('.lane')][i];if(ln)ln.classList.add('lsel')}}return r};
+/* atajo: F congela (sin Ctrl) cuando hay una tab o partitura seleccionada — no; F ya es pantalla completa. Sin atajo para no chocar. */
+
+Object.assign(I18N_EN,{'Volumen del canal':'Channel volume','doble clic: 100%':'double-click: 100%','Canal':'Channel','seleccionado · Supr lo quita':'selected · Delete removes it',
+ 'Quitar canal':'Remove channel','Se quitará':'This will remove','con su clip':'with its clip','con sus':'with its','Puedes deshacerlo con Ctrl+Z.':'You can undo it with Ctrl+Z.','quitado':'removed',
+ 'Cada sistema va en su propio clip, uno tras otro: puedes moverlos, borrarlos o cambiar su tempo por separado.':'Each system goes in its own clip, one after another: you can move, delete or retime them separately.',
+ 'Una sola tira que avanza de principio a fin.':'A single strip that scrolls from start to end.','Separando los sistemas…':'Splitting the systems…','sistema':'system',
+ 'sistemas agregados como clips separados, uno tras otro':'systems added as separate clips, one after another','No pude separar los sistemas. Prueba con «Todo completo».':'Could not split the systems. Try «All together».',
+ 'Cómo insertarla':'How to insert it','Todo completo':'All together','Sistema por sistema':'System by system',
+ 'Selecciona una tab o una partitura y pulsa Congelar imagen':'Select a tab or sheet music and press Freeze image',
+ 'Esta parte ya está congelada · cambia cuánto dura en el inspector o arrastrando su borde':'This part is already frozen · change its length in the inspector or by dragging its edge',
+ 'Una imagen ya está quieta: Congelar imagen sirve para tabs y partituras (también las de imagen o PDF)':'An image is already still: Freeze image works on tabs and sheet music (including image or PDF ones)',
+ 'Congelar imagen sirve para tabs y partituras (también las de imagen o PDF)':'Freeze image works on tabs and sheet music (including image or PDF ones)',
+ 'Este clip ya empieza congelado · cambia cuánto dura en el inspector':'This clip already starts frozen · change its length in the inspector',
+ 'Imagen congelada':'Frozen image','al inicio del clip; el clip y lo que sigue en su canal se corrieron para dejarle espacio':'at the start of the clip; the clip and what follows on its channel moved to make room',
+ 'antes de que arranque (ocupa el espacio vacío del canal)':'before it starts (fills the empty space on the channel)','La partitura':'The sheet music','La tab':'The tab','El clip':'The clip',
+ 'se ve quieta':'stays still for','y luego avanza. En la línea de tiempo la parte quieta va rayada en azul.':'and then moves. On the timeline the still part is striped in blue.',
+ 'Congelado quitado':'Freeze removed','Congelada':'Frozen','Imagen congelada: aquí la tab o partitura está quieta':'Frozen image: the tab or sheet music is still here',
+ 'Intro selecciona, Supr elimina':'Enter selects, Delete removes','Congelar imagen':'Freeze image','Quieta durante (s)':'Still for (s)','Quitar el congelado':'Remove the freeze',
+ 'Congelar imagen: la tab o partitura seleccionada empieza quieta y luego avanza':'Freeze image: the selected tab or sheet music starts still and then moves',
+ 'Ajustes':'Settings','Estilo':'Style','Animación':'Animation','Posición':'Position',
+ 'Arrastra el elemento en el lienzo para moverlo y usa sus esquinas para cambiar el tamaño.':'Drag the element on the canvas to move it and use its corners to resize it.',
+ 'Sin canales':'No channels','Aún no hay canales · agrega uno con + Canal o desde la biblioteca':'No channels yet · add one with + Channel or from the library'});
+
+/* ═══ v92 · selección múltiple de clips, panel Tab en cuadrícula con las tabs del video, inspector en acordeón ═══ */
+/* ── inspector en acordeón: cada sección (Ajustes, Estilo, Animación) se pliega con su barra; se recuerda */
+var ACC=(()=>{try{return JSON.parse(localStorage.getItem('riff-acc')||'{}')||{}}catch(e){return{}}})();
+function accUi(){document.querySelectorAll('#right .accB').forEach(b=>{const p=b.dataset.p,col=!!ACC[p];b.setAttribute('aria-expanded',col?'false':'true');$('#'+p).classList.toggle('col',col)})}
+function accSet(p,col){ACC[p]=!!col;try{localStorage.setItem('riff-acc',JSON.stringify(ACC))}catch(e){}accUi()}
+document.querySelectorAll('#right .accB').forEach(b=>b.onclick=()=>accSet(b.dataset.p,!ACC[b.dataset.p]));accUi();
+var _editText92=editText;editText=function(){if(ACC.insPAj)accSet('insPAj',false);return _editText92.apply(this,arguments)};
+var _addTextClip92=addTextClip;addTextClip=function(){if(ACC.insPAj)accSet('insPAj',false);return _addTextClip92.apply(this,arguments)};
+
+/* ── panel Tab: lo que ya está en el video y la biblioteca (Guitar Pro + tabs de imagen o PDF) */
+var TABSRC=false;
+var _tabAsScore92=tabAsScore;tabAsScore=function(){TABSRC=true;return _tabAsScore92.apply(this,arguments)};
+var _pickScore92=pickScore;pickScore=function(){TABSRC=false;return _pickScore92.apply(this,arguments)};
+var _scCreate92=$('#scCreate').onclick;
+$('#scCreate').onclick=async function(){const n0=nid,tb=TABSRC;try{await _scCreate92.apply(this,arguments)}finally{if(tb){Object.values(medias).forEach(m=>{if(m.sc&&m.id>=n0)m.tb=true});drawLib();renderTL()}TABSRC=false}};
+(()=>{const c=$('#scCancel'),f=c.onclick;c.onclick=function(){TABSRC=false;return f&&f.apply(this,arguments)}})();
+var _snapshot92=snapshot;snapshot=function(){const o=_snapshot92();(o.medias||[]).forEach(x=>{const m=medias[x.id];if(m&&m.tb)x.tb=true});return o};
+const isTabClip=c=>c&&!c.fz&&(c.kind==='t'||(c.kind==='s'&&medias[c.media]&&medias[c.media].tb));
+function tabUsedUi(){const L=$('#tabUsed');if(!L)return;const cs=clips.filter(isTabClip).sort((a,b)=>a.start-b.start),k=cs.map(c=>c.id+':'+c.start+':'+c.dur+(c.id===sel?'*':'')).join()+'|'+Object.keys(medias).length+tabsLib.length;if(L.dataset.k===k)return;L.dataset.k=k;L.innerHTML='';
+ cs.forEach(c=>{const d=document.createElement('div'),m=c.kind==='s'?medias[c.media]:null,nm=m?m.name:((tabsLib.find(x=>x.id===c.tab)||{}).name||'Tab');d.className='item'+(c.id===sel?' on':'');d.tabIndex=0;d.setAttribute('role','button');
+  d.innerHTML=ico(m?(/pdf/i.test(m.name)?'pdf':'img'):'music')+'<span></span><span class="tm"></span>';d.children[1].textContent=nm;d.children[2].textContent=mss(c.start)+' – '+mss(cEnd(c));
+  d.setAttribute('aria-label',T('Seleccionar')+' '+nm+', '+mss(c.start)+' – '+mss(cEnd(c)));d.title=T('Seleccionar en la línea de tiempo');
+  const go=()=>{select(c.id);if(t<c.start||t>=cEnd(c))seek(c.start);tabUsedUi()};d.onclick=go;d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};L.appendChild(d)})}
+var _drawLib92=drawLib;drawLib=function(){const r=_drawLib92.apply(this,arguments);try{const l=$('#tabList');
+ Object.values(medias).filter(m=>m.sc&&m.tb).forEach(m=>{const d=document.createElement('div');d.className='item';d.innerHTML=ico(/pdf/i.test(m.name)?'pdf':'img')+'<span></span><button class="sec">'+ico('plus','sm')+'</button><button class="sec">'+ico('trash','sm')+'</button>';
+  d.querySelector('span').textContent=m.name;const[a,b]=d.querySelectorAll('button');a.title=T('Agregar a la línea de tiempo');a.setAttribute('aria-label',T('Agregar')+' '+m.name);b.title=T('Quitar de la biblioteca');b.setAttribute('aria-label',T('Quitar')+' '+m.name+' '+T('de la biblioteca'));
+  a.onclick=()=>addScoreClip(m);b.onclick=()=>{clips.filter(c=>c.media===m.id).forEach(removeClip);try{URL.revokeObjectURL(m.url)}catch(e){}delete medias[m.id];drawLib();renderTL()};l.appendChild(d)});
+ $('#tabUsed').dataset.k='';tabUsedUi()}catch(e){console.error(e)}return r};
+
+/* ── selección múltiple: Ctrl/Mayús + clic suma o quita, recuadro arrastrando en un espacio vacío, Ctrl+A todo;
+   arrastrar uno del grupo mueve todos y Supr borra todos */
+var SELM=new Set(),KEEPG=false,GD=null,MQ=null;
+function grp(){const g=new Set(SELM);if(sel!=null)g.add(sel);return g}
+var _select92=select;select=function(id){if(!KEEPG)SELM.clear();return _select92.apply(this,arguments)};
+function selectIds(ids){ids=ids.filter(i=>byId(i));if(!ids.length){if(sel!=null||SELM.size)select(null);return}KEEPG=true;try{SELM=new Set(ids.filter(i=>i!==ids[0]));select(ids[0])}finally{KEEPG=false}renderTL()}
+function grpStatus(){const n=grp().size;if(n>1)status(n+' '+T('clips seleccionados · arrástralos juntos o pulsa Supr para borrarlos'),'ok')}
+function selPaint(){tlI.querySelectorAll('.clip').forEach(d=>{const id=+d.dataset.id,on=SELM.has(id)&&id!==sel;d.classList.toggle('msel',on);if(on)d.setAttribute('aria-pressed','true')})}
+tlI.addEventListener('pointerdown',e=>{if(e.button)return;const el=e.target.closest('.clip');
+ if(!el){const r=tlI.getBoundingClientRect(),y=e.clientY-r.top;if(y<RH)return;const mod=e.ctrlKey||e.metaKey||e.shiftKey;MQ={x0:e.clientX-r.left,y0:y,on:false,base:mod?[...grp()]:[]};return}
+ const id=+el.dataset.id;
+ if(e.ctrlKey||e.metaKey||e.shiftKey){if(e.target.closest('.mbtn'))return;e.stopPropagation();e.preventDefault();if(playing)pause();const g=grp();
+  if(g.has(id)){if(g.size===1)select(null);else{SELM.delete(id);if(sel===id){const n=[...SELM][0];SELM.delete(n);KEEPG=true;try{select(n)}finally{KEEPG=false}}}}
+  else{if(sel!=null)SELM.add(sel);KEEPG=true;try{select(id)}finally{KEEPG=false}}
+  renderTL();grpStatus();return}
+ const g=grp();if(g.size>1&&g.has(id)&&!e.target.closest('.hl,.hr,.mbtn')){if(sel!==id){SELM.add(sel);SELM.delete(id)}KEEPG=true;GD={id,st:new Map([...g].map(i=>[i,byId(i).start]))};setTimeout(()=>{KEEPG=false},0)}},true);
+addEventListener('pointermove',e=>{
+ if(GD&&dc&&dc.c.id===GD.id&&dc.mode==='M'){const c=dc.c;let d=c.start-GD.st.get(c.id);const mn=Math.min(...GD.st.values());if(mn+d<0){d=-mn;c.start=GD.st.get(c.id)+d}
+  GD.st.forEach((s0,i)=>{if(i!==c.id){const o=byId(i);if(o)o.start=Math.round(s0+d)}});renderTL();syncVideos();return}
+ if(!MQ)return;const r=tlI.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(!MQ.on){if(Math.abs(x-MQ.x0)<6&&Math.abs(y-MQ.y0)<6)return;MQ.on=true;scrub=null;const m=document.createElement('div');m.id='tlMarq';tlI.appendChild(m)}
+ const L=Math.min(x,MQ.x0),Tp=Math.min(y,MQ.y0),W=Math.abs(x-MQ.x0),H=Math.abs(y-MQ.y0),m=$('#tlMarq');if(m){m.style.left=L+'px';m.style.top=Tp+'px';m.style.width=W+'px';m.style.height=H+'px'}
+ const ids=[...MQ.base];tlI.querySelectorAll('.clip').forEach(d=>{const a=d.offsetLeft,b=d.offsetTop;if(a<L+W&&a+d.offsetWidth>L&&b<Tp+H&&b+d.offsetHeight>Tp){const id=+d.dataset.id;if(!ids.includes(id))ids.push(id)}});
+ const k=ids.join();if(k!==MQ.k){MQ.k=k;selectIds(ids)}});
+addEventListener('pointerup',()=>{GD=null;if(!MQ)return;const m=$('#tlMarq');if(m)m.remove();if(MQ.on)grpStatus();MQ=null});
+var _delSel92=delSel;delSel=function(){const g=grp();if(g.size<2)return _delSel92.apply(this,arguments);if(playing)pause();const n=g.size;
+ [...g].forEach(i=>{const c=byId(i);if(c)removeClip(c)});SELM.clear();select(null);renderTL();syncVideos();status(n+' '+T('clips eliminados'),'ok')};
+addEventListener('keydown',e=>{const tg=e.target,typing=(/INPUT|SELECT|TEXTAREA/.test(tg.tagName)&&tg.type!=='range'&&tg.type!=='checkbox')||tg.isContentEditable;if(typing)return;
+ if($('#app').style.display==='none'||document.querySelector('.mdlg:not([hidden])')||!$('#dlg').hidden)return;
+ if((e.ctrlKey||e.metaKey)&&e.code==='KeyA'&&!e.shiftKey&&!e.altKey){if(!clips.length)return;e.preventDefault();e.stopPropagation();selectIds(clips.map(c=>c.id));grpStatus()}
+ else if(e.code==='Escape'&&SELM.size){SELM.clear();renderTL()}},true);
+var _renderTL92=renderTL;renderTL=function(){const r=_renderTL92.apply(this,arguments);try{selPaint();if(!$('#libTabP').hidden)tabUsedUi()}catch(e){}return r};
+(()=>{const ot=typeof libTab==='function'?libTab:null;if(ot)libTab=function(){const r=ot.apply(this,arguments);try{$('#tabUsed').dataset.k='';tabUsedUi()}catch(e){}return r}})();
+var _openLib92=typeof openLib==='function'?openLib:null;if(_openLib92)openLib=function(){const r=_openLib92.apply(this,arguments);try{if(!$('#libTabP').hidden){$('#tabUsed').dataset.k='';tabUsedUi()}}catch(e){}return r};
+
+Object.assign(I18N_EN,{'Agregar tablatura':'Add tablature','Guitar Pro':'Guitar Pro','.gp3 a .gp8 · suena':'.gp3 to .gp8 · plays','Imagen':'Image','PNG o JPG · avanza':'PNG or JPG · scrolls','PDF':'PDF','Páginas · avanza':'Pages · scrolls',
+ 'Leer números':'Read numbers','Imagen o texto · suena':'Image or text · plays','En el video':'In the video','Todavía no hay tabs en el video.':'No tabs in the video yet.','Biblioteca de tabs':'Tab library',
+ 'Toca una tab de «En el video» para seleccionarla y cambiar su skin, pista o tempo en el inspector.':'Tap a tab under «In the video» to select it and change its skin, track or tempo in the inspector.',
+ 'Archivo Guitar Pro: la tab suena y avanza nota por nota':'Guitar Pro file: the tab plays and moves note by note','Imagen o captura: se ve tal cual y avanza con un cursor':'Image or screenshot: shown as is, scrolling with a cursor',
+ 'PDF: eliges páginas, se ve tal cual y avanza con un cursor':'PDF: pick pages, shown as is, scrolling with a cursor','Opcional: lee los números de una tab de imagen o texto para que suene':'Optional: reads the numbers of an image or text tab so it plays',
+ 'Seleccionar':'Select','Seleccionar en la línea de tiempo':'Select on the timeline','Agregar a la línea de tiempo':'Add to the timeline','Agregar':'Add','Quitar':'Remove','de la biblioteca':'from the library','Quitar de la biblioteca':'Remove from the library',
+ 'clips seleccionados · arrástralos juntos o pulsa Supr para borrarlos':'clips selected · drag them together or press Delete to remove them','clips eliminados':'clips removed'});
+
+/* ── Proyecto en la barra izquierda: formato, idioma, guardar y encabezado del canal ya no aparecen solos en el inspector */
+LIBP.proj=['libProj','Proyecto'];
+var _syncInspector92=syncInspector;syncInspector=function(){const r=_syncInspector92.apply(this,arguments);try{$('#insProj').hidden=false;if(!selClip())$('#selTitle').textContent=T('Inspector')}catch(e){}return r};
+Object.assign(I18N_EN,{'Proyecto':'Project','Inspector':'Inspector'});
+
+/* ── recortar imágenes libremente: doble clic en la imagen (lienzo o línea de tiempo) o «Recortar imagen» en el inspector.
+   c.icrop={x,y,w,h} (fracción de la imagen original); al aplicar, el recuadro del clip se ajusta para que lo que queda no se mueva */
+var CR=null;
+function crDraw(){const r=CR.r,s=$('#crSel');s.style.left=r.x*100+'%';s.style.top=r.y*100+'%';s.style.width=r.w*100+'%';s.style.height=r.h*100+'%';
+ const m=medias[CR.c.media];$('#crInfo').textContent=T('Recorte')+': '+Math.round(r.w*(m.w||0))+' × '+Math.round(r.h*(m.h||0))+' px'}
+function cropOpen(c){if(!c||c.kind!=='i')return;const m=medias[c.media];if(!m)return;if(playing)pause();const d=$('#crDlg'),im=$('#crImg');
+ CR={c,r:c.icrop?{...c.icrop}:{x:0,y:0,w:1,h:1},prev:document.activeElement};let shown=false;
+ const show=()=>{if(shown||!CR)return;shown=true;d.hidden=false;crDraw();$('#crSel').focus()};im.onload=show;if(im.getAttribute('src')!==m.url)im.src=m.url;if(im.complete&&im.naturalWidth)show()}
+function cropClose(){$('#crDlg').hidden=true;const p=CR&&CR.prev;CR=null;try{p&&p.focus()}catch(e){}}
+function cropApply(nr){const c=CR.c,m=medias[c.media],o=c.icrop||{x:0,y:0,w:1,h:1},W=stage.width,H=stage.height,iw=(m.w||1)*o.w,ih=(m.h||1)*o.h,R={x:c.rect.x*W,y:c.rect.y*H,w:c.rect.w*W,h:c.rect.h*H};let D=R;
+ if(!c.fit||c.fit==='contain'){const k=Math.min(R.w/iw,R.h/ih);D={w:iw*k,h:ih*k};D.x=R.x+(R.w-D.w)/2;D.y=R.y+(R.h-D.h)/2}
+ c.rect={x:(D.x+(nr.x-o.x)/o.w*D.w)/W,y:(D.y+(nr.y-o.y)/o.h*D.h)/H,w:nr.w/o.w*D.w/W,h:nr.h/o.h*D.h/H};
+ if(nr.x<.001&&nr.y<.001&&nr.w>.999&&nr.h>.999)delete c.icrop;else c.icrop={x:+nr.x.toFixed(5),y:+nr.y.toFixed(5),w:+nr.w.toFixed(5),h:+nr.h.toFixed(5)};c.fit='contain';
+ cropClose();syncInspector();renderTL();try{rsInv()}catch(e){}status(c.icrop?T('Imagen recortada · doble clic para volver a recortarla'):T('Imagen sin recorte'),'ok')}
+(()=>{const st=$('#crStage'),sel=$('#crSel');let g=null;const MIN=.03;
+ const fix=(r)=>{r.w=clamp(r.w,MIN,1);r.h=clamp(r.h,MIN,1);r.x=clamp(r.x,0,1-r.w);r.y=clamp(r.y,0,1-r.h);return r};
+ sel.addEventListener('pointerdown',e=>{if(!CR||e.button)return;e.preventDefault();const h=e.target.dataset&&e.target.dataset.h||'move';g={h,x:e.clientX,y:e.clientY,r0:{...CR.r},W:st.clientWidth,H:st.clientHeight};sel.setPointerCapture(e.pointerId)});
+ sel.addEventListener('pointermove',e=>{if(!g||!CR)return;const dx=(e.clientX-g.x)/g.W,dy=(e.clientY-g.y)/g.H,o=g.r0,h=g.h;let x0=o.x,y0=o.y,x1=o.x+o.w,y1=o.y+o.h;
+  if(h==='move'){CR.r=fix({x:o.x+dx,y:o.y+dy,w:o.w,h:o.h});crDraw();return}
+  if(h.includes('w'))x0=clamp(o.x+dx,0,x1-MIN);if(h.includes('e'))x1=clamp(x1+dx,x0+MIN,1);if(h.includes('n'))y0=clamp(o.y+dy,0,y1-MIN);if(h.includes('s'))y1=clamp(y1+dy,y0+MIN,1);
+  if(e.shiftKey&&h.length===2){const a=o.w/o.h;let w=x1-x0,hh=y1-y0;if(w/hh>a)w=hh*a;else hh=w/a;if(h.includes('w'))x0=x1-w;else x1=x0+w;if(h.includes('n'))y0=y1-hh;else y1=y0+hh}
+  CR.r=fix({x:x0,y:y0,w:x1-x0,h:y1-y0});crDraw()});
+ const up=()=>{g=null};sel.addEventListener('pointerup',up);sel.addEventListener('pointercancel',up);
+ $('#crDlg').addEventListener('keydown',e=>{if(!CR)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cropClose();return}
+  if(e.key==='Enter'&&e.target===sel){e.preventDefault();cropApply(CR.r);return}
+  if(e.target===sel&&/^Arrow/.test(e.key)){e.preventDefault();e.stopPropagation();const k=.01,r={...CR.r},dx=e.key==='ArrowLeft'?-k:e.key==='ArrowRight'?k:0,dy=e.key==='ArrowUp'?-k:e.key==='ArrowDown'?k:0;
+   if(e.shiftKey){r.w+=dx;r.h+=dy}else{r.x+=dx;r.y+=dy}CR.r=fix(r);crDraw()}});
+ $('#crOk').onclick=()=>CR&&cropApply(CR.r);$('#crReset').onclick=()=>CR&&cropApply({x:0,y:0,w:1,h:1});$('#crNo').onclick=cropClose;
+ $('#crDlg').addEventListener('pointerdown',e=>{if(e.target.id==='crDlg')cropClose()});
+ $('#iCrop').onclick=()=>cropOpen(selClip());
+ stage.addEventListener('dblclick',e=>{const c=hit(toCv(e));if(c&&c.kind==='i'){e.preventDefault();select(c.id);cropOpen(c)}});
+ /* en la línea de tiempo el clip se vuelve a dibujar al tocarlo, así que el doble clic se detecta con dos toques seguidos */
+ let lt={id:null,t:0};tlI.addEventListener('pointerdown',e=>{if(e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;const el=e.target.closest('.clip');if(!el)return;const id=+el.dataset.id,c=byId(id),n=performance.now();
+  if(c&&c.kind==='i'&&lt.id===id&&n-lt.t<450&&!e.target.closest('.hl,.hr')){lt={id:null,t:0};setTimeout(()=>{dc=null;cropOpen(c)},0)}else lt={id,t:n}})})();
+Object.assign(I18N_EN,{'Recortar imagen':'Crop image','Recorte':'Crop','Aplicar recorte':'Apply crop','Sin recorte':'No crop','Imagen recortada · doble clic para volver a recortarla':'Image cropped · double-click to crop it again','Imagen sin recorte':'Image not cropped',
+ 'Arrastra las esquinas o los bordes para recortar; arrastra el recuadro para moverlo. Mayús mantiene la proporción.':'Drag the corners or edges to crop; drag the box to move it. Shift keeps the proportion.',
+ 'Imagen a recortar':'Image to crop','Recuadro de recorte: flechas lo mueven, Mayús + flechas cambian su tamaño':'Crop box: arrows move it, Shift + arrows resize it'});
+
+/* el botón de la ventana de sincronizar también dice «Sync» */
+syGoUi=function(){const g=$('#syGo');g.querySelector('span').textContent=SYD.done?T('Listo'):'Sync';$('#syNo').hidden=SYD.done};
 
 i18nBoot();
 </script></body></html>
