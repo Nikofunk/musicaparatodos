@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Música para Todos Creator · v97</title>
+<title>Música para Todos Creator · v98</title>
 <style>
 :root{--ac:#08b9e5;--bg:#0a0b0e;--p1:#111318;--p2:#171a20;--bd:#252a32;--tx:#e8edf0;--mu:#8793a0}
 *{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
@@ -1103,7 +1103,7 @@ html body #tlInner .clip.sel{outline-offset:0}
   <div class="vsplit" id="splL" tabindex="0" role="separator" aria-orientation="vertical" aria-label="Ancho de la biblioteca" title="Arrastra o usa las flechas para ajustar · doble clic o Inicio para restablecer"></div>
   <section id="center"><span id="status" role="status" aria-live="polite"></span>
    <div id="qaDock" role="group" aria-label="Agregar al video"><button type="button" id="qaTog" class="sec" aria-expanded="true" aria-controls="qaList" title="Ocultar los accesos rápidos"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span>Agregar</span></button><div id="qaList"></div></div><div id="stageWrap"><div id="stageBox"><canvas id="stage" width="540" height="960" role="img" aria-label="Lienzo 9:16 del video"></canvas><div id="slotLayer"></div></div></div>
-   <div id="recBar" hidden role="region" aria-label="Grabar con la cámara"><div class="rbMain"><span class="rbT"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg><span id="recState">Cámara</span><span id="recTime" aria-live="off" hidden>00:00</span></span><label class="rbF"><span>Cámara</span><select id="recCam" aria-label="Cámara"></select></label><button type="button" class="sec ic" id="recFlip" title="Cambiar entre la cámara frontal y la trasera" aria-label="Cambiar de cámara (frontal / trasera)" hidden><svg class="i" aria-hidden="true"><use href="#i-flip"/></svg></button><button type="button" class="sec" id="recPhone" title="Usar la cámara de tu celular: escanea un código QR y graba desde aquí" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>Celular</span></button><label class="rbF"><span>Micrófono</span><select id="recMic" aria-label="Micrófono"></select></label><label class="rbF"><span>Dónde</span><select id="recWhere" aria-label="Dónde va la toma en el video"></select></label><details class="rbOpt"><summary>Opciones</summary><div><label class="chk"><input type="checkbox" id="recSnd" checked> Escuchar el proyecto mientras grabo <small>(con audífonos)</small></label><label class="chk"><input type="checkbox" id="recCnt" checked> Cuenta regresiva 3, 2, 1</label><label class="chk"><input type="checkbox" id="recMir"> Vista en espejo <small>(la toma se guarda normal)</small></label><label class="rbF"><span>Calidad</span><select id="recQ" aria-label="Calidad de la cámara"><option value="720">720p</option><option value="1080" selected>1080p</option></select></label></div></details><button type="button" id="recGo" class="rbGo" aria-label="Empezar a grabar"><svg class="i" aria-hidden="true"><use href="#i-rec"/></svg><span>Grabar</span></button><button type="button" class="sec ic" id="recX" title="Cerrar la cámara" aria-label="Cerrar la cámara"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><p id="recMsg" class="rbMsg" role="status" aria-live="polite"></p></div><div id="transport"><div class="tpL"><span id="timeTxt" aria-label="Tiempo actual">00:00.000</span></div><div class="tpC"><button class="sec" id="toStart" title="Ir al inicio (Inicio)" aria-label="Ir al inicio"><svg class="i" aria-hidden="true"><use href="#i-start"/></svg></button><button class="sec" id="back" title="Retroceder 1 s (flecha izquierda)" aria-label="Retroceder 1 segundo">−1s</button><button id="play" title="Reproducir / pausar (Espacio)" aria-label="Reproducir"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button><button class="sec" id="fwd" title="Avanzar 1 s (flecha derecha)" aria-label="Avanzar 1 segundo">+1s</button></div><div id="zoomBox"><button class="sec" id="recBtn" aria-pressed="false" aria-controls="recBar" title="Grabar con la cámara: tocas encima de la tab y la toma queda en la línea de tiempo"><svg class="i" aria-hidden="true"><use href="#i-rec"/></svg><span>Grabar</span></button><button class="sec" id="guideBtn" aria-label="Zona segura" aria-pressed="false" title="Mostrar las líneas de la zona segura de TikTok (no salen en el video)"><svg class="i" aria-hidden="true"><use href="#i-layout"/></svg><span>Zona segura</span></button><button class="sec" id="bFocus" aria-label="Enfocar el lienzo" title="Enfocar el lienzo (F)"><svg class="i" aria-hidden="true"><use href="#i-max"/></svg><span>Enfocar</span></button><button class="sec" id="zOut" title="Alejar (Ctrl + rueda)" aria-label="Alejar"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><button class="sec" id="zFit" title="Ajustar a la ventana (Ctrl+0)">Ajustar</button><button class="sec" id="zIn" title="Acercar (Ctrl + rueda)" aria-label="Acercar"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
+   <div id="recBar" hidden role="region" aria-label="Grabar con la cámara"><div class="rbMain"><span class="rbT"><svg class="i" aria-hidden="true"><use href="#i-cam"/></svg><span id="recState">Cámara</span><span id="recTime" aria-live="off" hidden>00:00</span></span><label class="rbF"><span>Cámara</span><select id="recCam" aria-label="Cámara"></select></label><button type="button" class="sec ic" id="recFlip" title="Cambiar entre la cámara frontal y la trasera" aria-label="Cambiar de cámara (frontal / trasera)" hidden><svg class="i" aria-hidden="true"><use href="#i-flip"/></svg></button><button type="button" class="sec" id="recPhone" title="Usar la cámara de tu celular: escanea un código QR y graba desde aquí" aria-haspopup="dialog"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>Celular</span></button><label class="rbF"><span>Micrófono</span><select id="recMic" aria-label="Micrófono"></select></label><label class="rbF"><span>Dónde</span><select id="recWhere" aria-label="Dónde va la toma en el video"></select></label><details class="rbOpt"><summary>Opciones</summary><div><label class="chk"><input type="checkbox" id="recSnd" checked> Escuchar el proyecto mientras grabo <small>(con audífonos)</small></label><label class="chk"><input type="checkbox" id="recCnt" checked> Cuenta regresiva 3, 2, 1</label><label class="chk"><input type="checkbox" id="recMir"> Vista en espejo <small>(la toma se guarda normal)</small></label><label class="rbF"><span>Calidad</span><select id="recQ" aria-label="Calidad de la cámara"><option value="720">720p</option><option value="1080" selected>1080p</option></select></label></div></details><button type="button" class="sec" id="recView" hidden title="Ver la última toma sin cerrar la cámara"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Ver toma</span></button><button type="button" id="recGo" class="rbGo" aria-label="Empezar a grabar"><svg class="i" aria-hidden="true"><use href="#i-rec"/></svg><span>Grabar</span></button><button type="button" class="sec ic" id="recX" title="Cerrar la cámara" aria-label="Cerrar la cámara"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><p id="recMsg" class="rbMsg" role="status" aria-live="polite"></p></div><div id="transport"><div class="tpL"><span id="timeTxt" aria-label="Tiempo actual">00:00.000</span></div><div class="tpC"><button class="sec" id="toStart" title="Ir al inicio (Inicio)" aria-label="Ir al inicio"><svg class="i" aria-hidden="true"><use href="#i-start"/></svg></button><button class="sec" id="back" title="Retroceder 1 s (flecha izquierda)" aria-label="Retroceder 1 segundo">−1s</button><button id="play" title="Reproducir / pausar (Espacio)" aria-label="Reproducir"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button><button class="sec" id="fwd" title="Avanzar 1 s (flecha derecha)" aria-label="Avanzar 1 segundo">+1s</button></div><div id="zoomBox"><button class="sec" id="recBtn" aria-pressed="false" aria-controls="recBar" title="Grabar con la cámara: tocas encima de la tab y la toma queda en la línea de tiempo"><svg class="i" aria-hidden="true"><use href="#i-rec"/></svg><span>Grabar</span></button><button class="sec" id="guideBtn" aria-label="Zona segura" aria-pressed="false" title="Mostrar las líneas de la zona segura de TikTok (no salen en el video)"><svg class="i" aria-hidden="true"><use href="#i-layout"/></svg><span>Zona segura</span></button><button class="sec" id="bFocus" aria-label="Enfocar el lienzo" title="Enfocar el lienzo (F)"><svg class="i" aria-hidden="true"><use href="#i-max"/></svg><span>Enfocar</span></button><button class="sec" id="zOut" title="Alejar (Ctrl + rueda)" aria-label="Alejar"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><button class="sec" id="zFit" title="Ajustar a la ventana (Ctrl+0)">Ajustar</button><button class="sec" id="zIn" title="Acercar (Ctrl + rueda)" aria-label="Acercar"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
   </section>
   <div class="vsplit" id="splR" tabindex="0" role="separator" aria-orientation="vertical" aria-label="Ancho del inspector" title="Arrastra o usa las flechas para ajustar · doble clic o Inicio para restablecer"></div>
   <aside id="right" aria-label="Inspector"><div class="sheetHead"><span>Inspector</span><button class="sec" data-close="right"><svg class="i sm" aria-hidden="true"><use href="#i-x"/></svg>Cerrar</button></div>
@@ -2624,7 +2624,7 @@ function loadRec(rec){
 }
 const RIFF_MAGIC='RIFFPROJ',RIFF_VER=1,fmtMB=n=>(n/1048576).toFixed(n<10485760?1:0)+' MB';
 function packProject(rec){
- const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Música para Todos Creator v97',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
+ const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Música para Todos Creator v98',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
   data:{clips:d.clips,ch:d.ch,nid:d.nid,tpl:d.tpl||null,fmt:d.fmt||'v',lv:d.lv||[],xl:d.xl||[],lm:d.lm||[],ls:d.ls||[],io:d.io||null,look:d.look||null,sk:d.sk||[],tabs:[],medias:[]}};let off=0;
  d.tabs.forEach(tb=>{const o={id:tb.id,name:tb.name,kind:tb.kind,off:0,len:0};if(tb.bytes){const u=tb.bytes instanceof Uint8Array?tb.bytes:new Uint8Array(tb.bytes);o.off=off;o.len=u.byteLength;off+=u.byteLength;parts.push(u)}head.data.tabs.push(o)});
  d.medias.forEach(m=>{if(!m.blob)return;head.data.medias.push({id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h,au:!!m.au,sc:!!m.sc,im:!!m.im,sys:m.sys||null,type:m.blob.type||'video/mp4',off,len:m.blob.size});off+=m.blob.size;parts.push(m.blob)});
@@ -7463,7 +7463,7 @@ function phOnMsg(d){
  if(m.ev==='recOn'){PH.recOn=m.t0||1;PH.wait&&PH.wait('on');return}
  if(m.ev==='file'){PH.rx={size:m.size||0,type:m.type||'video/webm',t0:m.t0,t1:m.t1,w:m.w,h:m.h,parts:[],got:0,p:-1};return}
  if(m.ev==='end'){const r=PH.rx;PH.rx=null;if(r)phGotFile(r);return}
- if(m.ev==='bye'){phLost('Se cerró la página de la cámara en el celular. Pulsa Celular para enlazarlo otra vez.');return}
+ if(m.ev==='bye'){phLost('El celular salió de la cámara. Cuando toques «Activar cámara» en el celular se enlaza solo, con el mismo código.');return}
  if(m.ev==='err'){recSay(T('El celular dice:')+' '+T(m.msg||''),1);if(PH.wait)PH.wait('err');if(REC.state==='saving'||REC.state==='rec'){REC.state='live';recUi()}return}}
 function phLiveOn(st){const el=recVidEl(),was=REC.state;if(!REC.remote)recTracksOff();REC.remote=true;el.srcObject=st;el.play().catch(()=>{});
  PH.st='on';$('#recPhone').classList.add('on');$('#phOff').hidden=false;phSay('¡Celular conectado!','ok');
@@ -7606,8 +7606,8 @@ async function cmStart(){$('#cmGo').hidden=true;cmSay('Abriendo la cámara…');
  if(typeof RTCPeerConnection==='undefined'){cmSay('Este navegador no permite enlazar con el computador. Usa Chrome o Safari actualizados.',1);return}cmConnect()}
 function cmBoot(){const m=/[#&]cam=([a-z0-9]{4,16})/i.exec(location.hash||'');if(!m)return false;CM.sess=m[1].toLowerCase();document.documentElement.classList.add('camPhone');
  const d=$('#camMode');d.hidden=false;$('#cmGo').onclick=cmStart;$('#cmFlip').onclick=cmFlip;
- $('#cmX').onclick=()=>{if(CM.mr&&!confirm(T('Se está grabando. ¿Salir de todos modos?')))return;try{CM.st&&CM.st.getTracks().forEach(k=>k.stop())}catch(e){}try{CM.pc&&CM.pc.close()}catch(e){}CM.sig&&CM.sig.close();d.hidden=true;history.replaceState(null,'',location.pathname+location.search)};
- addEventListener('pagehide',()=>{cmSend({ev:'bye'})});
+ $('#cmX').onclick=()=>{if(CM.mr&&!confirm(T('Se está grabando. ¿Salir de todos modos?')))return;cmSend({ev:'bye'});try{CM.st&&CM.st.getTracks().forEach(k=>k.stop())}catch(e){}setTimeout(()=>{try{CM.pc&&CM.pc.close()}catch(e){}CM.sig&&CM.sig.close();cmLeft()},150)};
+ addEventListener('pagehide',e=>{if(!e.persisted)cmSend({ev:'bye'})});
  document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&CM.st&&!CM.wl){try{CM.wl=await navigator.wakeLock.request('screen')}catch(e){}}if(document.visibilityState!=='visible')CM.wl=null});
  return true}
 cmBoot();
@@ -7818,6 +7818,64 @@ function viaTxt(s){if(!s||!s.via)return'';return' · '+T('Vías')+': '+s.via.map
 var _phDiag97=phDiag;phDiag=function(){_phDiag97();const e=$('#phDiag');if(e&&PH.sig&&PH.sig.via)e.textContent+=viaTxt(PH.sig)};
 var _cmDiag97=cmDiag;cmDiag=function(){_cmDiag97();const e=$('#cmDiag');if(e&&CM.sig&&CM.sig.via)e.textContent+=viaTxt(CM.sig)};
 Object.assign(I18N_EN,{'Vías':'Paths'});
+try{I18.cache.clear()}catch(e){}
+
+/* ═══ v98 · la toma se ve en el lienzo, el celular vuelve solo y el audio de Ableton (u otro programa) se alinea solo ═══ */
+/* ── plantilla de 1 video: la toma «Pantalla completa» ocupa la sección (antes quedaba debajo del «+ Agregar video») */
+var _addTake98=addTake;
+addTake=function(blob,total,start,inn){const c=_addTake98(blob,total,start,inn);
+ if(c&&tpl&&tpl.n===1&&c.slot==null&&!slotFilled(0)){c.slot=0;renderTL();RS.d=1}if(c)REC.lastTake=c.id;return c};
+/* ── ver la toma sin cerrar la cámara: al reproducir (sin grabar) el lienzo muestra el video; en pausa vuelve la cámara */
+var _recLive98=recLive;
+recLive=function(c,W,H,u){if(playing&&REC.state!=='rec'&&REC.state!=='saving')return;return _recLive98(c,W,H,u)};
+function recViewGo(){if(playing){pause();REC.pv=0;return}
+ const k=byId(REC.lastTake)||clips.filter(c=>c.kind==='v'&&medias[c.media]&&/^(Toma|Take) \d+/.test(medias[c.media].name||'')).reduce((a,b)=>!a||b.id>a.id?b:a,null);if(!k)return;
+ select(k.id);seek(k.start);REC.pv=cEnd(k);play()}
+function recViewUi(){const b=$('#recView');if(!b)return;const on=REC.state==='live'||REC.state==='err',has=!!(byId(REC.lastTake)||clips.some(c=>c.kind==='v'&&medias[c.media]&&/^(Toma|Take) \d+/.test(medias[c.media].name||'')));
+ b.hidden=!on||!has;const pv=playing&&on;b.classList.toggle('on',pv);const sp=b.querySelector('span'),tx=T(pv?'Volver a la cámara':'Ver toma');if(sp.textContent!==tx)sp.textContent=tx;
+ b.setAttribute('aria-pressed',pv?'true':'false');const st=$('#recState');if(on&&REC.state==='live'&&!REC.remote){const w=T(pv?'Vista previa':'Cámara');if(st.textContent!==w)st.textContent=w}
+ if(REC.pv&&playing&&clock()>=REC.pv){pause();REC.pv=0}if(!playing)REC.pv=0}
+if($('#recView'))$('#recView').onclick=recViewGo;
+setInterval(recViewUi,200);
+/* ── celular: «Salir» deja la página lista para volver a enlazar con el mismo código */
+function cmLeft(){CM.left=1;try{sessionStorage.removeItem('riff-cm')}catch(e){}CM.pc=null;CM.sig=null;CM.st=null;CM.dc=null;clearTimeout(CM.wt);clearTimeout(CM.wr);
+ $('#cmGo').hidden=false;$('#cmFlip').hidden=true;cmSay('Saliste de la cámara. Toca «Activar cámara» para volver a enlazar con el mismo código, sin escanear.');cmDiag()}
+var _cmStart98=cmStart;cmStart=function(){CM.left=0;CM.started=1;try{sessionStorage.setItem('riff-cm',CM.sess)}catch(e){}CM.retry=0;CM.wn=0;CM.fr=0;return _cmStart98()};
+if($('#cmGo'))$('#cmGo').onclick=()=>cmStart();
+/* al volver a la página (cambiar de app, bloquear la pantalla): reabre la cámara si el sistema la cerró y se vuelve a enlazar */
+async function cmSwap(){const S=CM.pc?CM.pc.getSenders():[];for(const kd of ['video','audio']){const tr=CM.st&&CM.st.getTracks().find(k=>k.kind===kd),sn=S.find(x=>(x.track&&x.track.kind===kd)||(!x.track&&x._k===kd))||S.find(x=>!x.track);if(sn&&tr){try{await sn.replaceTrack(tr);sn._k=kd}catch(e){}}}}
+async function cmResume(){if(CM.resuming||!CM.started||CM.left||CM.mr)return;CM.resuming=1;
+ try{const vt=CM.st&&CM.st.getVideoTracks()[0],dead=!vt||vt.readyState==='ended';
+  if(dead){cmSay('Volviendo a abrir la cámara…');if(!await cmCam()){$('#cmGo').hidden=false;return}}
+  const s=CM.pc&&CM.pc.connectionState;
+  if(!CM.sig||!CM.pc||s==='failed'||s==='closed'||s==='disconnected'){CM.retry=0;CM.wn=0;CM.fr=0;cmConnect()}
+  else if(dead){await cmSwap();const d=cmDims();cmSend({ev:'hello',w:d.w,h:d.h,label:d.label})}}
+ finally{CM.resuming=0}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&CM.sess)setTimeout(cmResume,400)});
+addEventListener('pageshow',e=>{if(e.persisted&&CM.sess)setTimeout(cmResume,400)});
+/* vigía: si la conexión directa falla o se cierra estando a la vista, reintenta (hasta 6 veces seguidas) */
+setInterval(()=>{if(!CM.sess||!CM.started||CM.left||CM.mr||document.visibilityState!=='visible'||!CM.pc)return;const s=CM.pc.connectionState;
+ if(s==='connected'){CM.fr=0;return}if((s==='failed'||s==='closed')&&(CM.fr=(CM.fr||0)+1)<=6){CM.retry=0;cmConnect()}},5000);
+/* al recargar la página de la cámara (misma pestaña, ya enlazada antes y sin «Salir»): si la cámara ya tiene permiso, arranca sola */
+setTimeout(async()=>{if(!CM.sess||CM.started)return;try{if(sessionStorage.getItem('riff-cm')!==CM.sess)return;const p=await navigator.permissions.query({name:'camera'});if(p.state==='granted'&&!CM.started)cmStart()}catch(e){}},700);
+/* ── audio externo (exportado de Ableton u otro programa, con efectos): al importarlo se alinea solo con la toma */
+var AS98={off:false};
+async function asAuto(id){const c=byId(id);if(!c||c.kind!=='a'||asBusy)return;
+ const takes=clips.filter(x=>x.kind==='v'&&medias[x.media]&&/^(Toma|Take) \d+/.test(medias[x.media].name||''));if(!takes.length)return;
+ const tk=takes.reduce((a,b)=>b.id>a.id?b:a);status(T('Alineando el audio con')+' '+asName(tk)+'…');
+ const r=await syncByAudio(tk.id,{ids:[id],mute:true,lane:true});
+ if(r&&r.moved.length){select(id);const a=byId(id),dd=a?((a.start-a.in)-(tk.start-tk.in))/1000:0;
+  status(T('Audio alineado con')+' '+asName(tk)+' ('+T('desfase')+' '+(dd>=0?'+':'')+dd.toFixed(2)+' s). '+T('Se silenció el sonido de la cámara. Ajuste fino: Inicio (s) en el Inspector.'),'ok')}
+ else if(r)status(T('No se encontró la coincidencia con la toma. Selecciona la toma y pulsa Sync, o mueve el audio a mano.'),'err')}
+var _addAudioClip98=addAudioClip;
+addAudioClip=function(m,start,lane){const c=_addAudioClip98(m,start,lane);if(c&&!AS98.off)setTimeout(()=>asAuto(c.id),60);return c};
+Object.assign(I18N_EN,{
+ 'Saliste de la cámara. Toca «Activar cámara» para volver a enlazar con el mismo código, sin escanear.':'You left the camera. Tap “Turn on camera” to link again with the same code, no need to scan.',
+ 'Volviendo a abrir la cámara…':'Reopening the camera…',
+ 'El celular salió de la cámara. Cuando toques «Activar cámara» en el celular se enlaza solo, con el mismo código.':'The phone left the camera. When you tap “Turn on camera” on the phone it links again by itself, with the same code.',
+ 'Alineando el audio con':'Aligning the audio with','desfase':'offset','Ver toma':'Watch take','Volver a la cámara':'Back to camera','Vista previa':'Preview','Ver la última toma sin cerrar la cámara':'Watch the last take without closing the camera','Audio alineado con':'Audio aligned with',
+ 'Se silenció el sonido de la cámara. Ajuste fino: Inicio (s) en el Inspector.':'The camera sound was muted. Fine-tune: Start (s) in the Inspector.',
+ 'No se encontró la coincidencia con la toma. Selecciona la toma y pulsa Sync, o mueve el audio a mano.':'No match found with the take. Select the take and press Sync, or move the audio by hand.'});
 try{I18.cache.clear()}catch(e){}
 
 i18nBoot();
