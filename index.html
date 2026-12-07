@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Música para Todos Creator · v94</title>
+<title>Música para Todos Creator · v95</title>
 <style>
 :root{--ac:#08b9e5;--bg:#0a0b0e;--p1:#111318;--p2:#171a20;--bd:#252a32;--tx:#e8edf0;--mu:#8793a0}
 *{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
@@ -1174,9 +1174,9 @@ html body #tlInner .clip.sel{outline-offset:0}
     <div class="row"><label for="xOp">Opacidad</label><input id="xOp" type="range" min="20" max="100" value="100"><output id="xOpO" for="xOp">100%</output></div>
    </div>
    <div id="insVid" hidden>
-    <div class="row"><label for="vs">Escala</label><input id="vs" type="range" min="20" max="400" value="100"><output id="vsO" for="vs"></output></div>
-    <div class="row"><label for="vx">X</label><input id="vx" type="range" aria-label="Posición X del video" min="-50" max="150" value="50"><output id="vxO" for="vx"></output></div>
-    <div class="row"><label for="vy">Y</label><input id="vy" type="range" aria-label="Posición Y del video" min="-50" max="150" value="50"><output id="vyO" for="vy"></output></div>
+    <div class="row" hidden data-v95="mano"><label for="vs">Escala</label><input id="vs" type="range" min="20" max="400" value="100"><output id="vsO" for="vs"></output></div>
+    <div class="row" hidden data-v95="mano"><label for="vx">X</label><input id="vx" type="range" aria-label="Posición X del video" min="-50" max="150" value="50"><output id="vxO" for="vx"></output></div>
+    <div class="row" hidden data-v95="mano"><label for="vy">Y</label><input id="vy" type="range" aria-label="Posición Y del video" min="-50" max="150" value="50"><output id="vyO" for="vy"></output></div>
     <div class="btns"><button class="sec" id="vFill">Rellenar</button><button class="sec" id="vFit">Contener</button><button class="sec" id="vCenter">Centrar</button></div>
     <div class="btns"><button class="sec" id="vFull">Completo</button><button class="sec" id="vTop">Mitad arriba</button><button class="sec" id="vBot">Mitad abajo</button></div>
     <h4 class="ish">Filtro</h4>
@@ -1186,10 +1186,10 @@ html body #tlInner .clip.sel{outline-offset:0}
     <p class="hint" id="vFrHint" hidden>Video en su sección: arrástralo para mover la sección y usa las esquinas para cambiar su tamaño. Con Mayús + arrastrar mueves la imagen dentro de la sección.</p>
    </div>
    <div id="insRect" hidden><h4 class="ish">Posición</h4><p class="hint rectHint">Arrastra el elemento en el lienzo para moverlo y usa sus esquinas para cambiar el tamaño.</p>
-    <div class="row"><label for="rx">X</label><input id="rx" type="range" aria-label="Posición X" min="-20" max="100" value="5"><output id="rxO" for="rx"></output></div>
-    <div class="row"><label for="ry">Y</label><input id="ry" type="range" aria-label="Posición Y" min="-20" max="100" value="10"><output id="ryO" for="ry"></output></div>
-    <div class="row"><label for="rw">Ancho</label><input id="rw" type="range" min="15" max="120" value="80"><output id="rwO" for="rw"></output></div>
-    <div class="row"><label for="rh">Alto</label><input id="rh" type="range" min="3" max="100" value="40"><output id="rhO" for="rh"></output></div>
+    <div class="row" hidden data-v95="mano"><label for="rx">X</label><input id="rx" type="range" aria-label="Posición X" min="-20" max="100" value="5"><output id="rxO" for="rx"></output></div>
+    <div class="row" hidden data-v95="mano"><label for="ry">Y</label><input id="ry" type="range" aria-label="Posición Y" min="-20" max="100" value="10"><output id="ryO" for="ry"></output></div>
+    <div class="row" hidden data-v95="mano"><label for="rw">Ancho</label><input id="rw" type="range" min="15" max="120" value="80"><output id="rwO" for="rw"></output></div>
+    <div class="row" hidden data-v95="mano"><label for="rh">Alto</label><input id="rh" type="range" min="3" max="100" value="40"><output id="rhO" for="rh"></output></div>
     <div class="btns"><button class="sec" id="tCenter">Centrar horizontal</button></div>
    </div>
    </div>
@@ -2620,7 +2620,7 @@ function loadRec(rec){
 }
 const RIFF_MAGIC='RIFFPROJ',RIFF_VER=1,fmtMB=n=>(n/1048576).toFixed(n<10485760?1:0)+' MB';
 function packProject(rec){
- const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Música para Todos Creator v94',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
+ const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Música para Todos Creator v95',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
   data:{clips:d.clips,ch:d.ch,nid:d.nid,tpl:d.tpl||null,fmt:d.fmt||'v',lv:d.lv||[],xl:d.xl||[],lm:d.lm||[],ls:d.ls||[],io:d.io||null,look:d.look||null,sk:d.sk||[],tabs:[],medias:[]}};let off=0;
  d.tabs.forEach(tb=>{const o={id:tb.id,name:tb.name,kind:tb.kind,off:0,len:0};if(tb.bytes){const u=tb.bytes instanceof Uint8Array?tb.bytes:new Uint8Array(tb.bytes);o.off=off;o.len=u.byteLength;off+=u.byteLength;parts.push(u)}head.data.tabs.push(o)});
  d.medias.forEach(m=>{if(!m.blob)return;head.data.medias.push({id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h,au:!!m.au,sc:!!m.sc,im:!!m.im,sys:m.sys||null,type:m.blob.type||'video/mp4',off,len:m.blob.size});off+=m.blob.size;parts.push(m.blob)});
@@ -7424,12 +7424,14 @@ function phSay(m,k){const e=$('#phSt');if(!e)return;e.className=k||'';e.textCont
 function phDrawQR(url){const cv=$('#phQR'),x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
  try{const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),s=Math.floor(cv.width/(n+8)),o=Math.floor((cv.width-s*n)/2);x.fillStyle='#000';
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect(o+c*s,o+r*s,s,s);cv.dataset.n=n}catch(e){x.fillStyle='#c00';x.font='14px sans-serif';x.fillText('QR',10,20)}}
-function phSigStart(){if(PH.sig)return;PH.sess=phRand(8);const me='mptc-'+PH.sess+'-pc',url=phCamUrl();$('#phUrl').value=url;phDrawQR(url);PH.st='wait';phSay('Conectando con el servidor de enlace…');
- PH.sig=phSigOpen(me,{open:()=>{PH.st='wait';if(!PH.pc)phSay('Listo: escanea el código con el celular.','ok')},
+function phSigRe(){if(PH.sig||(PH.reN||0)>40||(REC.state==='off'&&$('#phDlg').hidden))return;PH.reN=(PH.reN||0)+1;PH.keep=true;phSigStart()}
+function phSigStart(){if(PH.sig)return;PH.sess=PH.keep&&PH.sess?PH.sess:phRand(8);PH.keep=false;const me='mptc-'+PH.sess+'-pc',url=phCamUrl();$('#phUrl').value=url;phDrawQR(url);PH.st='wait';phSay('Conectando con el servidor de enlace…');
+ PH.sig=phSigOpen(me,{open:()=>{PH.reN=0;if(PH.st!=='on')PH.st='wait';if(!PH.pc)phSay('Listo: escanea el código con el celular.','ok')},
   msg:m=>{if(m.type==='OFFER'&&m.payload)phOnOffer(m.src,m.payload)},
-  lost:()=>{PH.sig=null;if(PH.st!=='on'&&!$('#phDlg').hidden)phSay('Se perdió la conexión con el servidor de enlace. Cierra y vuelve a abrir esta ventana.','err')},
+  lost:()=>{PH.sig=null;if(PH.st!=='on'&&!$('#phDlg').hidden)phSay('Reconectando con el servidor de enlace…');setTimeout(phSigRe,1500)},
   err:k=>{const s=PH.sig;PH.sig=null;try{s&&s.close()}catch(e){}
-   if(k==='taken'){phSigStart();return}
+   if(k==='taken'){if(PH.reN){setTimeout(phSigRe,3000);return}phSigStart();return}
+   if(PH.reN&&PH.reN<=40){setTimeout(phSigRe,4000);return}
    PH.st='off';const inC=!/creator\.musicaparatodos\.app$/i.test(location.hostname);
    const e=$('#phSt');e.className='err';e.textContent=T(inC?'Aquí no hay internet para enlazar el celular (pasa dentro de Claude o sin conexión). Abre la app en':'No se pudo conectar con el servidor de enlace. Revisa tu internet y vuelve a intentarlo.')+(inC?' ':'');
    if(inC){const a=document.createElement('a');a.href=PH_WEB;a.target='_blank';a.rel='noopener';a.textContent='creator.musicaparatodos.app';e.appendChild(a);e.appendChild(document.createTextNode(' '+T('en el computador y pulsa Celular otra vez.')))}}})}
@@ -7536,7 +7538,9 @@ var CM={sess:'',st:null,sig:null,pc:null,dc:null,mr:null,chunks:[],t0:0,t1:0,fac
 function cmSay(m,err){const e=$('#cmSt');e.textContent=m?T(m):'';e.className=err?'err':''}
 async function cmCam(){const md=navigator.mediaDevices;if(!md||!md.getUserMedia){cmSay(window.isSecureContext===false?'La cámara solo funciona con https://. Abre el enlace del código QR tal cual.':'Este navegador no da acceso a la cámara. Usa Chrome o Safari actualizados.',1);return false}
  const wh=CM.q===720?[1280,720]:[1920,1080],v={facingMode:{ideal:CM.facing},width:{ideal:wh[0]},height:{ideal:wh[1]},frameRate:{ideal:30}},a={echoCancellation:false,noiseSuppression:false,autoGainControl:false};
- let st=null,e1=null;for(const c of [{video:v,audio:a},{video:v,audio:true},{video:v,audio:false},{video:true,audio:false}]){try{st=await md.getUserMedia(c);break}catch(e){e1=e1||e;if(e.name==='NotAllowedError'||e.name==='SecurityError')break}}
+ if(CM.st){CM.st.getTracks().forEach(k=>{try{k.stop()}catch(e){}});CM.st=null;await new Promise(r=>setTimeout(r,250))}
+ const vx={...v,facingMode:{exact:CM.facing}};
+ let st=null,e1=null;for(const c of [{video:vx,audio:a},{video:v,audio:a},{video:v,audio:true},{video:v,audio:false},{video:true,audio:false}]){try{st=await md.getUserMedia(c);break}catch(e){e1=c.video===vx?null:(e1||e);if(e.name==='NotAllowedError'||e.name==='SecurityError'){e1=e;break}}}
  if(!st){cmSay(e1&&(e1.name==='NotAllowedError'||e1.name==='SecurityError')?'No hay permiso para usar la cámara. Permítelo en el navegador y toca «Activar cámara» otra vez.':recErrText(e1),1);return false}
  if(CM.st)CM.st.getTracks().forEach(k=>{try{k.stop()}catch(e){}});CM.st=st;const vt=st.getVideoTracks()[0],se=vt&&vt.getSettings?vt.getSettings():{};if(se.facingMode)CM.facing=se.facingMode;
  const el=$('#cmVid');el.srcObject=st;el.play().catch(()=>{});return true}
@@ -7548,14 +7552,18 @@ async function cmConnect(){if(CM.pc){try{CM.pc.close()}catch(e){}CM.pc=null}if(C
    const vt=CM.st.getVideoTracks()[0];if(vt)pc.addTrack(vt,new MediaStream([vt]));
    const dc=pc.createDataChannel('ctl',{ordered:true});cmDcSet(dc);
    pc.onconnectionstatechange=()=>{if(pc!==CM.pc)return;const s=pc.connectionState;
-    if(s==='connected'){CM.retry=0;cmSay('Conectado al computador. Graba desde allá; puedes dejar el celular quieto.')}
+    if(s==='connected'){CM.retry=0;CM.wn=0;clearTimeout(CM.wr);cmSay('Conectado al computador. Graba desde allá; puedes dejar el celular quieto.')}
     else if(s==='failed'){cmSay('No se pudo conectar directo con el computador. Pon los dos equipos en la misma red wifi y escanea otra vez.',1)}
     else if(s==='disconnected'||s==='closed'){if(!CM.mr)cmSay('Se perdió la conexión con el computador. Reintentando…',1);setTimeout(()=>{if(pc===CM.pc&&pc.connectionState!=='connected'&&CM.retry++<5)cmConnect()},3000)}};
    try{await pc.setLocalDescription(await pc.createOffer());await phIceDone(pc);if(pc!==CM.pc)return;CM.sig.send('OFFER',phDesc(pc),dst)}catch(e){cmSay(T('No se pudo enlazar:')+' '+(e.message||e),1);return}
-   clearTimeout(CM.wt);CM.wt=setTimeout(()=>{if(pc===CM.pc&&pc.connectionState!=='connected'&&!pc.remoteDescription)cmSay('El computador no responde. Revisa que la ventana del código QR siga abierta allá.',1)},12000)},
+   clearTimeout(CM.wt);CM.wt=setTimeout(()=>{if(pc===CM.pc&&pc.connectionState!=='connected'&&!pc.remoteDescription)cmWait()},9000)},
   msg:async m=>{if(m.type==='ANSWER'&&CM.pc&&m.payload){try{await CM.pc.setRemoteDescription(m.payload)}catch(e){}}},
-  expire:()=>cmSay('El computador no responde. Revisa que la ventana del código QR siga abierta allá.',1),
+  expire:()=>cmWait(),
   err:k=>{if(k==='taken')return cmConnect();cmSay('No hay internet para enlazar con el computador. Revisa la conexión del celular y toca «Activar cámara» otra vez.',1);$('#cmGo').hidden=false}})}
+function cmWait(){clearTimeout(CM.wr);if(CM.pc&&CM.pc.connectionState==='connected')return;CM.wn=(CM.wn||0)+1;
+ if(CM.wn>30){cmSay('El computador no responde. En el computador abre creator.musicaparatodos.app (no dentro de Claude), pulsa Grabar › Celular y vuelve a escanear el código.',1);$('#cmGo').hidden=false;return}
+ cmSay(T('Buscando el computador…')+' '+T('Si no aparece: en el computador abre creator.musicaparatodos.app (no dentro de Claude), pulsa Grabar › Celular y deja abierta la ventana del código.'),1);
+ CM.wr=setTimeout(()=>{if(!CM.pc||CM.pc.connectionState!=='connected')cmConnect()},4000)}
 function cmDcSet(dc){CM.dc=dc;dc.binaryType='arraybuffer';dc.bufferedAmountLowThreshold=1<<20;
  dc.onopen=()=>{const d=cmDims();cmSend({ev:'hello',w:d.w,h:d.h,label:d.label})};
  dc.onmessage=e=>{if(typeof e.data!=='string')return;let m;try{m=JSON.parse(e.data)}catch(x){return}
@@ -7582,8 +7590,9 @@ async function cmSendFile(blob,type,d){const dc=CM.dc;if(!dc||dc.readyState!=='o
   if(dc.bufferedAmount>4*(1<<20)){await new Promise(r=>{const f=()=>{dc.removeEventListener('bufferedamountlow',f);r()};dc.addEventListener('bufferedamountlow',f);setTimeout(f,2000)});continue}
   dc.send(buf.slice(o,o+N));o+=N;const p=Math.floor(Math.min(o,buf.byteLength)*100/buf.byteLength);if(p!==lp&&p%5===0){lp=p;cmSay(T('Enviando la toma al computador…')+' '+p+'% · '+MB+' MB')}}
  cmSend({ev:'end'});cmSay('Toma enviada al computador. Listo para la siguiente.')}
-async function cmFlip(){if(CM.mr)return;CM.facing=CM.facing==='user'?'environment':'user';const ok=await cmCam();if(!ok)return;
- const vt=CM.st.getVideoTracks()[0],s=CM.pc&&CM.pc.getSenders().find(x=>x.track&&x.track.kind==='video'||!x.track);if(s&&vt){try{await s.replaceTrack(vt)}catch(e){}}
+async function cmFlip(){if(CM.mr||CM.flipping)return;CM.flipping=true;$('#cmFlip').disabled=true;const was=CM.facing;CM.facing=was==='user'?'environment':'user';let ok=await cmCam();
+ if(!ok){CM.facing=was;ok=await cmCam();if(ok)cmSay(T('Este celular no dejó cambiar de cámara; sigue con la anterior.'),1)}CM.flipping=false;$('#cmFlip').disabled=false;if(!ok)return;
+ const S=CM.pc?CM.pc.getSenders():[];for(const kd of ['video','audio']){const tr=CM.st.getTracks().find(k=>k.kind===kd),sn=S.find(x=>(x.track&&x.track.kind===kd)||(!x.track&&x._k===kd))||S.find(x=>!x.track);if(sn&&tr){try{await sn.replaceTrack(tr);sn._k=kd}catch(e){}}}
  setTimeout(()=>{const d=cmDims();cmSend({ev:'hello',w:d.w,h:d.h,label:d.label})},500)}
 async function cmStart(){$('#cmGo').hidden=true;cmSay('Abriendo la cámara…');const ok=await cmCam();if(!ok){$('#cmGo').hidden=false;return}
  $('#cmFlip').hidden=false;try{if(navigator.wakeLock)CM.wl=await navigator.wakeLock.request('screen')}catch(e){}
@@ -7643,6 +7652,63 @@ Object.assign(I18N_EN,{
  'Toca «Activar cámara» para usar este celular como cámara del computador.':'Tap «Turn on camera» to use this phone as the computer camera.','Activar cámara':'Turn on camera','Girar':'Flip',
  'Guardar la toma en el celular':'Save the take on the phone','Salir':'Exit'
 });
+
+/* ═══ v95 · al agregar un canal se abre una ventana para importar lo que va en él (como Tab: Guitar Pro, imagen, PDF…) ═══ */
+const LP_LIB=a=>a.slice(-3).reverse();
+function lanePopOpts(k){const O=[],lib=f=>LP_LIB(Object.values(medias).filter(f)),en=d=>T('Ya está en tu biblioteca')+(d?' · '+d:'');
+ const dur=m=>m.dur&&m.dur<36000?fmt(m.dur*1000).replace(/\.\d+$/,''):'';
+ if(k==='v'){O.push({k:'file',ic:'film',t:T('Archivo de video'),d:T('MP4, MOV o WebM desde tu equipo o tu celular.')},{k:'rec',ic:'cam',t:T('Grabar con la cámara'),d:T('Tocas sobre la tab y la toma queda en este canal.')});
+  lib(m=>!m.au&&!m.sc&&!m.im).forEach(m=>O.push({k:'m'+m.id,ic:'film',t:m.name,d:en(dur(m))}))}
+ else if(k==='t'){O.push({k:'gp',ic:'music',t:T('Archivo Guitar Pro'),d:T('.gp, .gp3, .gp4, .gp5, .gpx, .gp7: suena y avanza con el video.')},
+  {k:'img',ic:'img',t:T('Desde una imagen'),d:T('PNG o JPG: la tab se ve tal cual y avanza con un cursor, igual que una partitura.')},
+  {k:'pdf',ic:'pdf',t:T('Desde un PDF'),d:T('Eliges las páginas: la tab se ve tal cual y avanza con un cursor, igual que una partitura.')},
+  {k:'read',ic:'scan',t:T('Leer los números de la tab'),d:T('Opcional: convierte una tab de imagen o texto en notas que suenan.')});
+  LP_LIB(tabsLib).forEach(tb=>O.push({k:'tb'+tb.id,ic:'music',t:tb.name,d:en()}))}
+ else if(k==='s'){O.push({k:'img',ic:'img',t:T('Desde una imagen'),d:T('PNG o JPG de una o varias páginas, en orden.')},{k:'pdf',ic:'pdf',t:T('Desde un PDF'),d:T('Eliges las páginas y se detectan los pentagramas.')});
+  lib(m=>m.sc).forEach(m=>O.push({k:'m'+m.id,ic:'score',t:m.name,d:en()}))}
+ else if(k==='c'){O.push({k:'bank',ic:'chord',t:T('Banco de acordes'),d:T('372 acordes de guitarra o piano: búscalo y agrégalo en el cursor.')},{k:'mk',ic:'plus',t:T('Crear acorde'),d:T('Dibuja un acorde que no está en el banco: cuerdas, puntos y nombre.')})}
+ else if(k==='x'){['titular','subtitulo','etiqueta'].forEach(s=>O.push({k:'st:'+s,ic:'text',t:T((TXT_ST[s]||{}).n||s),d:T('Se agrega en el cursor y lo escribes en el Inspector.')}));
+  O.push({k:'more',ic:'text',t:T('Ver los 14 estilos'),d:T('Abre el panel Textos para elegir el estilo.')})}
+ else if(k==='a'){O.push({k:'file',ic:'wave',t:T('Archivo de audio'),d:T('MP3, WAV, M4A, AAC, OGG o FLAC: pista, voz o metrónomo.')});lib(m=>m.au).forEach(m=>O.push({k:'m'+m.id,ic:'wave',t:m.name,d:en(dur(m))}))}
+ else if(k==='i'){O.push({k:'file',ic:'img',t:T('Archivo de imagen'),d:T('Foto, logo o portada (PNG, JPG o WebP) encima del video.')});lib(m=>m.im).forEach(m=>O.push({k:'m'+m.id,ic:'img',t:m.name,d:en()}))}
+ return O}
+const LP_T={v:'Agregar video',t:'Agregar tablatura',s:'Agregar partitura',c:'Agregar acordes',x:'Agregar texto',a:'Agregar audio',i:'Agregar imagen'};
+const LP_P={v:'¿De dónde viene el video?',t:'¿De dónde viene tu tab?',s:'¿Dónde está tu partitura?',c:'¿Qué acorde quieres poner?',x:'Elige un estilo para empezar.',a:'¿Qué audio va en este canal?',i:'¿Qué imagen va en este canal?'};
+async function lanePop(k,id){if(playing)pause();const nm=laneName(id),O=lanePopOpts(k);if(!O.length)return;
+ const r=await askChoice(T(LP_T[k]||'Agregar')+' · '+nm,T(LP_P[k]||''),O);
+ LP_LANE=r&&r!=='rec'?{k:k==='t'&&/^(img|pdf)$/.test(r)?'s':k,id,until:performance.now()+600000}:null;
+ if(!r){status(T('Canal')+' '+nm+' '+T('listo · puedes importar después con su botón + o desde la biblioteca'),'ok');return}
+ const m=r[0]==='m'&&medias[+r.slice(1)];
+ if(k==='v'){if(r==='file'){pickSlot=null;$('#videoPicker').click()}else if(r==='rec'){if(window.recOpen)recOpen()}else if(m){addVideoClip(m);drawLib()}return}
+ if(k==='t'){if(r==='gp')$('#gpPicker').click();else if(r==='pdf')tabAsScore('pdf');else if(r==='img')tabAsScore('img');else if(r==='read')openImgDlg();
+  else if(r.startsWith('tb')){const tb=tabsLib.find(x=>x.id===+r.slice(2));if(tb)addTabClip(tb,t)}return}
+ if(k==='s'){if($('#libScore').hidden)openLib('score');if(r==='img')$('#scPicker').click();else if(r==='pdf'){PDFUI.mode='s';$('#pdfPicker').click()}else if(m)addScoreClip(m,t);return}
+ if(k==='c'){openLib('chords');if(r==='mk')setTimeout(()=>$('#chMkBtn').click(),60);else setTimeout(()=>{const e=$('#chSearch');if(e)e.focus()},60);return}
+ if(k==='x'){if(r==='more'){openLib('text');return}addTextClip(r.slice(3),'',t);return}
+ if(k==='a'){if(r==='file'){pickLane=id;$('#audioPicker').click()}else if(m)addAudioClip(m,t,id);return}
+ if(k==='i'){if(r==='file'){pickImgLane=id;$('#imagePicker').click()}else if(m)addImageClip(m,t,id);return}}
+/* lo que se importe desde la ventana va al canal recién creado (también si llega después, desde el selector de archivos) */
+var LP_LANE=null,_freeLane95=freeLane;
+freeLane=function(kind,start,dur,ignore){const L=LP_LANE;if(L&&L.k===kind&&performance.now()<L.until&&XL.some(o=>o.id===L.id)&&!clips.some(c=>c!==ignore&&c.lane===L.id&&c.start<start+dur&&cEnd(c)>start)){LP_LANE=null;return L.id}return _freeLane95(kind,start,dur,ignore)};
+var _laneMenuPick95=laneMenuPick;
+laneMenuPick=function(k){if(k==='g'||!LANES(k))return _laneMenuPick95(k);const row=LM_ROW;LM_ROW=null;laneMenu(false);let id;
+ if(row==null){id=addLane(k,true);if(id==null)return status(T('Ya hay demasiados canales (máximo 24 adicionales).'),'err');CLAIM.set(id,k);renderTL()}
+ else{id=claimLane(k);if(id==null)return}
+ lanePop(k,id)};
+window.lanePop=lanePop;
+Object.assign(I18N_EN,{'Ya está en tu biblioteca':'Already in your library','Archivo de video':'Video file','MP4, MOV o WebM desde tu equipo o tu celular.':'MP4, MOV or WebM from your computer or phone.',
+ 'Grabar con la cámara':'Record with the camera','Tocas sobre la tab y la toma queda en este canal.':'You play over the tab and the take lands on this track.',
+ 'PNG o JPG de una o varias páginas, en orden.':'PNG or JPG of one or several pages, in order.','Eliges las páginas y se detectan los pentagramas.':'You choose the pages and the staves are detected.',
+ 'Banco de acordes':'Chord bank','372 acordes de guitarra o piano: búscalo y agrégalo en el cursor.':'372 guitar or piano chords: find it and add it at the playhead.',
+ 'Crear acorde':'Create chord','Dibuja un acorde que no está en el banco: cuerdas, puntos y nombre.':'Draw a chord that isn\'t in the bank: strings, dots and name.',
+ 'Se agrega en el cursor y lo escribes en el Inspector.':'It\'s added at the playhead and you type it in the Inspector.','Ver los 14 estilos':'See the 14 styles','Abre el panel Textos para elegir el estilo.':'Opens the Texts panel to choose the style.',
+ 'Archivo de audio':'Audio file','MP3, WAV, M4A, AAC, OGG o FLAC: pista, voz o metrónomo.':'MP3, WAV, M4A, AAC, OGG or FLAC: backing track, voice or metronome.',
+ 'Archivo de imagen':'Image file','Foto, logo o portada (PNG, JPG o WebP) encima del video.':'Photo, logo or cover (PNG, JPG or WebP) over the video.',
+ 'Agregar video':'Add video','Agregar tablatura':'Add tab','Agregar partitura':'Add sheet music','Agregar acordes':'Add chords','Agregar texto':'Add text','Agregar audio':'Add audio','Agregar imagen':'Add image','Agregar':'Add',
+ '¿De dónde viene el video?':'Where does the video come from?','¿Dónde está tu partitura?':'Where is your sheet music?','¿Qué acorde quieres poner?':'Which chord do you want to add?','Elige un estilo para empezar.':'Choose a style to start.',
+ '¿Qué audio va en este canal?':'Which audio goes on this track?','¿Qué imagen va en este canal?':'Which image goes on this track?',
+ 'Buscando el computador…':'Looking for the computer…','Si no aparece: en el computador abre creator.musicaparatodos.app (no dentro de Claude), pulsa Grabar › Celular y deja abierta la ventana del código.':'If it doesn\'t show up: on the computer open creator.musicaparatodos.app (not inside Claude), press Record › Phone and keep the code window open.','El computador no responde. En el computador abre creator.musicaparatodos.app (no dentro de Claude), pulsa Grabar › Celular y vuelve a escanear el código.':'The computer does not answer. On the computer open creator.musicaparatodos.app (not inside Claude), press Record › Phone and scan the code again.','Reconectando con el servidor de enlace…':'Reconnecting to the link server…','Este celular no dejó cambiar de cámara; sigue con la anterior.':'This phone didn\'t allow switching cameras; it keeps the previous one.',
+ 'listo · puedes importar después con su botón + o desde la biblioteca':'ready · you can import later with its + button or from the library','Titular':'Headline','Subtítulo':'Subtitle','Etiqueta':'Label'});
 
 i18nBoot();
 </script></body></html>
