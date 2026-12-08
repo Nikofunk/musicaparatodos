@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creator · Música para Todos · v99</title>
+<title>Creator · Música para Todos · v101</title>
 <style>
 :root{--ac:#08b9e5;--bg:#0a0b0e;--p1:#111318;--p2:#171a20;--bd:#252a32;--tx:#e8edf0;--mu:#8793a0}
 *{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
@@ -752,7 +752,7 @@ h4{text-transform:none;letter-spacing:0;font-size:var(--fs2);font-weight:500;col
 #recTime::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d52;margin-right:5px;animation:recBlink 1s steps(2) infinite}
 @keyframes recBlink{50%{opacity:.2}}
 @media (prefers-reduced-motion:reduce){#recTime::before{animation:none}}
-#app.camOn #qaDock{display:none}#app.recOn #timeline{opacity:.55}
+#app.recOn #timeline{opacity:.55}
 @media (max-width:1000px){
  #recBar{padding:6px 6px 4px}#recBar .rbMain{gap:6px}#recBar .rbF span{display:none}#recBar .rbF select{max-width:132px;font-size:12px}
  #recBar .rbT>#recState{display:none}#recBar .rbOpt>div{right:auto;left:50%;transform:translateX(-50%);min-width:250px}
@@ -1007,6 +1007,45 @@ body.lmvOn,body.lmvOn *{cursor:grabbing!important;user-select:none}
 #qaDock.fitH{overflow:hidden;max-height:calc(100% - 20px)}#qaDock.fitH .qaD,#qaDock.fitH #qaTog{height:var(--qah);min-height:0;padding:1px}
 #qaDock.fitH .qaD .i,#qaDock.fitH #qaTog .i{width:min(20px,calc(var(--qah) - 6px));height:min(20px,calc(var(--qah) - 6px))}
 .cmRecB.on{background:#ff3b40;color:#fff;border-color:#ff3b40}
+/* ── v100 · reproducción en la barra de la línea de tiempo y menú de clic derecho de los canales */
+#tlBar .tlTp{display:flex;align-items:center;gap:3px}
+html body #tlBar .tlTp button{min-width:32px;padding-left:6px;padding-right:6px}
+html body #tlBar .tlTp .tlSec{font-size:11px;font-variant-numeric:tabular-nums;color:var(--tx2)}
+html body #tlBar #tlPlay,html body #tlBar #tlPlay2{background:var(--ac);color:var(--on-ac);border-color:var(--ac);min-width:38px;border-radius:999px}
+html body #tlBar #tlPlay:hover,html body #tlBar #tlPlay2:hover{background:var(--ac-hi)}
+#tlBar #tlTime{font-variant-numeric:tabular-nums;font-size:var(--fs2);color:var(--tx2);margin-left:6px;min-width:62px}
+@media(max-width:1500px){#tlBar .tlTp .tlSec{display:none}}
+@media(max-width:1500px){#tlBar #tlTime{display:none}}#app.fixL #tlBar #tlTime{display:none}
+/* todo a la vista: la barra pasa a dos filas si no cabe (antes se desplazaba de lado y Entrada/Salida quedaban ocultas) */
+html body #app #tlBar{flex-wrap:wrap;row-gap:4px;overflow-x:visible}
+#tlBar .tlIO{display:flex;align-items:center;gap:6px;flex:none}
+html body #app #tlBar #tlInfo{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:right}
+#laneCtx{position:fixed;z-index:95;display:flex;flex-direction:column;min-width:210px;padding:6px;background:var(--p2);border:1px solid var(--bd);border-radius:var(--r4,10px);box-shadow:0 12px 40px #000c}
+#laneCtx[hidden]{display:none}
+#laneCtx .lcH{font-size:11px;color:var(--mu);padding:4px 10px 6px;letter-spacing:.04em;text-transform:uppercase}
+#laneCtx button{display:flex;align-items:center;justify-content:flex-start;gap:10px;background:transparent;color:var(--tx);padding:8px 10px;border-radius:7px;font-size:13px;border:0;text-align:left}
+#laneCtx button span{flex:1}
+#laneCtx button kbd{font:inherit;font-size:11px;color:var(--mu2)}
+#laneCtx button .i{width:16px;height:16px}
+#laneCtx button:hover:not(:disabled),#laneCtx button:focus-visible{background:color-mix(in srgb,var(--ac) 14%,transparent)}
+#laneCtx button:disabled{opacity:.4;cursor:default}
+#laneCtx hr{border:0;border-top:1px solid var(--bd);margin:4px 2px}
+#laneCtx .lcDel:hover:not(:disabled){color:#ff8a80}
+#recBar .rbGo.proG{background:var(--ac);color:var(--on-ac)}#recBar .rbGo.proG.on{background:#fff;color:#1c1400}
+.cmPro{font-weight:700}
+#tlLabels>div.lctx{outline:1px solid var(--ac);outline-offset:-1px}
+/* Grabar: la barra de la cámara flota compacta sobre el borde de abajo de la vista previa; el lienzo no cambia de tamaño */
+html body #app #center>#recBar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--tph,60px) + 10px);z-index:26;width:max-content;max-width:calc(100% - 16px);
+ border:1px solid var(--bd3);border-radius:14px;background:color-mix(in srgb,var(--p1) 90%,transparent);backdrop-filter:blur(10px);box-shadow:0 12px 34px #000a;padding:6px 8px 5px}
+html body #app #center>#recBar[hidden]{display:none}
+html body #app #center>#recBar .rbMain{flex-wrap:nowrap;gap:6px;justify-content:center}
+html body #app #center>#recBar .rbF select{max-width:170px}
+html body #app #center>#recBar .rbMain>.rbF>span{display:none}
+html body #app #center>#recBar .rbT{flex:none}
+#recBar .rbOpt>div .rbF{justify-content:space-between}#recBar .rbOpt>div .rbF select{max-width:190px}
+html body #app #center>#recBar #recPhone>span{display:none}html body #app #center>#recBar #recPhone{padding-left:8px;padding-right:8px}
+#recBar .rbMsg{max-width:520px;margin-left:auto;margin-right:auto}
+@media(max-width:700px){html body #app #center>#recBar .rbMain{flex-wrap:wrap}}
 </style></head><body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
@@ -1014,7 +1053,7 @@ body.lmvOn,body.lmvOn *{cursor:grabbing!important;user-select:none}
 <symbol id="i-pack" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
 <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 21h16"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
-<symbol id="i-start" viewBox="0 0 24 24"><path d="M6 5v14"/><path d="M19 5 9 12l10 7z" fill="currentColor"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" fill="currentColor" stroke="none"/></symbol><symbol id="i-end" viewBox="0 0 24 24"><path d="M18 5v14"/><path d="M5 5l10 7-10 7z" fill="currentColor"/></symbol><symbol id="i-start" viewBox="0 0 24 24"><path d="M6 5v14"/><path d="M19 5 9 12l10 7z" fill="currentColor"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
 <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -1236,7 +1275,7 @@ body.lmvOn,body.lmvOn *{cursor:grabbing!important;user-select:none}
  </div>
  <div class="hsplit" id="splT" tabindex="0" role="separator" aria-orientation="horizontal" aria-label="Alto de la línea de tiempo" title="Arrastra o usa las flechas para agrandar el lienzo o la línea de tiempo · doble clic o Inicio para restablecer"></div>
  <div id="timeline">
-  <div id="tlBar"><b class="tlT">LÍNEA DE TIEMPO</b><button class="sec" id="bLane" aria-haspopup="menu" aria-expanded="false" title="Agregar un canal libre o de video, tablatura, partitura, acordes, texto, imagen o audio"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Canal</button><button class="sec" id="bSplit" aria-label="Dividir" title="Dividir en el cursor (S)"><svg class="i" aria-hidden="true"><use href="#i-cut"/></svg><span class="lbl">Dividir</span></button><button class="sec" id="bFrz" aria-label="Congelar imagen" title="Congelar imagen: la tab o partitura seleccionada empieza quieta y luego avanza"><svg class="i" aria-hidden="true"><use href="#i-frz"/></svg><span class="lbl">Congelar imagen</span></button><button class="sec" id="bDup" aria-label="Duplicar" title="Duplicar (Ctrl+D)"><svg class="i" aria-hidden="true"><use href="#i-dup"/></svg><span class="lbl">Duplicar</span></button><button class="sec" id="bCopy" aria-label="Copiar" title="Copiar (Ctrl+C)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span class="lbl">Copiar</span></button><button class="sec" id="bPaste" aria-label="Pegar" title="Pegar en el cursor (Ctrl+V)"><svg class="i" aria-hidden="true"><use href="#i-paste"/></svg><span class="lbl">Pegar</span></button><button class="sec" id="bDel" aria-label="Eliminar" title="Eliminar (Supr / Retroceso)"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg><span class="lbl">Eliminar</span></button><span class="tlSep"></span><button class="sec" id="bASync" aria-haspopup="dialog" title="Sincronizar por audio: alinea las tomas y el audio externo comparando su sonido (palmada, primer acorde). Abre las opciones."><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg><span class="lbl">Sync</span></button><span class="tlSep"></span><button class="sec" id="bMag" aria-pressed="true" title="Magnético: al mover o recortar, los clips se pegan a los bordes de otros clips y al cursor"><svg class="i" aria-hidden="true"><use href="#i-magnet"/></svg><span class="lbl">Magnético</span></button><button class="sec" id="bStretch" aria-pressed="false" aria-keyshortcuts="R"><svg class="i" aria-hidden="true"><use href="#i-stretch"/></svg><span class="lbl">Estirar</span></button><button class="sec" id="bMark" aria-label="Marcador" title="Marcador: pone un marcador warp en el cursor sobre la partitura o tab en imagen seleccionada. Arrástralo en la línea de tiempo para estirar o encoger esa parte"><svg class="i" aria-hidden="true"><use href="#i-mark"/></svg><span class="lbl">Marcador</span></button><span class="tlSep"></span><button class="sec" id="bIn" aria-label="Entrada" title="Marcar la entrada de la región a exportar en el cursor (I)"><svg class="i" aria-hidden="true"><use href="#i-in"/></svg><span class="lbl">Entrada</span></button><button class="sec" id="bOut" aria-label="Salida" title="Marcar la salida de la región a exportar en el cursor (O)"><svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span class="lbl">Salida</span></button><button class="sec" id="bIOClr" title="Quitar la región marcada" aria-label="Quitar región" hidden><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><span id="tlInfo"></span></div>
+  <div id="tlBar"><b class="tlT">LÍNEA DE TIEMPO</b><div class="tlTp" role="group" aria-label="Reproducción"><button class="sec ic" id="tlStart" title="Ir al inicio (Inicio)" aria-label="Ir al inicio"><svg class="i" aria-hidden="true"><use href="#i-start"/></svg></button><button class="sec ic tlSec" id="tlBack" title="Retroceder 1 s (flecha izquierda)" aria-label="Retroceder 1 segundo">−1s</button><button class="ic" id="tlPlay" title="Reproducir / pausar (Espacio)" aria-label="Reproducir"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button><button class="sec ic" id="tlStop" title="Detener: pausa y vuelve al punto donde empezó la reproducción (otra vez: al inicio)" aria-label="Detener"><svg class="i" aria-hidden="true"><use href="#i-stop"/></svg></button><button class="sec ic tlSec" id="tlFwd" title="Avanzar 1 s (flecha derecha)" aria-label="Avanzar 1 segundo">+1s</button><button class="sec ic" id="tlEnd" title="Ir al final (Fin)" aria-label="Ir al final"><svg class="i" aria-hidden="true"><use href="#i-end"/></svg></button><span id="tlTime" aria-hidden="true">00:00.000</span></div><span class="tlSep"></span><button class="sec" id="bLane" aria-haspopup="menu" aria-expanded="false" title="Agregar un canal libre o de video, tablatura, partitura, acordes, texto, imagen o audio"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Canal</button><button class="sec" id="bSplit" aria-label="Dividir" title="Dividir en el cursor (S)"><svg class="i" aria-hidden="true"><use href="#i-cut"/></svg><span class="lbl">Dividir</span></button><button class="sec" id="bFrz" aria-label="Congelar imagen" title="Congelar imagen: la tab o partitura seleccionada empieza quieta y luego avanza"><svg class="i" aria-hidden="true"><use href="#i-frz"/></svg><span class="lbl">Congelar imagen</span></button><button class="sec" id="bDup" aria-label="Duplicar" title="Duplicar (Ctrl+D)"><svg class="i" aria-hidden="true"><use href="#i-dup"/></svg><span class="lbl">Duplicar</span></button><button class="sec" id="bCopy" aria-label="Copiar" title="Copiar (Ctrl+C)"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span class="lbl">Copiar</span></button><button class="sec" id="bPaste" aria-label="Pegar" title="Pegar en el cursor (Ctrl+V)"><svg class="i" aria-hidden="true"><use href="#i-paste"/></svg><span class="lbl">Pegar</span></button><button class="sec" id="bDel" aria-label="Eliminar" title="Eliminar (Supr / Retroceso)"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg><span class="lbl">Eliminar</span></button><span class="tlSep"></span><button class="sec" id="bASync" aria-haspopup="dialog" title="Sincronizar por audio: alinea las tomas y el audio externo comparando su sonido (palmada, primer acorde). Abre las opciones."><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg><span class="lbl">Sync</span></button><span class="tlSep"></span><button class="sec" id="bMag" aria-pressed="true" title="Magnético: al mover o recortar, los clips se pegan a los bordes de otros clips y al cursor"><svg class="i" aria-hidden="true"><use href="#i-magnet"/></svg><span class="lbl">Magnético</span></button><button class="sec" id="bStretch" aria-pressed="false" aria-keyshortcuts="R"><svg class="i" aria-hidden="true"><use href="#i-stretch"/></svg><span class="lbl">Estirar</span></button><button class="sec" id="bMark" aria-label="Marcador" title="Marcador: pone un marcador warp en el cursor sobre la partitura o tab en imagen seleccionada. Arrástralo en la línea de tiempo para estirar o encoger esa parte"><svg class="i" aria-hidden="true"><use href="#i-mark"/></svg><span class="lbl">Marcador</span></button><span class="tlSep"></span><span class="tlIO"><button class="sec" id="bIn" aria-label="Entrada" title="Marcar la entrada de la región a exportar en el cursor (I)"><svg class="i" aria-hidden="true"><use href="#i-in"/></svg><span class="lbl">Entrada</span></button><button class="sec" id="bOut" aria-label="Salida" title="Marcar la salida de la región a exportar en el cursor (O)"><svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span class="lbl">Salida</span></button><button class="sec" id="bIOClr" title="Quitar la región marcada" aria-label="Quitar región" hidden><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><span class="tlSep"></span><div class="tlTp tlTp2" role="group" aria-label="Reproducción"><button class="sec ic" id="tlStart2" title="Ir al inicio (Inicio)" aria-label="Ir al inicio"><svg class="i" aria-hidden="true"><use href="#i-start"/></svg></button><button class="ic tlPlayB" id="tlPlay2" title="Reproducir / pausar (Espacio)" aria-label="Reproducir"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button><button class="sec ic" id="tlStop2" title="Detener: pausa y vuelve al punto donde empezó la reproducción (otra vez: al inicio)" aria-label="Detener"><svg class="i" aria-hidden="true"><use href="#i-stop"/></svg></button><button class="sec ic" id="tlEnd2" title="Ir al final (Fin)" aria-label="Ir al final"><svg class="i" aria-hidden="true"><use href="#i-end"/></svg></button></div></span><span id="tlInfo"></span></div>
   <div id="tlBody"><div id="tlLabels"><div>TEXTO 2</div><div>TEXTO 1</div><div>ACORDES</div><div>TAB 2</div><div>TAB 1</div><div>VIDEO 3</div><div>VIDEO 2</div><div>VIDEO 1</div></div>
    <div id="tlScroll"><div id="tlInner" role="group" aria-label="Clips de la línea de tiempo"><canvas id="ruler" aria-hidden="true"></canvas><div id="playhead"></div></div></div></div>
   <div id="tlNav" role="group" aria-label="Navegación de la línea de tiempo"><div id="tlMini" role="scrollbar" aria-orientation="horizontal" aria-controls="tlScroll" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Barra de zoom: arrastra para moverte, arrastra un borde para acercar o alejar, doble clic para ver todo" title="Arrastra para moverte · arrastra un borde para acercar o alejar · doble clic: ver todo (\)"><canvas id="tlMiniCv" aria-hidden="true"></canvas><div id="tlThumb"><span class="h l" aria-hidden="true"></span><span class="h r" aria-hidden="true"></span></div></div><div class="tfG" role="group" aria-labelledby="tfZL" title="Zoom horizontal: = acerca, − aleja, \ ver todo (Ctrl + rueda sobre la línea de tiempo)"><svg class="i" aria-hidden="true"><use href="#i-zoom"/></svg><span class="tfL" id="tfZL">Zoom</span><button class="sec ic" id="tlZOut" title="Alejar (−)" aria-label="Alejar la línea de tiempo" aria-keyshortcuts="-"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><input id="tlZoom" type="range" min="0" max="1000" value="764" aria-label="Zoom horizontal de la línea de tiempo"><button class="sec ic" id="tlZIn" title="Acercar (=)" aria-label="Acercar la línea de tiempo" aria-keyshortcuts="="><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button><button class="sec" id="tlFit" title="Ver todo el proyecto (\)" aria-keyshortcuts="\">Ver todo</button></div><span class="tfSep" aria-hidden="true"></span><div class="tfG" title="Alto de las pistas (Alt + rueda sobre la línea de tiempo)"><svg class="i" aria-hidden="true"><use href="#i-rows"/></svg><label for="tlH" class="tfL">Alto</label><input id="tlH" type="range" min="28" max="140" value="40"></div></div>
@@ -1255,7 +1294,7 @@ body.lmvOn,body.lmvOn *{cursor:grabbing!important;user-select:none}
      <p class="hint">Elige una posición y pulsa «Agregar al video» (o doble clic en la posición). Se agrega en el cursor y dura un compás de la tab (o 2 s).</p>
     </div>
 </div></div>
-<div id="laneMenu" role="menu" aria-label="Agregar canal" hidden><button role="menuitem" data-k="v"><svg class="i" aria-hidden="true"><use href="#i-film"/></svg>Video</button><button role="menuitem" data-k="t"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg>Tablatura</button><button role="menuitem" data-k="c"><svg class="i" aria-hidden="true"><use href="#i-chord"/></svg>Acordes</button><button role="menuitem" data-k="x"><svg class="i" aria-hidden="true"><use href="#i-text"/></svg>Texto</button><button role="menuitem" data-k="s"><svg class="i" aria-hidden="true"><use href="#i-score"/></svg>Partitura</button><button role="menuitem" data-k="a"><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg>Audio</button><button role="menuitem" data-k="i"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg>Imagen</button><button role="menuitem" data-k="g"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Canal libre</button></div>
+<div id="laneCtx" role="menu" aria-label="Canal" hidden><div class="lcH" id="lcH"></div><button role="menuitem" data-a="dup"><svg class="i" aria-hidden="true"><use href="#i-dup"/></svg><span>Duplicar canal</span><kbd>Ctrl+D</kbd></button><button role="menuitem" data-a="copy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar canal</span><kbd>Ctrl+C</kbd></button><button role="menuitem" data-a="paste"><svg class="i" aria-hidden="true"><use href="#i-paste"/></svg><span>Pegar canal</span><kbd>Ctrl+V</kbd></button><hr><button role="menuitem" data-a="del" class="lcDel"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg><span>Quitar canal</span><kbd>Supr</kbd></button></div><div id="laneMenu" role="menu" aria-label="Agregar canal" hidden><button role="menuitem" data-k="v"><svg class="i" aria-hidden="true"><use href="#i-film"/></svg>Video</button><button role="menuitem" data-k="t"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg>Tablatura</button><button role="menuitem" data-k="c"><svg class="i" aria-hidden="true"><use href="#i-chord"/></svg>Acordes</button><button role="menuitem" data-k="x"><svg class="i" aria-hidden="true"><use href="#i-text"/></svg>Texto</button><button role="menuitem" data-k="s"><svg class="i" aria-hidden="true"><use href="#i-score"/></svg>Partitura</button><button role="menuitem" data-k="a"><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg>Audio</button><button role="menuitem" data-k="i"><svg class="i" aria-hidden="true"><use href="#i-img"/></svg>Imagen</button><button role="menuitem" data-k="g"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Canal libre</button></div>
 <div id="tplDlg" hidden role="dialog" aria-modal="true" aria-labelledby="tplT"><div class="box"><h3 id="tplT">Nuevo proyecto</h3><p id="tplP">Elige el formato y cuántos videos tendrá.</p>
 <div class="fmtSeg" role="radiogroup" aria-label="Formato del video"><button class="fmtO" data-f="v" role="radio" aria-checked="true"><span class="fr v" aria-hidden="true"></span><b>Vertical 9:16</b><small>TikTok, Reels, Shorts · 1080 × 1920</small></button><button class="fmtO" data-f="h" role="radio" aria-checked="false"><span class="fr h" aria-hidden="true"></span><b>Horizontal 16:9</b><small>YouTube · 1920 × 1080</small></button></div>
 <h4 class="tplH">Plantilla de secciones</h4>
@@ -2653,7 +2692,7 @@ function loadRec(rec){
 }
 const RIFF_MAGIC='RIFFPROJ',RIFF_VER=1,fmtMB=n=>(n/1048576).toFixed(n<10485760?1:0)+' MB';
 function packProject(rec){
- const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Creator v99',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
+ const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Creator v101',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
   data:{clips:d.clips,ch:d.ch,nid:d.nid,tpl:d.tpl||null,fmt:d.fmt||'v',lv:d.lv||[],xl:d.xl||[],lm:d.lm||[],ls:d.ls||[],io:d.io||null,lo:d.lo||null,look:d.look||null,sk:d.sk||[],tabs:[],medias:[]}};let off=0;
  d.tabs.forEach(tb=>{const o={id:tb.id,name:tb.name,kind:tb.kind,off:0,len:0};if(tb.bytes){const u=tb.bytes instanceof Uint8Array?tb.bytes:new Uint8Array(tb.bytes);o.off=off;o.len=u.byteLength;off+=u.byteLength;parts.push(u)}head.data.tabs.push(o)});
  d.medias.forEach(m=>{if(!m.blob)return;head.data.medias.push({id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h,au:!!m.au,sc:!!m.sc,im:!!m.im,sys:m.sys||null,type:m.blob.type||'video/mp4',off,len:m.blob.size});off+=m.blob.size;parts.push(m.blob)});
@@ -4481,7 +4520,7 @@ async function recToggle(){
  if(playing)pause();ensureAudio();try{await ac.resume()}catch(e){}
  select(null);REC.t0=t;REC.playAc=0;REC.chunks=[];REC.where=$('#recWhere').value;
  const mime=recMime(),q=+$('#recQ').value||1080;let mr=null;
- try{mr=new MediaRecorder(REC.stream,mime?{mimeType:mime,videoBitsPerSecond:q===720?5e6:9e6,audioBitsPerSecond:192000}:{})}catch(e){try{mr=new MediaRecorder(REC.stream)}catch(e2){return recSay(T('No se pudo empezar a grabar:')+' '+(e2.message||e2),1)}}
+ try{mr=new MediaRecorder(REC.stream,mime?{mimeType:mime,videoBitsPerSecond:q===720?5e6:9e6,audioBitsPerSecond:192000,videoKeyFrameIntervalDuration:1000}:{})}catch(e){try{mr=new MediaRecorder(REC.stream)}catch(e2){return recSay(T('No se pudo empezar a grabar:')+' '+(e2.message||e2),1)}}
  mr.ondataavailable=e=>{if(e.data&&e.data.size)REC.chunks.push(e.data)};
  REC.rec=mr;REC.state='rec';recUi();
  const go=new Promise(r=>{mr.onstart=()=>r(ac.currentTime);setTimeout(()=>r(ac.currentTime),1500)});
@@ -4522,7 +4561,7 @@ function recUi(){const on=REC.state!=='off',r=REC.state==='rec',g=$('#recGo');$(
  $('#recState').textContent=T(r?(REC.cd?'Prepárate…':'Grabando'):'Cámara');const tm=$('#recTime');tm.hidden=!r||!!REC.cd;
  clearInterval(REC.tm);if(r)REC.tm=setInterval(()=>{if(REC.playAc&&ac){const s=Math.max(0,ac.currentTime-REC.playAc);tm.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')}},250);RS.d=1}
 async function recOpen(){if(REC.state!=='off'){$('#recGo').focus();return}if(exporting)return status('Espera a que termine la exportación.','err');
- if(playing)pause();REC.state='opening';REC.focus=!focusOn;if(REC.focus)toggleFocus();$('#recBar').hidden=false;$('#recBtn').setAttribute('aria-pressed','true');
+ if(playing)pause();REC.state='opening';REC.focus=false;$('#recBar').hidden=false;$('#recBtn').setAttribute('aria-pressed','true');
  const P=REC.pref;if(P.snd!=null)$('#recSnd').checked=!!P.snd;if(P.cnt!=null)$('#recCnt').checked=!!P.cnt;if(P.mir!=null)$('#recMir').checked=!!P.mir;if(P.q)$('#recQ').value=P.q;
  REC.micId=P.mic||'';recWhereUi();recUi();$('#recGo').disabled=true;
  let ok=null;if(P.cam)ok=await recCamOpen({camId:P.cam,exact:true});if(!ok&&REC.state!=='off')ok=await recCamOpen({});
@@ -7490,13 +7529,13 @@ function phOnMsg(d){
  if(m.ev==='pong'){const now=performance.now(),rtt=now-m.a;PH.samples.push({rtt,off:m.ph-(m.a+rtt/2)});if(PH.samples.length>20)PH.samples.shift();return}
  if(m.ev==='hello'){PH.vw=m.w||0;PH.vh=m.h||0;PH.label=m.label||'';if(REC.remote)recSay(T('Celular conectado')+(PH.vw?' · '+PH.vw+'×'+PH.vh:'')+' · '+T('pulsa Grabar cuando estés listo.'));return}
  if(m.ev==='recOn'){PH.recOn=m.t0||1;PH.wait&&PH.wait('on');return}
- if(m.ev==='file'){PH.rx={size:m.size||0,type:m.type||'video/webm',t0:m.t0,t1:m.t1,w:m.w,h:m.h,parts:[],got:0,p:-1};return}
+ if(m.ev==='pro'){try{proMsg(m)}catch(e){}return}if(m.ev==='file'){PH.rx={pro:!!m.pro,name:m.name||'',size:m.size||0,type:m.type||'video/webm',t0:m.t0,t1:m.t1,w:m.w,h:m.h,parts:[],got:0,p:-1};return}
  if(m.ev==='end'){const r=PH.rx;PH.rx=null;if(r)phGotFile(r);return}
  if(m.ev==='rtog'){try{if(REC.state==='live'||REC.state==='rec'||REC.state==='err')recToggle()}catch(e){}return}if(m.ev==='bye'){phLost('El celular salió de la cámara. Cuando toques «Activar cámara» en el celular se enlaza solo, con el mismo código.');return}
  if(m.ev==='err'){recSay(T('El celular dice:')+' '+T(m.msg||''),1);if(PH.wait)PH.wait('err');if(REC.state==='saving'||REC.state==='rec'){REC.state='live';recUi()}return}}
 function phLiveOn(st){const el=recVidEl(),was=REC.state;if(!REC.remote)recTracksOff();REC.remote=true;el.srcObject=st;el.play().catch(()=>{});
  PH.st='on';$('#recPhone').classList.add('on');$('#phOff').hidden=false;phSay('¡Celular conectado!','ok');
- if(REC.state==='off'){REC.state='opening';REC.focus=!focusOn;if(REC.focus)toggleFocus();recWhereUi()}
+ if(REC.state==='off'){REC.state='opening';REC.focus=false;recWhereUi()}
  if(REC.state!=='rec'&&REC.state!=='saving')REC.state='live';
  phCamOpt();recUi();if(was!=='live')recLoop();
  setTimeout(()=>{if(!$('#phDlg').hidden&&PH.st==='on')phDlgClose()},900);
@@ -7608,7 +7647,7 @@ function cmDcSet(dc){CM.dc=dc;dc.binaryType='arraybuffer';dc.bufferedAmountLowTh
   if(m.cmd==='flip')return cmFlip();if(m.cmd==='bye'){cmSay('El computador cerró la cámara. Puedes cerrar esta página o esperar a que te vuelva a llamar.');return}}}
 async function cmRec(m){if(CM.mr)return;if(m&&m.q&&m.q!==CM.q){CM.q=m.q}
  if(typeof MediaRecorder==='undefined'){cmSend({ev:'err',msg:'Este celular no puede grabar video desde el navegador.'});return}
- const mime=recMime();let mr;try{mr=new MediaRecorder(CM.st,mime?{mimeType:mime,videoBitsPerSecond:CM.q===720?5e6:8e6,audioBitsPerSecond:192000}:{})}catch(e){try{mr=new MediaRecorder(CM.st)}catch(e2){cmSend({ev:'err',msg:'No se pudo empezar a grabar en el celular.'});return}}
+ const mime=recMime();let mr;try{mr=new MediaRecorder(CM.st,mime?{mimeType:mime,videoBitsPerSecond:CM.q===720?5e6:8e6,audioBitsPerSecond:192000,videoKeyFrameIntervalDuration:1000}:{})}catch(e){try{mr=new MediaRecorder(CM.st)}catch(e2){cmSend({ev:'err',msg:'No se pudo empezar a grabar en el celular.'});return}}
  CM.chunks=[];CM.mr=mr;mr.ondataavailable=e=>{if(e.data&&e.data.size)CM.chunks.push(e.data)};
  let sent=false;const on=()=>{if(sent)return;sent=true;CM.t0=performance.now();cmSend({ev:'recOn',t0:CM.t0});cmRecUi(true)};mr.onstart=on;
  try{mr.start(1000)}catch(e){CM.mr=null;cmSend({ev:'err',msg:'No se pudo empezar a grabar en el celular.'});return}setTimeout(on,1500);
@@ -8048,6 +8087,296 @@ Object.assign(I18N_EN,{'Quitar este marcador':'Remove this marker','Quita el mar
  'Desvincular audio':'Unlink audio','Audio desvinculado: ahora el video y su audio se mueven por separado':'Audio unlinked: the video and its audio now move separately',
  'El sonido de este video va en su propio canal de audio, enlazado.':'This video\'s sound is on its own linked audio track.','Audio de la cámara, enlazado a su video.':'Camera audio, linked to its video.','Detener':'Stop','Grabar':'Record'});
 try{I18.cache.clear()}catch(e){}
+
+/* ═══ v100 · cortar con marcadores, menú de clic derecho en los canales, grabar sin cambiar la vista y reproducción en la barra de la línea de tiempo ═══ */
+/* ── los botones de la barra (Dividir, Duplicar, Copiar, Pegar, Eliminar) llaman siempre a la versión actual de cada función.
+   Antes guardaban la función original: Dividir con el botón (tijera) no repartía los marcadores warp y la segunda parte volvía a avanzar pareja. */
+$('#bSplit').onclick=()=>splitSel();$('#bDup').onclick=()=>dupSel();$('#bCopy').onclick=()=>copySel();$('#bPaste').onclick=()=>pasteClip();$('#bDel').onclick=()=>delSel();
+/* ── recortar el borde (Alt + arrastre, o con Estirar apagado en videos/tabs) de una partitura con marcadores:
+   cada punto de la partitura se queda en su sitio de la línea de tiempo; los marcadores que quedan fuera se quitan */
+function wmSrcAt(o,T){const P=wmPts(o),f=(T-o.start)/o.dur;
+ if(f<=0){const A=P[0],B=P[1];return A.s+f*(B.s-A.s)/Math.max(1e-9,B.f-A.f)}
+ if(f>=1){const A=P[P.length-2],B=P[P.length-1];return B.s+(f-1)*(B.s-A.s)/Math.max(1e-9,B.f-A.f)}return wmS(o,f)}
+function wmCropFrom(c,o){if(!o||!(c.dur>0))return;const T1=c.start,T2=c.start+c.dur,len=srcLenOf(c);
+ let s1=clamp(wmSrcAt(o,T1),0,len),s2=clamp(wmSrcAt(o,T2),0,len);if(s2<=s1+1)s2=s1+1;
+ c.in=s1;c.sp=(s2-s1)/c.dur;if(Math.abs(c.sp-1)<.004)delete c.sp;
+ c.wm=o.wm.map(m=>({T:o.start+m.f*o.dur,s:m.s})).filter(m=>m.T>T1+1&&m.T<T2-1).map(m=>({f:(m.T-T1)/c.dur,s:m.s}));wmTidy(c)}
+tlI.addEventListener('pointerdown',()=>{if(dc&&dc.c&&dc.c.kind==='s'&&!dc.c.fz&&dc.mode!=='M'&&dc.c.wm&&dc.c.wm.length)
+ dc.wm0={kind:'s',start:dc.start,dur:dc.dur,in:dc.in||0,sp:dc.sp,wm:dc.c.wm.map(m=>({...m}))}});
+addEventListener('pointermove',()=>{if(dc&&dc.wm0&&!dc.st&&dc.mode!=='M'){wmCropFrom(dc.c,dc.wm0);renderTL();syncInspector(true)}});
+
+/* ── menú de clic derecho en los canales: Duplicar, Copiar, Pegar (y Quitar) ── */
+var LCLIP=null,LCTX=null;
+function laneCopyData(l){const k=laneK(l);if(!k||k==='g')return null;
+ return{k,name:laneName(l),clips:clips.filter(c=>c.lane===l).map(c=>JSON.parse(JSON.stringify(stripC(c)))),vol:LVOL[l],hid:laneHid.has(l),mute:laneMute.has(l)}}
+/* crea un canal del tipo k justo debajo del canal «after» (en la lista y en el lienzo) */
+function laneNewBelow(k,after){const id=addLane(k,true);if(id==null){status(T('Ya hay demasiados canales (máximo 24 adicionales).'),'err');return null}
+ const o=lord().filter(x=>x!==id),i=o.indexOf(after);if(i<0)o.push(id);else o.splice(i+1,0,id);LORDU=o;return id}
+function lanePasteData(D,after){if(!D)return null;if(playing)pause();const id=laneNewBelow(D.k,after);if(id==null)return null;let n=0,miss=0;
+ D.clips.forEach(o=>{const c=JSON.parse(JSON.stringify(o));c.id=nid++;c.lane=id;c.el=null;c.gnode=null;
+  if(c.kind==='v'||c.kind==='a'){if(!medias[c.media]){miss++;return}c.el=makeEl(medias[c.media])}
+  if(c.kind==='a'&&c.vaV!=null)delete c.vaV;clips.push(c);n++});
+ if(typeof D.vol==='number')LVOL[id]=D.vol;if(D.hid)laneHid.add(id);if(D.mute)laneMute.add(id);
+ CLAIM.set(id,D.k);applyGains();renderTL();syncVideos();RS.d=1;return{id,n,miss}}
+function laneDup(l){const D=laneCopyData(l);if(!D)return;const r=lanePasteData(D,l);if(!r)return;laneSel(r.id);
+ status(T('Canal duplicado')+': '+D.name+' → '+laneName(r.id)+(r.n?' · '+r.n+' '+T('clip(s)'):''),'ok')}
+function laneCopy(l){const D=laneCopyData(l);if(!D)return;LCLIP=D;
+ status(T('Canal copiado')+': '+D.name+(D.clips.length?' · '+D.clips.length+' '+T('clip(s)'):'')+' · '+T('clic derecho en un canal → Pegar canal (o Ctrl+V)'),'ok')}
+function lanePaste(l){if(!LCLIP)return status(T('Primero copia un canal (clic derecho en su nombre → Copiar canal).'),'err');
+ const r=lanePasteData(LCLIP,l);if(!r)return;laneSel(r.id);
+ status(T('Canal pegado')+': '+laneName(r.id)+(r.n?' · '+r.n+' '+T('clip(s) en el mismo tiempo'):'')+(r.miss?' · '+r.miss+' '+T('sin su archivo original'):''),'ok')}
+function laneCtx(open,l,x,y){const m=$('#laneCtx');document.querySelectorAll('#tlLabels>div.lctx').forEach(d=>d.classList.remove('lctx'));
+ if(!open){m.hidden=true;LCTX=null;return}LCTX=l;$('#lcH').textContent=laneName(l);
+ m.querySelector('[data-a=paste]').disabled=!LCLIP;m.querySelector('[data-a=paste]').title=LCLIP?T('Pega el canal copiado')+' ('+LCLIP.name+') '+T('como un canal nuevo debajo de este, con sus clips en el mismo tiempo'):T('Primero copia un canal');
+ m.querySelector('[data-a=dup]').title=T('Crea un canal igual debajo de este, con copias de todos sus clips en el mismo tiempo');
+ m.querySelector('[data-a=copy]').title=T('Copia el canal con todos sus clips para pegarlo después');
+ m.querySelector('[data-a=del]').title=T('Quita este canal y sus clips (Ctrl+Z lo devuelve)');
+ const d=document.querySelector('#tlLabels>div[data-lane="'+l+'"]');if(d)d.classList.add('lctx');
+ m.hidden=false;const w=m.offsetWidth,h=m.offsetHeight;m.style.left=clamp(x,8,innerWidth-w-8)+'px';m.style.top=(y+h+8>innerHeight?Math.max(8,y-h):y)+'px';
+ (m.querySelector('button:not(:disabled)')||m).focus()}
+function laneCtxDo(a){const l=LCTX;laneCtx(false);if(l==null)return;if(a==='dup')laneDup(l);else if(a==='copy')laneCopy(l);else if(a==='paste')lanePaste(l);else if(a==='del')delLane(l)}
+$('#laneCtx').querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();laneCtxDo(b.dataset.a)});
+$('#laneCtx').addEventListener('keydown',e=>{const B=[...$('#laneCtx').querySelectorAll('button')].filter(x=>!x.disabled),i=B.indexOf(document.activeElement);
+ if(e.key==='Escape'){e.preventDefault();const l=LCTX;laneCtx(false);const d=document.querySelector('#tlLabels>div[data-lane="'+l+'"]');if(d)d.focus()}
+ else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();B[(i+(e.key==='ArrowDown'?1:B.length-1))%B.length].focus()}else if(e.key==='Tab')laneCtx(false);e.stopPropagation()});
+addEventListener('pointerdown',e=>{if(!$('#laneCtx').hidden&&!e.target.closest('#laneCtx'))laneCtx(false)},true);
+addEventListener('blur',()=>laneCtx(false));$('#tlScroll').addEventListener('scroll',()=>laneCtx(false));
+/* el canal bajo el puntero: en las cabeceras o en el fondo de la fila (no sobre un clip) */
+function laneAtEv(e){const d=e.target.closest&&e.target.closest('#tlLabels>div[data-lane]');if(d)return +d.dataset.lane;
+ if(!e.target.closest('#tlInner')||e.target.closest('.clip'))return null;const row=Math.floor((e.clientY-tlI.getBoundingClientRect().top-RH)/LH);return row>=0&&row<curVL.length?curVL[row]:null}
+addEventListener('contextmenu',e=>{const l=laneAtEv(e);if(l==null||!(l>=0))return;e.preventDefault();if(playing)pause();laneSel(l);laneCtx(true,l,e.clientX,e.clientY)});
+/* teclado en la cabecera: tecla Menú o Mayús+F10 abre el menú; con un canal elegido (y sin clip), Ctrl+D/C/V actúan sobre el canal */
+$('#tlLabels').addEventListener('keydown',e=>{const d=e.target.closest('[data-lane]');if(!d||!(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10')))return;e.preventDefault();
+ const l=+d.dataset.lane;if(!(l>=0))return;const r=d.getBoundingClientRect();laneSel(l);laneCtx(true,l,r.left+20,r.bottom)});
+addEventListener('keydown',e=>{if(LSEL==null||sel!=null||!(e.ctrlKey||e.metaKey)||e.shiftKey||e.altKey)return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if($('#app').style.display==='none')return;const l=LSEL;
+ if(e.code==='KeyD'){e.preventDefault();e.stopImmediatePropagation();laneDup(l)}else if(e.code==='KeyC'){e.preventDefault();e.stopImmediatePropagation();laneCopy(l)}
+ else if(e.code==='KeyV'&&LCLIP){e.preventDefault();e.stopImmediatePropagation();lanePaste(l)}},true);
+var _resetState100=resetState;resetState=function(){LCLIP=null;laneCtx(false);return _resetState100.apply(this,arguments)};
+
+/* ── Grabar ya no cambia la distribución de la pantalla (antes ponía el modo Enfocar): la cámara se ve en el lienzo de siempre ── */
+
+/* ── controles de reproducción en la barra de la línea de tiempo (junto a Dividir, Congelar, Sync…) ── */
+var TP_FROM=null;
+var _play100=play;play=function(){if(!playing)TP_FROM=t;return _play100.apply(this,arguments)};
+function tpStop(){if(playing){const f=TP_FROM;pause();seek(f==null?0:f);status(T('Detenido · vuelve al punto donde empezó'),'ok')}else{seek(0)}TP_FROM=null}
+$('#tlStart').onclick=()=>$('#toStart').click();$('#tlBack').onclick=()=>$('#back').click();$('#tlFwd').onclick=()=>$('#fwd').click();
+$('#tlPlay').onclick=()=>$('#play').click();$('#tlStop').onclick=tpStop;$('#tlEnd').onclick=()=>seek(projDur());
+$('#tlStart2').onclick=()=>$('#toStart').click();$('#tlPlay2').onclick=()=>$('#play').click();$('#tlStop2').onclick=tpStop;$('#tlEnd2').onclick=()=>seek(projDur());
+function tpSync(){const p=$('#play'),h=p.innerHTML,a=p.getAttribute('aria-label');['#tlPlay','#tlPlay2'].forEach(q=>{const b=$(q);if(!b)return;if(b.innerHTML!==h)b.innerHTML=h;if(b.getAttribute('aria-label')!==a)b.setAttribute('aria-label',a);b.setAttribute('aria-pressed',playing?'true':'false')})}
+new MutationObserver(tpSync).observe($('#play'),{childList:true,subtree:true,attributes:true,attributeFilter:['aria-label']});
+new MutationObserver(()=>{const x=$('#timeTxt').textContent;if($('#tlTime').textContent!==x)$('#tlTime').textContent=x}).observe($('#timeTxt'),{childList:true,characterData:true,subtree:true});
+addEventListener('keydown',e=>{if(e.code!=='End'||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.target.closest('#tlMini'))return;
+ if($('#app').style.display==='none')return;e.preventDefault();seek(projDur())});
+tpSync();
+Object.assign(I18N_EN,{'Reproducción':'Playback','Ir al inicio (Inicio)':'Go to start (Home)','Ir al inicio':'Go to start','Ir al final (Fin)':'Go to end (End)','Ir al final':'Go to end',
+ 'Detener: pausa y vuelve al punto donde empezó la reproducción (otra vez: al inicio)':'Stop: pauses and goes back to where playback started (again: to the start)',
+ 'Detenido · vuelve al punto donde empezó':'Stopped · back to where it started','Retroceder 1 s (flecha izquierda)':'Back 1 s (left arrow)','Avanzar 1 s (flecha derecha)':'Forward 1 s (right arrow)',
+ 'Retroceder 1 segundo':'Back 1 second','Avanzar 1 segundo':'Forward 1 second','Reproducir / pausar (Espacio)':'Play / pause (Space)',
+ 'Duplicar canal':'Duplicate track','Copiar canal':'Copy track','Pegar canal':'Paste track',
+'Duplicar canal':'Duplicate track','Canal duplicado':'Track duplicated','Canal copiado':'Track copied','Canal pegado':'Track pasted','clip(s)':'clip(s)','clip(s) en el mismo tiempo':'clip(s) at the same time',
+ 'sin su archivo original':'without their original file','clic derecho en un canal → Pegar canal (o Ctrl+V)':'right-click a track → Paste track (or Ctrl+V)',
+ 'Primero copia un canal (clic derecho en su nombre → Copiar canal).':'Copy a track first (right-click its name → Copy track).','Primero copia un canal':'Copy a track first',
+ 'Pega el canal copiado':'Pastes the copied track','como un canal nuevo debajo de este, con sus clips en el mismo tiempo':'as a new track below this one, with its clips at the same time',
+ 'Crea un canal igual debajo de este, con copias de todos sus clips en el mismo tiempo':'Creates the same track below this one, with copies of all its clips at the same time',
+ 'Copia el canal con todos sus clips para pegarlo después':'Copies the track with all its clips to paste it later','Quita este canal y sus clips (Ctrl+Z lo devuelve)':'Removes this track and its clips (Ctrl+Z brings it back)'});
+/* ── ver la toma y grabar otra sin conflicto (pedido de Niko):
+   · al detener, el cursor vuelve a donde empezó la toma, listo para grabar otra del mismo pasaje;
+   · «Grabar» durante o justo después de «Ver toma» (o de reproducir con Espacio) corta la vista previa y graba desde ese mismo punto;
+   · si moviste el cursor después de la vista previa, se respeta tu cursor. */
+var _recStop100=recStop;recStop=async function(){const r0=REC.state==='rec'&&REC.playAc?REC.t0:null;const r=await _recStop100.apply(this,arguments);
+ if(r0!=null){REC.from=r0;REC.pvd=0;REC.pvT=null;if(REC.state==='live'&&!playing){t=r0;syncVideos();RS.d=1}}return r};
+var _recToggle100=recToggle;recToggle=function(){if(REC.state==='live'){const back=playing||(REC.pvd&&REC.pvT!=null&&Math.abs(t-REC.pvT)<1);
+  if(playing)pause();REC.pv=0;if(back&&REC.from!=null){t=REC.from;syncVideos()}REC.pvd=0;REC.pvT=null}return _recToggle100.apply(this,arguments)};
+setInterval(()=>{if(REC.state!=='live'){if(REC.state==='off'){REC.pvd=0;REC.pvT=null}return}if(playing){REC.pvd=1;REC.pvT=null}else if(REC.pvd&&REC.pvT==null)REC.pvT=t},150);
+/* ── barra de la cámara compacta y flotante: Micrófono y Dónde pasan a «Opciones» (mismos controles, mismos ids); Celular queda como ícono */
+(function(){const o=$('#recBar .rbOpt>div');if(!o)return;const L=[$('#recMic')&&$('#recMic').closest('label'),$('#recWhere')&&$('#recWhere').closest('label')].filter(Boolean);
+ L.reverse().forEach(e=>o.insertBefore(e,o.firstChild));
+ const tp=()=>{const t=$('#transport');if(t)document.documentElement.style.setProperty('--tph',t.offsetHeight+'px')};tp();addEventListener('resize',tp)})();
+/* ── Sync con tomas grabadas (pedido de Niko): la toma se compara por su audio enlazado y así se muestra.
+   El sonido que se analiza es el mismo archivo, pero la ventana decía «Video» y, si elegías el clip de audio de la toma,
+   tomaba como referencia otro video. Ahora el audio enlazado cuenta como su toma (referencia y lista), con el rótulo «Audio del video». */
+const vaVidOf=c=>{const v=c&&c.kind==='a'&&c.vaV!=null&&byId(c.vaV);return v&&v.vaA===c.id?v:c};
+const vaAudOf=c=>{const a=c&&c.kind==='v'&&c.vaA!=null&&byId(c.vaA);return a&&a.vaV===c.id?a:null};
+var _openSync100=openSync;openSync=function(refId){const s=byId(refId!=null?refId:sel);return _openSync100(s&&(s.kind==='a'||s.kind==='v')?vaVidOf(s).id:refId)};window.openSync=openSync;
+var _sba100=syncByAudio;syncByAudio=function(refId,opt){const s=byId(refId!=null?refId:sel);if(s)refId=vaVidOf(s).id;
+ if(opt&&opt.ids)opt={...opt,ids:opt.ids.map(id=>{const c=byId(id);return c?vaVidOf(c).id:id})};return _sba100(refId,opt)};window.syncByAudio=syncByAudio;
+syLabel=function(c){return asName(c)+' · '+T(vaAudOf(c)?'Audio del video':c.kind==='a'?'Audio':'Video')+' · '+(c.start/1000).toFixed(2)+' s'};
+var _syFill100=syFill;syFill=function(){const r=_syFill100.apply(this,arguments);
+ document.querySelectorAll('#syList label.chk').forEach(l=>{const c=byId(+l.querySelector('input').value),sm=l.querySelector('small');if(c&&vaAudOf(c)&&sm)sm.textContent=sm.textContent.replace(T('Video'),T('Audio del video'))});return r};
+$('#syRef').onchange=()=>syFill();
+Object.assign(I18N_EN,{'Audio del video':'Video audio'});
+/* ── vista previa fluida de las tomas (pedido de Niko: «se quedan pegadas» con la cámara encendida)
+   1) Antes, si un video se atrasaba más de 0,18 s, se le hacía saltar (currentTime) en cada cuadro. En un WebM grabado por el navegador
+      (sin índice) cada salto tarda, el video se atrasa más y vuelve a saltar: se queda pegado. Ahora no salta mientras está buscando,
+      espera 2,5 s entre saltos y los atrasos pequeños se corrigen acelerando o frenando un poco (como hacen los reproductores).
+   2) El audio enlazado de un video (o de una toma) se reproducía con un segundo <video> que decodificaba también la imagen:
+      ahora usa un <audio>, así la computadora decodifica la imagen una sola vez. */
+var VSYNC={seek:.25,gap:2500,nud:.12};
+syncPlay=function(){const n=performance.now();clips.forEach(c=>{if(!c.el)return;const el=c.el;if(!act(c,t)){if(!el.paused)el.pause();
+  /* prepara el clip que viene (3 s antes): así aparece a tiempo, también al exportar */
+  const w=c.start-t;if(w>0&&w<=3000&&!el.seeking&&c._pre!==c.start+':'+(c.in||0)){c._pre=c.start+':'+(c.in||0);try{el.currentTime=srcT(c,c.start)/1000}catch(x){}}return}
+ const e=srcT(c,t)/1000,r=SP(c);let rate=r;
+ if(el.paused){if(!el.seeking){try{el.currentTime=e}catch(x){}c._sk=n}try{el.preservesPitch=true;el.playbackRate=r}catch(x){}el.play().catch(()=>{});return}
+ if(el.seeking)return;const d=el.currentTime-e;
+ if(Math.abs(d)>VSYNC.seek&&n-(c._sk||0)>VSYNC.gap){c._sk=n;try{el.currentTime=e+(d<0?.08:0)}catch(x){}}
+ else if(Math.abs(d)>.03)rate=r*clamp(1-d*.6,1-VSYNC.nud,1+VSYNC.nud);
+ if(Math.abs(el.playbackRate-rate)>.004){try{el.preservesPitch=true;el.playbackRate=rate}catch(x){}}})};
+function mkAudEl(m){const a=document.createElement('audio');a.src=m.url;a.preload='auto';a.style.cssText='position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0';document.body.appendChild(a);
+ a.addEventListener('loadedmetadata',()=>{if(a.duration!==Infinity)return;const chk=()=>{if(!isFinite(a.duration))return;a.removeEventListener('durationchange',chk);try{a.currentTime=0}catch(e){}syncVideos()};a.addEventListener('durationchange',chk);try{a.currentTime=1e7}catch(e){}},{once:true});return a}
+function audElFix(){if(playing||exporting)return;clips.forEach(c=>{const m=c.kind==='a'&&c.el&&medias[c.media];if(!m||m.au||c.el.tagName!=='VIDEO')return;
+ const o=c.el;try{o.pause()}catch(e){}if(c.gnode){try{c.gnode.disconnect()}catch(e){}c.gnode=null}const a=mkAudEl(m);try{a.currentTime=o.currentTime||0}catch(e){}o.removeAttribute('src');try{o.load()}catch(e){}o.remove();c.el=a})}
+var _renderTL100=renderTL;renderTL=function(){const r=_renderTL100.apply(this,arguments);try{audElFix()}catch(e){}return r};
+var _play100b=play;play=function(){try{audElFix()}catch(e){}return _play100b.apply(this,arguments)};
+/* 3) mientras se ve una toma (reproduciendo con la cámara abierta, sin grabar) la cámara deja de enviar cuadros (track.enabled=false):
+      la computadora no decodifica la cámara y la toma a la vez. Al pausar vuelve sola, sin pedir permiso otra vez. */
+setInterval(()=>{if(!window.REC)return;const off=playing&&REC.state==='live',v=REC.vid,L=[REC.stream,v&&v.srcObject].filter(x=>x&&typeof x.getVideoTracks==='function');
+ L.forEach(s=>s.getVideoTracks().forEach(k=>{if(k.enabled===off)k.enabled=!off}));
+ /* con el celular, la imagen en vivo llega por la red: también se pausa su reproductor mientras se ve la toma */
+ if(v&&v.srcObject){if(off&&!v.paused){v.pause();REC.vp100=1}else if(!off&&REC.vp100){REC.vp100=0;v.play().catch(()=>{})}}},150);
+
+
+/* ═══ v100 · WebM con duración e índice: los archivos que graba el navegador (tomas del computador y del celular) no traen duración
+   ni índice de saltos (Cues). Con archivos largos el navegador no sabe cuánto duran (duration = Infinity), no puede saltar a un punto
+   y la toma no aparece en la vista previa ni en la exportación hasta tarde. webmFix() reescribe el archivo (sin recodificar): Info con
+   Duration, Cues delante de los clusters y clusters con tamaño conocido. Si algo no se entiende, devuelve null y se deja el original. ═══ */
+function webmFix(buf){const u=new Uint8Array(buf),N=u.length;
+ const rid=p=>{const b=u[p];let l=b&0x80?1:b&0x40?2:b&0x20?3:b&0x10?4:0;if(!l||p+l>N)return null;let v=0;for(let i=0;i<l;i++)v=v*256+u[p+i];return{v,l}};
+ const rsz=p=>{const b=u[p];let l=1,m=0x80;while(l<=8&&!(b&m)){l++;m>>=1}if(l>8||p+l>N)return null;let v=b&(m-1),all=v===m-1;for(let i=1;i<l;i++){v=v*256+u[p+i];if(u[p+i]!==255)all=false}return{v,l,unk:all}};
+ const el=p=>{const i=rid(p);if(!i)return null;const s=rsz(p+i.l);if(!s)return null;return{id:i.v,h:i.l+s.l,size:s.unk?-1:s.v,p,d:p+i.l+s.l}};
+ const uint=(p,n)=>{let v=0;for(let i=0;i<n;i++)v=v*256+u[p+i];return v};
+ const L1=new Set([0x1F43B675,0x1C53BB6B,0x1254C367,0x114D9B74,0x1549A966,0x1654AE6B,0x1941A469,0x1043A770]);
+ let e=el(0);if(!e||e.id!==0x1A45DFA3||e.size<0)return null;const head=u.subarray(0,e.d+e.size);
+ const sg=el(e.d+e.size);if(!sg||sg.id!==0x18538067)return null;const sEnd=sg.size<0?N:Math.min(N,sg.d+sg.size);
+ let scale=1e6,infoKids=[],tracks=null,vTr=0,aTr=0,cl=[],p=sg.d;
+ while(p<sEnd){const x=el(p);if(!x)break;
+  if(x.id===0x1F43B675){let q=x.d;const end=x.size<0?sEnd:Math.min(sEnd,x.d+x.size);const c={kids:[],tc:0,key:false,last:0};
+   while(q<end){const y=el(q);if(!y)break;if(x.size<0&&L1.has(y.id))break;if(y.size<0||y.d+y.size>end)break;
+    if(y.id===0xE7)c.tc=uint(y.d,y.size);
+    else if(y.id===0xA3||y.id===0xA0){let bp=y.d,key=false,ok=true;if(y.id===0xA0){let r=y.d,bl=null,ref=false;while(r<y.d+y.size){const z=el(r);if(!z||z.size<0)break;if(z.id===0xA1)bl=z;if(z.id===0xFB)ref=true;r=z.d+z.size}if(!bl)ok=false;else{bp=bl.d;key=!ref}}
+     if(ok){const tn=rsz(bp);if(tn){const rel=((u[bp+tn.l]<<8|u[bp+tn.l+1])<<16)>>16;if(y.id===0xA3)key=!!(u[bp+tn.l+2]&0x80);c.last=Math.max(c.last,c.tc+rel);if(key&&tn.v===vTr&&!c.key){c.key=true}}}}
+    c.kids.push([y.p,y.d+y.size]);q=y.d+y.size}
+   if(c.kids.length)cl.push(c);p=q;if(x.size>=0&&q<x.d+x.size)p=x.d+x.size;continue}
+  if(x.size<0)return null;
+  if(x.id===0x1549A966){let q=x.d;while(q<x.d+x.size){const y=el(q);if(!y||y.size<0)return null;if(y.id===0x2AD7B1)scale=uint(y.d,y.size)||1e6;if(y.id!==0x4489)infoKids.push(u.subarray(y.p,y.d+y.size));q=y.d+y.size}}
+  else if(x.id===0x1654AE6B){tracks=u.subarray(x.p,x.d+x.size);let q=x.d;while(q<x.d+x.size){const t=el(q);if(!t||t.size<0)break;if(t.id===0xAE){let r=t.d,num=0,typ=0;while(r<t.d+t.size){const z=el(r);if(!z||z.size<0)break;if(z.id===0xD7)num=uint(z.d,z.size);if(z.id===0x83)typ=uint(z.d,z.size);r=z.d+z.size}if(typ===1&&!vTr)vTr=num;if(typ===2&&!aTr)aTr=num}q=t.d+t.size}}
+  p=x.d+x.size}
+ if(!tracks||!cl.length)return null;
+ // la detección de clave de video necesitaba vTr: segunda pasada barata sobre los bloques ya ubicados
+ if(vTr)cl.forEach(c=>{c.key=false;for(const[a,b] of c.kids){const y=el(a);if(y.id!==0xA3)continue;const tn=rsz(y.d);if(tn&&tn.v===vTr&&(u[y.d+tn.l+2]&0x80)){c.key=true;break}}});
+ const idB=v=>{const o=[];while(v>0){o.unshift(v&255);v=Math.floor(v/256)}return o};
+ const sz8=n=>{const o=[1];for(let i=6;i>=0;i--)o.push(Math.floor(n/Math.pow(256,i))&255);return o};
+ const u8=(n,len)=>{const o=[];for(let i=len-1;i>=0;i--)o.push(Math.floor(n/Math.pow(256,i))&255);return o};
+ const elem=(id,parts)=>{const len=parts.reduce((a,b)=>a+b.length,0);return[new Uint8Array(idB(id).concat(sz8(len))),...parts]};
+ const lastMs=Math.max(...cl.map(c=>c.last)),dur=lastMs+Math.round(33e6/scale);
+ const dv=new DataView(new ArrayBuffer(8));dv.setFloat64(0,dur);const durEl=new Uint8Array([0x44,0x89,0x88,...new Uint8Array(dv.buffer)]);
+ const info=elem(0x1549A966,[...infoKids,durEl]),infoLen=info.reduce((a,b)=>a+b.length,0);
+ const cTr=vTr||aTr||1,cps=cl.map((c,i)=>(!vTr||c.key||i===0)?i:-1).filter(i=>i>=0);
+ const cpLen=(2+1+8+2)+(2+1+8)+(1+1+8)+(1+1+8);// CuePoint(BB)+CueTime(B3)+CueTrackPositions(B7){CueTrack(F7),CueClusterPosition(F1)}
+ const cuesLen=4+8+cps.length*(1+8+(1+1+8)+(1+8+(1+1+8)+(1+1+8)));
+ const clLens=cl.map(c=>4+8+c.kids.reduce((a,[s,e2])=>a+(e2-s),0));
+ let off=infoLen+tracks.length+cuesLen;const pos=[];clLens.forEach(l=>{pos.push(off);off+=l});
+ const cueParts=[];cps.forEach(i=>{const tp=[new Uint8Array([0xF7,0x88,...u8(cTr,8)]),new Uint8Array([0xF1,0x88,...u8(pos[i],8)])];
+  cueParts.push(...elem(0xBB,[new Uint8Array([0xB3,0x88,...u8(cl[i].tc,8)]),...elem(0xB7,tp)]))});
+ const cues=elem(0x1C53BB6B,cueParts);if(cues.reduce((a,b)=>a+b.length,0)!==cuesLen)return null;
+ const body=[...info,tracks,...cues];cl.forEach(c=>{const kids=c.kids.map(([s,e2])=>u.subarray(s,e2));body.push(...elem(0x1F43B675,kids))});
+ const segLen=body.reduce((a,b)=>a+b.length,0);if(segLen!==off)return null;
+ return{parts:[head,new Uint8Array([0x18,0x53,0x80,0x67,...sz8(segLen)]),...body],dur:dur*scale/1e9,cues:cps.length,clusters:cl.length}}
+window.webmFix=webmFix;
+/* aplica la reparación a un medio (una sola vez) y cambia el archivo de los clips que lo usan sin perder su punto */
+const WMF=new Set();
+async function webmFixMedia(m){if(!m||!m.blob||m.fx||WMF.has(m.id))return false;const ty=(m.blob.type||'')+' '+(m.name||'');if(!/webm|matroska|mkv/i.test(ty))return false;
+ WMF.add(m.id);try{const r=webmFix(await m.blob.arrayBuffer());if(!r){m.fx=1;return false}
+  const nb=new Blob(r.parts,{type:m.blob.type||'video/webm'}),url=URL.createObjectURL(nb),old=m.url;m.blob=nb;m.url=url;m.fx=1;if(isFinite(r.dur)&&r.dur>0)m.dur=r.dur;
+  clips.filter(c=>c.media===m.id&&c.el).forEach(c=>{const el=c.el,ct=el.currentTime||0,pl=!el.paused;el.src=url;try{el.currentTime=ct}catch(e){}if(pl)el.play().catch(()=>{})});
+  setTimeout(()=>{try{URL.revokeObjectURL(old)}catch(e){}},4000);RS.d=1;try{syncVideos()}catch(e){}return true}
+ catch(e){console.warn('webmFix',e);m.fx=1;return false}finally{WMF.delete(m.id)}}
+window.webmFixMedia=webmFixMedia;
+/* cuándo: al crear el elemento de un medio WebM (importar, grabar, recibir del celular, abrir un proyecto o un .riff) */
+var _makeEl100=makeEl;makeEl=function(m){const v=_makeEl100(m);if(m&&!m.fx)setTimeout(()=>webmFixMedia(m),0);return v};
+
+/* (v100 sin Cámara Pro: llega en p101_pro.js) */
+
+/* ═══ v101 · «Cámara Pro» del celular: encuadre en vivo en Creator y la toma la graba la cámara del propio teléfono ═══
+   Celular: botón «Cámara Pro» → libera la cámara del navegador (track.stop) → <input type=file accept=video/* capture=environment>
+   abre la cámara del teléfono → al tocar «Usar video» el archivo original vuelve a la página y se envía al computador por el canal de datos.
+   Computador: «Guía 3-2-1» suena 4 pitidos por los parlantes y arranca la tab en el último. Al llegar el video se buscan esos pitidos
+   en su audio (asEnv + asLag, igual que Sync) y la toma queda sola en su sitio. Sin pitidos claros, queda en el cursor y se avisa. */
+var PRO={on:0,t:0,guide:null,busy:0};
+/* ── celular */
+(function(){const r=$('#cmRecB'),f=$('#cmFlip');if(!f||$('#cmPro'))return;
+ const b=document.createElement('button');b.type='button';b.id='cmPro';b.className='sec cmPro';b.hidden=true;b.innerHTML=ico('cam')+'<span></span>';b.querySelector('span').textContent=T('Cámara Pro');
+ b.title=T('Graba con la cámara del teléfono (máxima calidad). El video vuelve solo al computador.');
+ const i=document.createElement('input');i.type='file';i.accept='video/*';i.setAttribute('capture','environment');i.id='cmProIn';i.hidden=true;
+ (r||f).parentNode.insertBefore(b,(r||f));document.body.appendChild(i);
+ b.onclick=()=>{if(CM.mr)return;cmSend({ev:'pro',st:'open'});CM.pro=1;
+  /* la cámara del navegador se libera antes de abrir la del teléfono (si no, el lente queda ocupado) */
+  try{CM.st&&CM.st.getTracks().forEach(k=>{try{k.stop()}catch(e){}})}catch(e){}cmSay('Abriendo la cámara del teléfono… graba, y al terminar toca «Usar video».');i.value='';i.click()};
+ i.onchange=async()=>{const fl=i.files&&i.files[0];CM.pro=0;if(!fl){cmSend({ev:'pro',st:'cancel'});return}
+  cmSay(T('Video listo')+' · '+(fl.size/1048576).toFixed(1)+' MB · '+T('esperando la conexión con el computador…'));
+  for(let k=0;k<60&&!(CM.dc&&CM.dc.readyState==='open');k++){await new Promise(r=>setTimeout(r,500));if(k===4)try{cmResume()}catch(e){}}
+  CM.proSend=1;CM.proName=fl.name;try{await cmSendFile(fl,fl.type||(/\.mov$/i.test(fl.name)?'video/quicktime':'video/mp4'),{w:0,h:0,name:fl.name})}finally{CM.proSend=0}
+  setTimeout(()=>{try{cmResume()}catch(e){}},300)};
+ /* si se vuelve sin video (Cancelar en la cámara), se reabre la cámara del navegador */
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&CM.pro)setTimeout(()=>{if(CM.pro&&!(i.files&&i.files.length)){CM.pro=0;cmSend({ev:'pro',st:'cancel'});cmSay('')}},2500)});
+ setInterval(()=>{const on=!!(CM.sess&&CM.st!==undefined&&!$('#cmFlip').hidden);if(b.hidden===on)b.hidden=!on;b.disabled=!!CM.mr},400)})();
+var _cmSend100=cmSend;cmSend=function(o){if(o&&o.ev==='file'&&CM.proSend)o={...o,pro:1,name:CM.proName||''};return _cmSend100(o)};
+/* ── computador: mensajes del celular */
+function proMsg(m){if(m.st==='open'){PRO.on=1;PRO.t=Date.now();recSay(T('El celular abrió su cámara. Empieza a grabar allá y luego pulsa «Guía 3-2-1» aquí: suenan 4 pitidos y la tab arranca con el último.'))}
+ else if(m.st==='cancel'){PRO.on=0;recSay(T('El celular volvió sin video.'))}proUi()}
+(function(){const g=$('#recGo');if(!g||$('#proGuide'))return;const b=document.createElement('button');b.type='button';b.id='proGuide';b.className='rbGo proG';b.hidden=true;
+ b.innerHTML=ico('play')+'<span></span>';b.onclick=()=>proGuide();g.parentNode.insertBefore(b,g)})();
+function proUi(){const b=$('#proGuide');if(!b)return;const on=REC.state!=='off'&&(PRO.on||PRO.guide&&PRO.guide.run);b.hidden=!on;
+ const s=b.querySelector('span'),tx=T(PRO.guide&&PRO.guide.run?'Detener guía':'Guía 3-2-1');if(s.textContent!==tx)s.textContent=tx;b.classList.toggle('on',!!(PRO.guide&&PRO.guide.run))}
+setInterval(proUi,300);
+function proBeep(at,hi){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hi?1320:880;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.5,at+.01);g.gain.exponentialRampToValueAtTime(.0001,at+.12);o.connect(g);g.connect(ac.destination);o.start(at);o.stop(at+.15)}
+async function proGuide(){if(PRO.guide&&PRO.guide.run){pause();PRO.guide.run=0;REC.cd=0;proUi();recSay(T('Guía detenida. Cuando termines, toca detener y «Usar video» en el celular: el video llega solo.'));return}
+ if(playing)pause();ensureAudio();try{await ac.resume()}catch(e){}const t0=t>=projDur()-20?0:t,w=ac.currentTime+.35;[0,1,2,3].forEach(k=>proBeep(w+k,k===3));
+ PRO.guide={run:1,t0,w};proUi();[3,2,1].forEach((n,k)=>setTimeout(()=>{if(PRO.guide&&PRO.guide.run){REC.cd=n;RS.d=1}},(w-ac.currentTime+k)*1000));
+ setTimeout(()=>{if(!PRO.guide||!PRO.guide.run)return;REC.cd=0;t=t0;syncVideos();play();
+  /* instante de la línea de tiempo en que sonó el primer pitido (la latencia de salida es la misma para pitidos y proyecto) */
+  PRO.guide.b0=t0+(w-startAt)*1000;PRO.last={b0:PRO.guide.b0,t0};recSay(T('Guía en marcha · toca con la tab. Al terminar detén la cámara del celular y toca «Usar video».'))},Math.max(0,(w+3-.08-ac.currentTime)*1000));
+ recSay(T('Pitidos 3-2-1…'))}
+/* recUi pinta la cuenta en el lienzo solo con la cámara local: durante la guía también la pinta */
+/* ── patrón de pitidos como audio (WAV) para buscarlo en el video con la misma envolvente que Sync */
+var PRO_PAT=null;
+function proPattern(){if(PRO_PAT)return PRO_PAT;const sr=16000,n=sr*4,d=new Int16Array(n),f=[880,880,880,1320];
+ f.forEach((hz,k)=>{const s0=Math.round((.2+k)*sr);for(let i=0;i<sr*.15;i++){const tt=i/sr,a=tt<.01?Math.pow(2000,tt/.01)/2000*.5:.5*Math.pow(.0002,(tt-.01)/.11);d[s0+i]=Math.round(Math.max(-1,Math.min(1,Math.sin(2*Math.PI*hz*tt)*Math.min(.5,a)))*32000)}});
+ const b=new ArrayBuffer(44+n*2),v=new DataView(b),W=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ W(0,'RIFF');v.setUint32(4,36+n*2,true);W(8,'WAVE');W(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);W(36,'data');v.setUint32(40,n*2,true);
+ new Int16Array(b,44).set(d);PRO_PAT={blob:new Blob([b],{type:'audio/wav'}),first:.2};return PRO_PAT}
+/* dónde suenan los pitidos dentro del archivo (segundos) o null */
+async function proFind(blob){const P=proPattern(),eP=await asEnv({blob:P.blob}),eF=await asEnv({blob});if(!eP||!eF)return null;
+ const r=asLag(eF,eP,null,null);/* 4 pitidos periódicos: el pico es nítido (rho alto) aunque z salga moderado en archivos cortos */
+ if(!r||!(asOk(r,6)||(r.rho>=.45&&r.ratio>=1.2&&r.z>=4)))return null;return{at:r.L+P.first,z:r.z}}
+window.proFind=proFind;
+async function proGot(r){const blob=new Blob(r.parts,{type:(r.type||'video/mp4').split(';')[0]});PRO.on=0;proUi();
+ if(!blob.size){recSay(T('El video llegó vacío. Prueba de nuevo.'),1);return}
+ recSay(T('Video de la Cámara Pro recibido')+' · '+(blob.size/1048576).toFixed(1)+' MB · '+T('buscando los pitidos…'));
+ const fd=await recProbeDur(blob),f=await proFind(blob),G=PRO.last;let start,inn=0,ok=false;
+ if(f&&G){const fs=G.b0-f.at*1000;inn=Math.max(0,-fs);start=Math.max(0,fs);ok=true}else{start=Math.max(0,t)}
+ const total=fd>0?fd*1000:0;if(!(total>inn+300)){recSay(T('No se pudo leer la duración del video. Impórtalo con «Importar video».'),1);return}
+ /* tamaño real del archivo del celular (no el de la cámara del navegador) para encuadrar bien la toma */
+ const dm=await proDims(blob),ow=REC.fw,oh=REC.fh;if(dm){REC.fw=dm.w;REC.fh=dm.h}
+ let c=null;try{c=addTake(blob,total,start,inn)}catch(e){console.warn(e)}finally{REC.fw=ow;REC.fh=oh}
+ if(!c)return;const m=medias[c.media];if(m&&r.name)m.name=m.name.replace(/\.(webm|mp4)$/i,'')+' · '+r.name;drawLib();renderTL();
+ recSay(ok?T('Toma de la Cámara Pro ubicada por los pitidos')+' · '+fmt(c.start)+' → '+fmt(cEnd(c)):(G?T('No oí los pitidos en el video: quedó en el cursor. Ajusta con Sync o moviendo el clip.'):T('Toma de la Cámara Pro en el cursor (no se usó la guía 3-2-1). Ajusta con Sync o moviendo el clip.')),ok?0:1);
+ if(c.el)c.el.addEventListener('error',()=>recSay(T('Este navegador no puede abrir ese video (quizá HEVC del iPhone). En el iPhone: Ajustes › Cámara › Formatos › «Más compatible», y vuelve a grabar.'),1),{once:true})}
+function proDims(blob){return new Promise(ok=>{const v=document.createElement('video'),u=URL.createObjectURL(blob);let d=0;const end=r=>{if(d)return;d=1;URL.revokeObjectURL(u);v.removeAttribute('src');ok(r)};
+ v.muted=true;v.preload='metadata';v.onloadedmetadata=()=>end(v.videoWidth?{w:v.videoWidth,h:v.videoHeight}:null);v.onerror=()=>end(null);setTimeout(()=>end(null),4000);v.src=u})}
+window.proGot=proGot;
+var _phGotFile100=phGotFile;phGotFile=function(r){if(r&&r.pro)return proGot(r);return _phGotFile100.apply(this,arguments)};
+Object.assign(I18N_EN,{'Cámara Pro':'Pro Camera','Graba con la cámara del teléfono (máxima calidad). El video vuelve solo al computador.':'Records with the phone camera (best quality). The video comes back to the computer by itself.',
+ 'Abriendo la cámara del teléfono… graba, y al terminar toca «Usar video».':'Opening the phone camera… record, and when you finish tap «Use video».','Video listo':'Video ready','esperando la conexión con el computador…':'waiting for the connection with the computer…',
+ 'El celular abrió su cámara. Empieza a grabar allá y luego pulsa «Guía 3-2-1» aquí: suenan 4 pitidos y la tab arranca con el último.':'The phone opened its camera. Start recording there, then press «Guide 3-2-1» here: 4 beeps sound and the tab starts on the last one.',
+ 'El celular volvió sin video.':'The phone came back without a video.','Detener guía':'Stop guide','Guía 3-2-1':'Guide 3-2-1','Pitidos 3-2-1…':'Beeps 3-2-1…',
+ 'Guía detenida. Cuando termines, toca detener y «Usar video» en el celular: el video llega solo.':'Guide stopped. When you finish, stop and tap «Use video» on the phone: the video arrives by itself.',
+ 'Guía en marcha · toca con la tab. Al terminar detén la cámara del celular y toca «Usar video».':'Guide running · play along with the tab. When you finish, stop the phone camera and tap «Use video».',
+ 'El video llegó vacío. Prueba de nuevo.':'The video arrived empty. Try again.','Video de la Cámara Pro recibido':'Pro Camera video received','buscando los pitidos…':'looking for the beeps…',
+ 'No se pudo leer la duración del video. Impórtalo con «Importar video».':'Could not read the video duration. Import it with «Import video».',
+ 'Toma de la Cámara Pro ubicada por los pitidos':'Pro Camera take placed by the beeps','No oí los pitidos en el video: quedó en el cursor. Ajusta con Sync o moviendo el clip.':'I did not hear the beeps in the video: it was placed at the cursor. Adjust with Sync or by moving the clip.',
+ 'Toma de la Cámara Pro en el cursor (no se usó la guía 3-2-1). Ajusta con Sync o moviendo el clip.':'Pro Camera take at the cursor (the 3-2-1 guide was not used). Adjust with Sync or by moving the clip.',
+ 'Este navegador no puede abrir ese video (quizá HEVC del iPhone). En el iPhone: Ajustes › Cámara › Formatos › «Más compatible», y vuelve a grabar.':'This browser cannot open that video (maybe iPhone HEVC). On the iPhone: Settings › Camera › Formats › «Most Compatible», and record again.'});
 
 i18nBoot();
 </script></body></html>
