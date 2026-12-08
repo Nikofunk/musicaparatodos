@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creator · Música para Todos · v101</title>
+<title>Creator · Música para Todos · v102</title>
 <style>
 :root{--ac:#08b9e5;--bg:#0a0b0e;--p1:#111318;--p2:#171a20;--bd:#252a32;--tx:#e8edf0;--mu:#8793a0}
 *{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
@@ -1046,6 +1046,11 @@ html body #app #center>#recBar .rbT{flex:none}
 html body #app #center>#recBar #recPhone>span{display:none}html body #app #center>#recBar #recPhone{padding-left:8px;padding-right:8px}
 #recBar .rbMsg{max-width:520px;margin-left:auto;margin-right:auto}
 @media(max-width:700px){html body #app #center>#recBar .rbMain{flex-wrap:wrap}}
+/* ── v102 · app «Creator Cámara» */
+.phApp{margin-top:6px}.phApp a{color:var(--acc,#FFD23F);font-weight:600}
+#camMode .cmApk{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#111;background:#FFD23F;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:13px;line-height:1.35}
+#camMode .cmApk b{font-size:14px}
+html.camApp #cmSave,html.camApp #cmGo{display:none!important}
 </style></head><body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
@@ -1281,7 +1286,7 @@ html body #app #center>#recBar #recPhone>span{display:none}html body #app #cente
   <div id="tlNav" role="group" aria-label="Navegación de la línea de tiempo"><div id="tlMini" role="scrollbar" aria-orientation="horizontal" aria-controls="tlScroll" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Barra de zoom: arrastra para moverte, arrastra un borde para acercar o alejar, doble clic para ver todo" title="Arrastra para moverte · arrastra un borde para acercar o alejar · doble clic: ver todo (\)"><canvas id="tlMiniCv" aria-hidden="true"></canvas><div id="tlThumb"><span class="h l" aria-hidden="true"></span><span class="h r" aria-hidden="true"></span></div></div><div class="tfG" role="group" aria-labelledby="tfZL" title="Zoom horizontal: = acerca, − aleja, \ ver todo (Ctrl + rueda sobre la línea de tiempo)"><svg class="i" aria-hidden="true"><use href="#i-zoom"/></svg><span class="tfL" id="tfZL">Zoom</span><button class="sec ic" id="tlZOut" title="Alejar (−)" aria-label="Alejar la línea de tiempo" aria-keyshortcuts="-"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><input id="tlZoom" type="range" min="0" max="1000" value="764" aria-label="Zoom horizontal de la línea de tiempo"><button class="sec ic" id="tlZIn" title="Acercar (=)" aria-label="Acercar la línea de tiempo" aria-keyshortcuts="="><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button><button class="sec" id="tlFit" title="Ver todo el proyecto (\)" aria-keyshortcuts="\">Ver todo</button></div><span class="tfSep" aria-hidden="true"></span><div class="tfG" title="Alto de las pistas (Alt + rueda sobre la línea de tiempo)"><svg class="i" aria-hidden="true"><use href="#i-rows"/></svg><label for="tlH" class="tfL">Alto</label><input id="tlH" type="range" min="28" max="140" value="40"></div></div>
  </div>
 </div>
-<div id="phDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="phT" aria-describedby="phP"><div class="box"><h3 id="phT">Usar la cámara del celular</h3><p class="hint" id="phP">Escanea este código con la cámara del celular (o abre el enlace). El celular queda como cámara: ves la imagen aquí, grabas desde aquí y la toma se guarda en calidad completa en el celular y llega sola al terminar.</p><div id="phBox"><canvas id="phQR" width="264" height="264" aria-label="Código QR para abrir la cámara en el celular" role="img"></canvas><div id="phSide"><ol class="phSteps"><li>Abre la cámara del celular y apunta al código.</li><li>Toca el enlace y luego «Activar cámara».</li><li>Graba desde este computador.</li></ol><p class="hint">Funciona mejor con los dos equipos en la misma red wifi. Necesita internet solo para enlazarse.</p></div></div><div class="phLink"><input id="phUrl" readonly aria-label="Enlace para el celular"><button class="sec" id="phCopy" type="button">Copiar</button></div><p id="phSt" role="status" aria-live="polite"></p><p id="phDiag" class="hint phDiag"></p><div class="acts"><button class="sec" id="phOff" type="button" hidden>Desconectar celular</button><button class="sec" id="phNo" type="button">Cerrar</button></div></div></div>
+<div id="phDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="phT" aria-describedby="phP"><div class="box"><h3 id="phT">Usar la cámara del celular</h3><p class="hint" id="phP">Escanea este código con la cámara del celular (o abre el enlace). El celular queda como cámara: ves la imagen aquí, grabas desde aquí y la toma se guarda en calidad completa en el celular y llega sola al terminar.</p><div id="phBox"><canvas id="phQR" width="264" height="264" aria-label="Código QR para abrir la cámara en el celular" role="img"></canvas><div id="phSide"><ol class="phSteps"><li>Abre la cámara del celular y apunta al código.</li><li>Toca el enlace y luego «Activar cámara».</li><li>Graba desde este computador.</li></ol><p class="hint">Funciona mejor con los dos equipos en la misma red wifi. Necesita internet solo para enlazarse.</p><p class="hint phApp" id="phApp">Con Android, instala la app «Creator Cámara» en el celular: graba con la cámara nativa (hasta 4K) y la toma llega sola. <a href="https://creator.musicaparatodos.app/app/creator-camara.apk" target="_blank" rel="noopener">Descargar la app</a></p></div></div><div class="phLink"><input id="phUrl" readonly aria-label="Enlace para el celular"><button class="sec" id="phCopy" type="button">Copiar</button></div><p id="phSt" role="status" aria-live="polite"></p><p id="phDiag" class="hint phDiag"></p><div class="acts"><button class="sec" id="phOff" type="button" hidden>Desconectar celular</button><button class="sec" id="phNo" type="button">Cerrar</button></div></div></div>
 <div id="camMode" hidden role="dialog" aria-modal="true" aria-labelledby="cmT"><video id="cmVid" muted playsinline autoplay></video><div class="cmTop"><b id="cmT">Música para Todos · Cámara</b><span id="cmRec" hidden><i></i><span id="cmTime">00:00</span></span></div><div class="cmBot"><p id="cmSt" role="status" aria-live="polite">Toca «Activar cámara» para usar este celular como cámara del computador.</p><p id="cmDiag" class="cmDiag"></p><div class="cmBtns"><button id="cmGo" type="button">Activar cámara</button><button class="sec" id="cmFlip" type="button" hidden aria-label="Cambiar de cámara"><svg class="i" aria-hidden="true"><use href="#i-flip"/></svg><span>Girar</span></button><a id="cmSave" class="sec btnA" hidden download>Guardar la toma en el celular</a><button class="sec" id="cmX" type="button">Salir</button></div></div></div>
 <div id="syDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="syT" aria-describedby="syP"><div class="box"><h3 id="syT">Sync · sincronizar por audio</h3><p class="hint" id="syP">Compara el sonido de las tomas y las alinea con la referencia. Sirve una palmada o el primer acorde al grabar. Ctrl+Z deshace.</p><div class="row two"><label for="syRef">Referencia</label><select id="syRef"></select></div><h4 class="ish" id="syLT">Clips a alinear</h4><div id="syList" role="group" aria-labelledby="syLT"></div><h4 class="ish">Ajustes</h4><div class="row two"><label for="syStrict">Coincidencia</label><select id="syStrict"><option value="5">Flexible (más tomas, más riesgo)</option><option value="7" selected>Normal</option><option value="10">Estricta (solo coincidencias muy claras)</option></select></div><div class="row two"><label for="syMax">Desfase máximo</label><select id="syMax"><option value="0" selected>Sin límite</option><option value="60">1 minuto</option><option value="15">15 segundos</option><option value="5">5 segundos</option></select></div><label class="chk"><input id="syMute" type="checkbox" checked>Silenciar el audio de las cámaras si hay audio externo</label><label class="chk"><input id="syLane" type="checkbox" checked>Si un clip se solapa con otro, pasarlo a un canal libre</label><div id="syRes" role="status" aria-live="polite"></div><div class="acts"><button class="sec" id="syNo" type="button">Cancelar</button><button id="syGo" type="button"><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg><span>Sincronizar</span></button></div></div></div>
 <div id="chPop" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="chName" aria-describedby="chEs"><div class="box"><button class="sec ic" id="chPopX" type="button" aria-label="Cerrar" title="Cerrar (Esc)"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
@@ -2692,7 +2697,7 @@ function loadRec(rec){
 }
 const RIFF_MAGIC='RIFFPROJ',RIFF_VER=1,fmtMB=n=>(n/1048576).toFixed(n<10485760?1:0)+' MB';
 function packProject(rec){
- const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Creator v101',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
+ const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Creator v102',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
   data:{clips:d.clips,ch:d.ch,nid:d.nid,tpl:d.tpl||null,fmt:d.fmt||'v',lv:d.lv||[],xl:d.xl||[],lm:d.lm||[],ls:d.ls||[],io:d.io||null,lo:d.lo||null,look:d.look||null,sk:d.sk||[],tabs:[],medias:[]}};let off=0;
  d.tabs.forEach(tb=>{const o={id:tb.id,name:tb.name,kind:tb.kind,off:0,len:0};if(tb.bytes){const u=tb.bytes instanceof Uint8Array?tb.bytes:new Uint8Array(tb.bytes);o.off=off;o.len=u.byteLength;off+=u.byteLength;parts.push(u)}head.data.tabs.push(o)});
  d.medias.forEach(m=>{if(!m.blob)return;head.data.medias.push({id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h,au:!!m.au,sc:!!m.sc,im:!!m.im,sys:m.sys||null,type:m.blob.type||'video/mp4',off,len:m.blob.size});off+=m.blob.size;parts.push(m.blob)});
@@ -7491,7 +7496,8 @@ function phIceDone(pc){return new Promise(r=>{if(pc.iceGatheringState==='complet
 const phDesc=pc=>({type:pc.localDescription.type,sdp:pc.localDescription.sdp});
 
 /* ─── lado computador ─── */
-function phCamUrl(){const l=location,own=l.protocol==='https:'&&!/claude\.ai|anthropic|claudeusercontent|claude\.site/i.test(l.hostname);return(own?l.origin+l.pathname:PH_WEB)+'#cam='+PH.sess}
+function phCamUrl(){const l=location,own=l.protocol==='https:'&&!/claude\.ai|anthropic|claudeusercontent|claude\.site/i.test(l.hostname);const base=own?l.origin+l.pathname:PH_WEB;/* v102: en el sitio propio el QR va por /cam/ (lo abre la app Android) y lleva la versión (el celular no usa una copia guardada) */
+ return(/^https:\/\/creator\.musicaparatodos\.app\/?$/.test(base)?'https://creator.musicaparatodos.app/cam/?v=102':base)+'#cam='+PH.sess}
 function phSay(m,k){const e=$('#phSt');if(!e)return;e.className=k||'';e.textContent=m?T(m):''}
 function phDrawQR(url){const cv=$('#phQR'),x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
  try{const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),s=Math.floor(cv.width/(n+8)),o=Math.floor((cv.width-s*n)/2);x.fillStyle='#000';
@@ -8377,6 +8383,105 @@ Object.assign(I18N_EN,{'Cámara Pro':'Pro Camera','Graba con la cámara del tel�
  'Toma de la Cámara Pro ubicada por los pitidos':'Pro Camera take placed by the beeps','No oí los pitidos en el video: quedó en el cursor. Ajusta con Sync o moviendo el clip.':'I did not hear the beeps in the video: it was placed at the cursor. Adjust with Sync or by moving the clip.',
  'Toma de la Cámara Pro en el cursor (no se usó la guía 3-2-1). Ajusta con Sync o moviendo el clip.':'Pro Camera take at the cursor (the 3-2-1 guide was not used). Adjust with Sync or by moving the clip.',
  'Este navegador no puede abrir ese video (quizá HEVC del iPhone). En el iPhone: Ajustes › Cámara › Formatos › «Más compatible», y vuelve a grabar.':'This browser cannot open that video (maybe iPhone HEVC). On the iPhone: Settings › Camera › Formats › «Most Compatible», and record again.'});
+
+/* ═══ v102 · app Android «Creator Cámara» y envío de videos desde el celular ═══
+   Dentro de la app (window.CreatorCam) la página del celular no usa getUserMedia: la app abre la cámara con CameraX,
+   manda cuadros pequeños (JPEG) que se pintan en un lienzo y ese lienzo es la vista previa que viaja al computador.
+   La orden de grabar llega del computador como siempre (cmd:'rec'); la app graba con la cámara nativa (hasta 4K,
+   estabilización si el teléfono la tiene), guarda el archivo en la galería (Movies/Creator) y la página lo envía
+   al computador por el canal de datos, por partes, sin cargarlo entero en memoria. */
+var APPCAM=!!(window.CreatorCam&&typeof CreatorCam.rec==='function');
+var NAT={cv:null,cx:null,st:null,img:null,busy:0,ready:null,w:0,h:0,q:2160,qn:'',stab:false,prev:true,send:false,first:null};
+function natCanvas(){if(NAT.cv)return NAT.cv;const c=document.createElement('canvas');c.width=360;c.height=640;NAT.cv=c;NAT.cx=c.getContext('2d');
+ NAT.cx.fillStyle='#000';NAT.cx.fillRect(0,0,c.width,c.height);NAT.st=c.captureStream(15);return c}
+/* un cuadro de la app: se gira según la orientación del sensor y se pinta en el lienzo */
+function natFrame(m){if(NAT.busy)return;NAT.busy=1;const im=NAT.img||(NAT.img=new Image());
+ im.onload=()=>{NAT.busy=0;const c=natCanvas(),r=((m.r||0)%360+360)%360,sw=r===90||r===270,W=sw?im.height:im.width,H=sw?im.width:im.height;
+  if(c.width!==W||c.height!==H){c.width=W;c.height=H}const x=NAT.cx;x.save();x.translate(W/2,H/2);x.rotate(r*Math.PI/180);x.drawImage(im,-im.width/2,-im.height/2);x.restore();
+  if(NAT.first){const f=NAT.first;NAT.first=null;f(true)}};
+ im.onerror=()=>{NAT.busy=0};im.src='data:image/jpeg;base64,'+m.d}
+window.cmNat=function(m){if(!m||!m.ev)return;
+ if(m.ev==='frame')return natFrame(m);
+ if(m.ev==='ready'){NAT.q=m.q;NAT.qn=m.qn||'';NAT.stab=!!m.stab;NAT.prev=m.preview!==false;if(m.facing)CM.facing=m.facing;if(NAT.ready){const f=NAT.ready;NAT.ready=null;f(true)}
+  if(!NAT.prev)cmSay('Este celular no permite vista previa mientras graba a esta calidad: el computador verá la imagen congelada durante la toma.',1);return}
+ if(m.ev==='dims'){NAT.w=m.w;NAT.h=m.h;const d=cmDims();cmSend({ev:'hello',w:d.w,h:d.h,label:d.label,app:1,qn:NAT.qn});return}
+ if(m.ev==='recOn'){CM.t0=performance.now();cmSend({ev:'recOn',t0:CM.t0});cmRecUi(true);$('#cmFlip').disabled=true;cmSay(T('Grabando con la cámara del celular')+(NAT.qn?' · '+NAT.qn:'')+'…');return}
+ if(m.ev==='canceled'){CM.mr=null;cmRecUi(false);$('#cmFlip').disabled=false;cmSay('Grabación cancelada.');return}
+ if(m.ev==='saved'){CM.mr=null;cmRecUi(false);$('#cmFlip').disabled=false;
+  /* fin exacto del archivo en el reloj de la página: inicio + duración que reporta la cámara */
+  if(m.dur>0)CM.t1=CM.t0+m.dur;
+  if(!NAT.send){cmSay(T('Toma guardada en la galería del celular')+' (Movies/Creator).');try{CreatorCam.release(m.id)}catch(e){}return}
+  natSendTake(m);return}
+ if(m.ev==='err'){CM.mr=null;cmRecUi(false);$('#cmFlip').disabled=false;cmSay(m.msg||'Error de la cámara',1);cmSend({ev:'err',msg:m.msg||'Error de la cámara del celular'});if(NAT.ready){const f=NAT.ready;NAT.ready=null;f(false)}}}
+/* envía la toma de la app al computador leyendo el archivo por partes */
+async function natSendTake(m){const dc=CM.dc,MB=(m.size/1048576).toFixed(1);
+ if(!dc||dc.readyState!=='open'){cmSay(T('Sin conexión con el computador. La toma quedó en la galería del celular (Movies/Creator): impórtala en el computador.'),1);return}
+ cmSay(T('Enviando la toma al computador…')+' 0% · '+MB+' MB');
+ let r;try{r=await fetch(m.url,{cache:'no-store'})}catch(e){r=null}
+ if(!r||!r.ok||!r.body){cmSay(T('No se pudo leer la toma. Quedó en la galería del celular (Movies/Creator).'),1);cmSend({ev:'err',msg:'El celular no pudo leer la toma: quedó en su galería.'});return}
+ const size=+m.size||+(r.headers.get('content-length')||0);
+ cmSend({ev:'file',size,type:'video/mp4',t0:CM.t0,t1:CM.t1,w:m.w||NAT.w,h:m.h||NAT.h,name:m.name||'',app:1});
+ const rd=r.body.getReader(),N=65536;let sent=0,lp=-1,carry=null;
+ const push=async u8=>{for(let o=0;o<u8.byteLength;o+=N){if(dc.readyState!=='open')throw new Error('dc');
+   while(dc.bufferedAmount>4*(1<<20)){await new Promise(res=>{const f=()=>{dc.removeEventListener('bufferedamountlow',f);res()};dc.addEventListener('bufferedamountlow',f);setTimeout(f,2000)});if(dc.readyState!=='open')throw new Error('dc')}
+   const part=u8.subarray(o,Math.min(o+N,u8.byteLength));dc.send(part.slice().buffer);sent+=part.byteLength;
+   const p=size?Math.floor(sent*100/size):0;if(p!==lp&&p%5===0){lp=p;cmSay(T('Enviando la toma al computador…')+' '+p+'% · '+MB+' MB')}}};
+ try{for(;;){const {done,value}=await rd.read();if(done)break;if(value&&value.byteLength)await push(value)}}
+ catch(e){cmSay(T('Se cortó el envío. La toma quedó en la galería del celular (Movies/Creator): impórtala en el computador.'),1);return}
+ cmSend({ev:'end'});try{CreatorCam.release(m.id)}catch(e){}cmSay(T('Toma enviada al computador · también quedó en la galería. Listo para la siguiente.'))}
+if(APPCAM){
+ document.documentElement.classList.add('camApp');
+ /* la cámara la abre la app */
+ cmCam=async function(){const c=natCanvas(),el=$('#cmVid');CM.st=NAT.st;el.srcObject=NAT.st;el.play().catch(()=>{});
+  const ok=await new Promise(r=>{NAT.ready=r;NAT.first=null;try{CreatorCam.start(CM.facing||'environment',NAT.q||2160)}catch(e){r(false)}setTimeout(()=>{if(NAT.ready===r){NAT.ready=null;r(false)}},8000)});
+  if(!ok){cmSay('La app no pudo abrir la cámara. Revisa los permisos de cámara y micrófono de «Creator Cámara» en Ajustes.',1);return false}
+  await new Promise(r=>{NAT.first=r;setTimeout(()=>{if(NAT.first===r){NAT.first=null;r(false)}},2500)});return true};
+ var _cmSend102=cmSend;cmSend=function(o){if(o&&o.ev==='hello')o={...o,app:1,qn:NAT.qn};return _cmSend102(o)};
+ cmDims=function(){const c=NAT.cv;return{w:NAT.w||(c?c.width:0),h:NAT.h||(c?c.height:0),label:T('Cámara del celular (app)')+(NAT.qn?' · '+NAT.qn:'')}};
+ cmRec=async function(m){if(CM.mr)return;const q=m&&m.q>=2160?2160:m&&m.q===720?720:m&&m.q===1080?1080:2160;CM.mr={state:'recording',app:1};NAT.send=false;$('#cmSave').hidden=true;
+  try{CreatorCam.rec(q)}catch(e){CM.mr=null;cmSend({ev:'err',msg:'No se pudo empezar a grabar en el celular.'});return}cmSay('Preparando la cámara…')};
+ cmStop=async function(send){if(!CM.mr)return;CM.t1=performance.now();NAT.send=!!send;try{CreatorCam.stop(!!send)}catch(e){}cmSay(send?'Guardando la toma…':'Cancelando…')};
+ cmFlip=async function(){if(CM.mr||CM.flipping)return;CM.flipping=true;$('#cmFlip').disabled=true;
+  await new Promise(r=>{NAT.ready=r;try{CreatorCam.flip()}catch(e){r(false)}setTimeout(()=>{if(NAT.ready===r){NAT.ready=null;r(false)}},6000)});CM.flipping=false;$('#cmFlip').disabled=false};
+ /* la app arranca sola: no hace falta tocar «Activar cámara» */
+ setTimeout(()=>{if(CM.sess&&!CM.started&&$('#cmGo'))$('#cmGo').click()},300);
+}
+/* ── celular en el navegador: aviso de la app (Android) y «Enviar video» de la galería (iPhone y Android) */
+(function(){const bot=$('#camMode .cmBot'),btns=$('#camMode .cmBtns');if(!bot||!btns)return;
+ if(!APPCAM&&/Android/i.test(navigator.userAgent)){const a=document.createElement('a');a.id='cmApk';a.className='cmApk';a.href='/app/creator-camara.apk';a.setAttribute('download','creator-camara.apk');
+  a.innerHTML='<b></b><span></span>';a.querySelector('b').textContent=T('¿Calidad máxima?');a.querySelector('span').textContent=T('Instala la app «Creator Cámara»: graba con la cámara nativa y la orden sale del computador.');bot.insertBefore(a,bot.firstChild)}
+ if(APPCAM)return;
+ const g=document.createElement('button');g.type='button';g.id='cmGal';g.className='sec';g.hidden=true;g.innerHTML=ico('upload')+'<span></span>';g.querySelector('span').textContent=T('Enviar video');
+ g.title=T('Elige un video de la galería y envíalo al computador.');
+ const i=document.createElement('input');i.type='file';i.accept='video/*';i.id='cmGalIn';i.hidden=true;document.body.appendChild(i);
+ const x=$('#cmX');btns.insertBefore(g,x||null);
+ g.onclick=()=>{if(CM.mr)return;i.value='';i.click()};
+ i.onchange=async()=>{const fl=i.files&&i.files[0];if(!fl)return;cmSay(T('Video listo')+' · '+(fl.size/1048576).toFixed(1)+' MB · '+T('esperando la conexión con el computador…'));
+  for(let k=0;k<60&&!(CM.dc&&CM.dc.readyState==='open');k++){await new Promise(r=>setTimeout(r,500));if(k===4)try{cmResume()}catch(e){}}
+  CM.proSend=1;CM.proName=fl.name;try{await cmSendFile(fl,fl.type||(/\.mov$/i.test(fl.name)?'video/quicktime':'video/mp4'),{w:0,h:0,name:fl.name})}finally{CM.proSend=0}};
+ setInterval(()=>{const on=!!(CM.sess&&CM.dc&&CM.dc.readyState==='open');if(g.hidden===on)g.hidden=!on;g.disabled=!!CM.mr},500)})();
+/* Cámara Pro abre la misma cámara (frontal o trasera) que se estaba viendo */
+(function(){const i=$('#cmProIn'),b=$('#cmPro');if(!i||!b)return;if(APPCAM){b.remove();return}
+ const f=b.onclick;b.onclick=e=>{i.setAttribute('capture',CM.facing==='user'?'user':'environment');return f&&f(e)}})();
+/* ── computador: la app avisa en «hello»; la calidad 4K queda elegida para ella */
+var _phOnMsg102=phOnMsg;phOnMsg=function(d){if(typeof d==='string'&&d.indexOf('"hello"')>0){try{const m=JSON.parse(d);if(m.ev==='hello'){const was=PH.app;PH.app=!!m.app;
+   const q=$('#recQ');if(PH.app&&!was&&q&&q.querySelector('option[value="2160"]'))q.value='2160';if(!PH.app&&q&&q.value==='2160')q.value='1080';
+   const o=q&&q.querySelector('option[value="2160"]');if(o)o.hidden=!PH.app}}catch(e){}}
+ return _phOnMsg102.apply(this,arguments)};
+var _phGotFile102=phGotFile;phGotFile=function(r){const p=_phGotFile102.apply(this,arguments);try{if(r&&!r.pro&&PH.app)Promise.resolve(p).then(()=>{const e=$('#recMsg');if(e&&/guardada/.test(e.textContent)&&!/galería/.test(e.textContent))e.textContent+=' '+T('El original también quedó en la galería del celular.')})}catch(e){}return p};
+(function(){const q=$('#recQ');if(q&&!q.querySelector('option[value="2160"]')){const o=document.createElement('option');o.value='2160';o.textContent=T('4K · app');o.hidden=true;q.appendChild(o)}})();
+Object.assign(I18N_EN,{'Grabando con la cámara del celular':'Recording with the phone camera','Toma guardada en la galería del celular':'Take saved in the phone gallery',
+ 'Sin conexión con el computador. La toma quedó en la galería del celular (Movies/Creator): impórtala en el computador.':'No connection with the computer. The take stayed in the phone gallery (Movies/Creator): import it on the computer.',
+ 'No se pudo leer la toma. Quedó en la galería del celular (Movies/Creator).':'Could not read the take. It stayed in the phone gallery (Movies/Creator).',
+ 'Se cortó el envío. La toma quedó en la galería del celular (Movies/Creator): impórtala en el computador.':'The transfer was cut. The take stayed in the phone gallery (Movies/Creator): import it on the computer.',
+ 'Toma enviada al computador · también quedó en la galería. Listo para la siguiente.':'Take sent to the computer · also saved in the gallery. Ready for the next one.',
+ 'La app no pudo abrir la cámara. Revisa los permisos de cámara y micrófono de «Creator Cámara» en Ajustes.':'The app could not open the camera. Check the camera and microphone permissions of «Creator Cámara» in Settings.',
+ 'Este celular no permite vista previa mientras graba a esta calidad: el computador verá la imagen congelada durante la toma.':'This phone does not allow a preview while recording at this quality: the computer will see a frozen image during the take.',
+ 'Cámara del celular (app)':'Phone camera (app)','Preparando la cámara…':'Preparing the camera…','Guardando la toma…':'Saving the take…','Cancelando…':'Cancelling…',
+ '¿Calidad máxima?':'Best quality?','Instala la app «Creator Cámara»: graba con la cámara nativa y la orden sale del computador.':'Install the «Creator Cámara» app: it records with the native camera and the computer starts it.',
+ 'Enviar video':'Send video','Elige un video de la galería y envíalo al computador.':'Pick a video from the gallery and send it to the computer.',
+ 'El original también quedó en la galería del celular.':'The original also stayed in the phone gallery.','4K · app':'4K · app',
+ 'Con Android, instala la app «Creator Cámara» en el celular: graba con la cámara nativa (hasta 4K) y la toma llega sola. Descargar la app':'On Android, install the «Creator Cámara» app on the phone: it records with the native camera (up to 4K) and the take arrives by itself. Download the app'});
 
 i18nBoot();
 </script></body></html>
