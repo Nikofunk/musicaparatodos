@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creator · Música para Todos · v102</title>
+<title>Creator · Música para Todos · v103</title>
 <style>
 :root{--ac:#08b9e5;--bg:#0a0b0e;--p1:#111318;--p2:#171a20;--bd:#252a32;--tx:#e8edf0;--mu:#8793a0}
 *{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
@@ -1051,6 +1051,15 @@ html body #app #center>#recBar #recPhone>span{display:none}html body #app #cente
 #camMode .cmApk{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#111;background:#FFD23F;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:13px;line-height:1.35}
 #camMode .cmApk b{font-size:14px}
 html.camApp #cmSave,html.camApp #cmGo{display:none!important}
+/* ── v103 · barra en dos filas: centrada y con un solo grupo de reproducción */
+html body #tlBar.tlWrap{justify-content:center;row-gap:6px}
+html body #tlBar.tlWrap #tlInfo{flex:none}
+html body #app #center>#recBar.moved{bottom:auto}
+html body #app #center>#recBar.dragging{cursor:grabbing;opacity:.92;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#recBar .rbGrip{cursor:grab;touch-action:none;padding-left:4px!important;padding-right:4px!important;color:var(--mu)}#recBar .rbGrip:hover{color:var(--tx)}
+html body #app #center>#recBar{touch-action:none}
+#camMode .cmResend{background:#FFD23F;color:#111;font-weight:600}#camMode .cmResend[hidden]{display:none}
+html body #tlBar .tlTp2[hidden],html body #tlBar .tlSep[hidden]{display:none!important}
 </style></head><body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
@@ -2697,7 +2706,7 @@ function loadRec(rec){
 }
 const RIFF_MAGIC='RIFFPROJ',RIFF_VER=1,fmtMB=n=>(n/1048576).toFixed(n<10485760?1:0)+' MB';
 function packProject(rec){
- const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Creator v102',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
+ const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Creator v103',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
   data:{clips:d.clips,ch:d.ch,nid:d.nid,tpl:d.tpl||null,fmt:d.fmt||'v',lv:d.lv||[],xl:d.xl||[],lm:d.lm||[],ls:d.ls||[],io:d.io||null,lo:d.lo||null,look:d.look||null,sk:d.sk||[],tabs:[],medias:[]}};let off=0;
  d.tabs.forEach(tb=>{const o={id:tb.id,name:tb.name,kind:tb.kind,off:0,len:0};if(tb.bytes){const u=tb.bytes instanceof Uint8Array?tb.bytes:new Uint8Array(tb.bytes);o.off=off;o.len=u.byteLength;off+=u.byteLength;parts.push(u)}head.data.tabs.push(o)});
  d.medias.forEach(m=>{if(!m.blob)return;head.data.medias.push({id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h,au:!!m.au,sc:!!m.sc,im:!!m.im,sys:m.sys||null,type:m.blob.type||'video/mp4',off,len:m.blob.size});off+=m.blob.size;parts.push(m.blob)});
@@ -7497,7 +7506,7 @@ const phDesc=pc=>({type:pc.localDescription.type,sdp:pc.localDescription.sdp});
 
 /* ─── lado computador ─── */
 function phCamUrl(){const l=location,own=l.protocol==='https:'&&!/claude\.ai|anthropic|claudeusercontent|claude\.site/i.test(l.hostname);const base=own?l.origin+l.pathname:PH_WEB;/* v102: en el sitio propio el QR va por /cam/ (lo abre la app Android) y lleva la versión (el celular no usa una copia guardada) */
- return(/^https:\/\/creator\.musicaparatodos\.app\/?$/.test(base)?'https://creator.musicaparatodos.app/cam/?v=102':base)+'#cam='+PH.sess}
+ return(/^https:\/\/creator\.musicaparatodos\.app\/?$/.test(base)?'https://creator.musicaparatodos.app/cam/?v=103':base)+'#cam='+PH.sess}
 function phSay(m,k){const e=$('#phSt');if(!e)return;e.className=k||'';e.textContent=m?T(m):''}
 function phDrawQR(url){const cv=$('#phQR'),x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
  try{const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),s=Math.floor(cv.width/(n+8)),o=Math.floor((cv.width-s*n)/2);x.fillStyle='#000';
@@ -8482,6 +8491,106 @@ Object.assign(I18N_EN,{'Grabando con la cámara del celular':'Recording with the
  'Enviar video':'Send video','Elige un video de la galería y envíalo al computador.':'Pick a video from the gallery and send it to the computer.',
  'El original también quedó en la galería del celular.':'The original also stayed in the phone gallery.','4K · app':'4K · app',
  'Con Android, instala la app «Creator Cámara» en el celular: graba con la cámara nativa (hasta 4K) y la toma llega sola. Descargar la app':'On Android, install the «Creator Cámara» app on the phone: it records with the native camera (up to 4K) and the take arrives by itself. Download the app'});
+
+/* ═══ v103 · barra de la línea de tiempo: si no cabe en una fila, un solo grupo de reproducción y filas centradas ═══
+   (Niko: con la barra en dos filas el segundo reproductor quedaba duplicado junto a Entrada/Salida y cargado a la izquierda) */
+function tlBarFit(){const bar=$('#tlBar'),tp2=$('#tlBar .tlTp2');if(!bar||!tp2)return;const sep=tp2.previousElementSibling&&tp2.previousElementSibling.classList.contains('tlSep')?tp2.previousElementSibling:null;
+ if(!tp2.hidden&&tp2.offsetWidth)tlBarFit.w2=tp2.offsetWidth+(sep?sep.offsetWidth+6:0)+6;
+ const cs=getComputedStyle(bar),gap=parseFloat(cs.columnGap)||6,pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);let need=pad;
+ [...bar.children].forEach(el=>{if(el.hidden||getComputedStyle(el).display==='none')return;if(el.id==='tlInfo'){need+=120+gap;return}
+  if(el.classList.contains('tlIO')){[...el.children].forEach(k=>{if(k===tp2||k===sep||k.hidden)return;need+=k.offsetWidth+6});need+=(tlBarFit.w2||200)+gap;return}need+=el.offsetWidth+gap});
+ const wrap=need>bar.clientWidth+1;bar.classList.toggle('tlWrap',wrap);tp2.hidden=wrap;if(sep)sep.hidden=wrap}
+(function(){const bar=$('#tlBar');if(!bar)return;try{new ResizeObserver(()=>requestAnimationFrame(tlBarFit)).observe(bar)}catch(e){addEventListener('resize',tlBarFit)}setTimeout(tlBarFit,300);setTimeout(tlBarFit,1500)})();
+/* ═══ v103 · barra de Grabar flotante que se puede mover (Niko: a veces tapa lo que quiere ver) ═══
+   Se arrastra desde el asa (⠿) o desde cualquier parte vacía de la barra. Doble clic en el asa: vuelve a su sitio.
+   Flechas con el asa enfocada: 10 px (Mayús: 40 px). La posición se recuerda. */
+var RBM={k:'riff-recbar',pos:null};
+function rbApply(){const b=$('#recBar'),c=$('#center');if(!b||!c)return;const p=RBM.pos;
+ if(!p){b.style.left=b.style.top=b.style.bottom=b.style.transform='';b.classList.remove('moved');return}
+ const W=c.clientWidth,H=c.clientHeight,w=b.offsetWidth,h=b.offsetHeight,x=Math.max(4,Math.min(W-w-4,p.x*W-w/2)),y=Math.max(4,Math.min(H-h-4,p.y*H-h/2));
+ b.style.left=Math.round(x)+'px';b.style.top=Math.round(y)+'px';b.style.bottom='auto';b.style.transform='none';b.classList.add('moved')}
+function rbSave(){try{RBM.pos?localStorage.setItem(RBM.k,JSON.stringify(RBM.pos)):localStorage.removeItem(RBM.k)}catch(e){}}
+(function(){const b=$('#recBar'),m=b&&b.querySelector('.rbMain'),c=$('#center');if(!b||!m||!c||$('#recGrip'))return;
+ try{RBM.pos=JSON.parse(localStorage.getItem(RBM.k)||'null')}catch(e){}
+ const g=document.createElement('button');g.type='button';g.id='recGrip';g.className='sec ic rbGrip';
+ g.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></g></svg>';
+ g.title=T('Mover la barra (arrastra). Doble clic: volver a su sitio.');g.setAttribute('aria-label',T('Mover la barra de grabar'));m.insertBefore(g,m.firstChild);
+ const set=(cx,cy)=>{const r=c.getBoundingClientRect();RBM.pos={x:Math.max(0,Math.min(1,(cx-r.left)/r.width)),y:Math.max(0,Math.min(1,(cy-r.top)/r.height))};rbApply()};
+ let d=null;
+ b.addEventListener('pointerdown',e=>{if(e.button!==0)return;const t=e.target;if(t!==g&&!g.contains(t)&&t.closest('button,select,input,label,a,details,summary,textarea'))return;
+  RBM.g0=t===g||g.contains(t);const r=b.getBoundingClientRect();d={id:e.pointerId,dx:e.clientX-(r.left+r.width/2),dy:e.clientY-(r.top+r.height/2),moved:false,x0:e.clientX,y0:e.clientY};try{b.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+ b.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;if(!d.moved&&Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<4)return;d.moved=true;b.classList.add('dragging');set(e.clientX-d.dx,e.clientY-d.dy)});
+ const end=e=>{if(!d||e.pointerId!==d.id)return;if(d.moved)rbSave();d=null;b.classList.remove('dragging')};
+ b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
+ /* con el puntero capturado el doble clic llega a la barra: se acepta si empezó en el asa */
+ b.addEventListener('dblclick',e=>{if(RBM.g0||e.target===g||g.contains(e.target)){RBM.pos=null;rbApply();rbSave()}});
+ g.addEventListener('keydown',e=>{const s=e.shiftKey?40:10,k={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];
+  if(e.key==='Home'||e.key==='Escape'&&RBM.pos){RBM.pos=null;rbApply();rbSave();e.preventDefault();e.stopPropagation();return}
+  if(!k)return;e.preventDefault();e.stopPropagation();const r=b.getBoundingClientRect();set(r.left+r.width/2+k[0],r.top+r.height/2+k[1]);rbSave()});
+ try{new ResizeObserver(()=>{if(RBM.pos)rbApply()}).observe(c);new ResizeObserver(()=>{if(RBM.pos)rbApply()}).observe(b)}catch(e){}
+ new MutationObserver(()=>{if(!b.hidden)requestAnimationFrame(rbApply)}).observe(b,{attributes:true,attributeFilter:['hidden']});rbApply()})();
+Object.assign(I18N_EN,{'Mover la barra (arrastra). Doble clic: volver a su sitio.':'Move the bar (drag). Double-click: back to its place.','Mover la barra de grabar':'Move the recording bar'});
+/* ═══ v103 · reenviar una toma cuyo envío se cortó (Niko: «grabó pero se cortó el envío») ═══
+   Celular: la toma que no llegó queda pendiente (la de la app sigue en la galería; la del navegador, en memoria).
+   Botón «Reenviar la toma» y reenvío automático cuando vuelve la conexión. Cada toma lleva el número de la grabación
+   que la pidió (seq), así el computador la ubica donde iba aunque llegue tarde, y no la duplica. */
+CM.pend=[];CM.seq=0;
+var _cmDcSet103=cmDcSet;cmDcSet=function(dc){const r=_cmDcSet103.apply(this,arguments),f=dc.onmessage,o=dc.onopen;
+ dc.onmessage=e=>{try{if(typeof e.data==='string'){const m=JSON.parse(e.data);if(m.cmd==='stop'&&m.seq)CM.seq=m.seq;if(m.cmd==='got'&&m.seq)cmPendDone(m.seq)}}catch(x){}return f&&f(e)};
+ dc.onopen=e=>{const x=o&&o(e);setTimeout(()=>{if(CM.pend.length)cmResend()},1500);return x};return r};
+function cmPendDone(seq){const i=CM.pend.findIndex(p=>p.seq===seq);if(i<0)return;if(!CM.mr&&!CM.resending)cmSay(T('El computador recibió la toma. Listo para la siguiente.'));const p=CM.pend[i];CM.pend.splice(i,1);if(p.m&&APPCAM)try{CreatorCam.release(p.m.id)}catch(e){}cmPendUi()}
+function cmPendUi(){const b=$('#cmResend');if(!b)return;const n=CM.pend.length,on=n>0;b.hidden=!on;b.disabled=!!CM.mr||!!CM.resending||!(CM.dc&&CM.dc.readyState==='open');
+ const s=b.querySelector('span');if(s)s.textContent=T('Reenviar la toma')+(n>1?' ('+n+')':'')}
+var _natSendTake103=natSendTake;
+natSendTake=async function(m){if(m.t0==null)m.t0=CM.t0;if(m.t1==null)m.t1=CM.t1;if(m.seq==null)m.seq=CM.seq;
+ if(!CM.pend.some(p=>p.m===m))CM.pend.push({seq:m.seq,m});cmPendUi();
+ const t0=CM.t0,t1=CM.t1;CM.t0=m.t0;CM.t1=m.t1;CM.sendSeq=m.seq;CM.sentEnd=0;
+ const rel=CreatorCam.release;CreatorCam.release=()=>{};/* no soltar el archivo hasta que el computador confirme */
+ try{await _natSendTake103(m)}finally{CreatorCam.release=rel;CM.sendSeq=0;if(CM.mr==null){CM.t0=t0;CM.t1=t1}}
+ if(!CM.sentEnd)cmSay(T('Se cortó el envío. Toca «Reenviar la toma» cuando vuelva la conexión (la toma sigue en la galería).'),1);
+ else if(CM.pend.some(p=>p.m===m))cmSay(T('Toma enviada · esperando que el computador la confirme… Si no llega, toca «Reenviar la toma».'));cmPendUi()};
+/* navegador: la toma que no se pudo enviar queda en memoria para reenviarla */
+var _cmSendFile103=cmSendFile;cmSendFile=async function(blob,type,d){if(CM.proSend)return _cmSendFile103.apply(this,arguments);
+ const p=CM.pend.find(x=>x.blob===blob)||{seq:CM.seq,blob,type,d,t0:CM.t0,t1:CM.t1};if(!CM.pend.includes(p))CM.pend.push(p);cmPendUi();
+ const t0=CM.t0,t1=CM.t1;CM.t0=p.t0;CM.t1=p.t1;CM.sendSeq=p.seq;CM.sentEnd=0;
+ try{await _cmSendFile103(blob,type,d)}finally{CM.sendSeq=0;if(!CM.mr){CM.t0=t0;CM.t1=t1}}
+ if(!CM.sentEnd)cmSay(T('Se cortó el envío. Toca «Reenviar la toma» cuando vuelva la conexión.'),1);cmPendUi()};
+var _cmSend103=cmSend;cmSend=function(o){if(o&&o.ev==='file'&&CM.sendSeq)o={...o,seq:CM.sendSeq};const r=_cmSend103(o);if(o&&o.ev==='end'&&r)CM.sentEnd=1;return r};
+async function cmResend(){if(CM.resending||CM.mr||!CM.pend.length||!(CM.dc&&CM.dc.readyState==='open'))return;CM.resending=1;cmPendUi();
+ try{for(const p of CM.pend.slice()){if(!(CM.dc&&CM.dc.readyState==='open'))break;if(p.m)await natSendTake(p.m);else await cmSendFile(p.blob,p.type,p.d)}}finally{CM.resending=0;cmPendUi()}}
+(function(){const btns=$('#camMode .cmBtns');if(!btns||$('#cmResend'))return;const b=document.createElement('button');b.type='button';b.id='cmResend';b.className='cmResend';b.hidden=true;
+ b.innerHTML=ico('upload')+'<span></span>';b.onclick=()=>cmResend();btns.insertBefore(b,btns.firstChild);cmPendUi();setInterval(cmPendUi,700)})();
+/* computador: número de grabación en «stop», la toma tardía se ubica donde iba, confirmación al celular */
+REC.pend={};REC.seq=0;REC.got={};
+var _phSend103=phSend;phSend=function(o){if(o&&o.cmd==='stop'){REC.seq=(REC.seq||0)+1;o={...o,seq:REC.seq};REC.pend[REC.seq]={t0:REC.t0,playPerf:REC.playPerf,playAc:REC.playAc,lat:REC.lat,where:REC.where}}return _phSend103(o)};
+var _phOnMsg103=phOnMsg;phOnMsg=function(d){if(typeof d==='string'&&d.indexOf('"file"')>0){try{const m=JSON.parse(d);if(m.ev==='file'){const r=_phOnMsg103.apply(this,arguments);if(PH.rx)PH.rx.seq=m.seq||0;return r}}catch(e){}}return _phOnMsg103.apply(this,arguments)};
+var _phGotFile103=phGotFile;phGotFile=async function(r){if(!r||r.pro||!r.seq)return _phGotFile103.apply(this,arguments);
+ const seq=r.seq;if(REC.got[seq]){phSend({cmd:'got',seq});recSay(T('Esa toma ya estaba en la línea de tiempo.'));return}
+ const P=REC.pend[seq];let res;
+ if(REC.state==='saving'&&seq===REC.seq||!P){res=await _phGotFile103.apply(this,arguments)}
+ else{/* llegó tarde (reenvío): se ubica con los datos de su propia grabación */
+  const keep={state:REC.state,t0:REC.t0,playPerf:REC.playPerf,playAc:REC.playAc,lat:REC.lat,where:REC.where},n=clips.length;
+  Object.assign(REC,{state:'saving',t0:P.t0,playPerf:P.playPerf,playAc:P.playAc,lat:P.lat,where:P.where});
+  try{res=await _phGotFile103.apply(this,arguments)}finally{const st=REC.state;Object.assign(REC,{t0:keep.t0,playPerf:keep.playPerf,playAc:keep.playAc,lat:keep.lat,where:keep.where});REC.state=keep.state==='saving'?st:keep.state;recUi()}}
+ if(byId(REC.lastTake)&&REC.lastTake!==REC.got.last){REC.got[seq]=1;REC.got.last=REC.lastTake;delete REC.pend[seq];phSend({cmd:'got',seq})}
+ return res};
+Object.assign(I18N_EN,{'Reenviar la toma':'Resend the take','El computador recibió la toma. Listo para la siguiente.':'The computer received the take. Ready for the next one.','Toma enviada · esperando que el computador la confirme… Si no llega, toca «Reenviar la toma».':'Take sent · waiting for the computer to confirm… If it does not arrive, tap «Resend the take».','Esa toma ya estaba en la línea de tiempo.':'That take was already on the timeline.',
+ 'Se cortó el envío. Toca «Reenviar la toma» cuando vuelva la conexión (la toma sigue en la galería).':'The transfer was cut. Tap «Resend the take» when the connection is back (the take is still in the gallery).',
+ 'Se cortó el envío. Toca «Reenviar la toma» cuando vuelva la conexión.':'The transfer was cut. Tap «Resend the take» when the connection is back.'});
+/* ═══ v103 · el audio enlazado de un video va en el canal de audio justo debajo de ese video (Niko) ═══
+   Si el canal de abajo es de audio y está libre en ese tramo, se usa; si no, se crea un canal de audio justo debajo. */
+function vaLaneFor(v,a){const o=lord(),i=o.indexOf(v.lane),nx=i>=0?o[i+1]:null;
+ const free=l=>!clips.some(c=>c!==a&&c.lane===l&&c.start<a.start+a.dur&&cEnd(c)>a.start);
+ if(nx!=null&&laneK(nx)==='a'&&free(nx))return nx;
+ const id=laneNewBelow('a',v.lane);return id!=null?id:-1}
+/* mientras se crea, freeLane no inventa un canal al fondo (quedaría vacío): el canal se decide aquí */
+var _vaMk103=vaMk;vaMk=function(v,src){const fl=freeLane;let a;freeLane=function(k){return k==='a'?-1:fl.apply(this,arguments)};
+ try{a=_vaMk103.apply(this,arguments)}finally{freeLane=fl}
+ if(a){let l=-1;try{if(v&&v.lane!=null)l=vaLaneFor(v,a)}catch(e){}a.lane=l>=0?l:freeLane('a',a.start,a.dur,a)}return a};
+/* computador: si una toma deja de llegar a medias (15 s sin datos), se suelta y se pide reenviarla desde el celular */
+(function(){let last=0,got=-1;setInterval(()=>{const r=PH.rx;if(!r){got=-1;return}if(r.got!==got){got=r.got;last=Date.now();return}
+ if(Date.now()-last>15000){PH.rx=null;got=-1;if(REC.state==='saving'){REC.state=REC.remote?'live':'err';recUi()}recSay(T('La toma dejó de llegar a medias. En el celular toca «Reenviar la toma»: se ubicará donde iba.'),1)}},1000)})();
+Object.assign(I18N_EN,{'La toma dejó de llegar a medias. En el celular toca «Reenviar la toma»: se ubicará donde iba.':'The take stopped arriving halfway. On the phone tap «Resend the take»: it will be placed where it belonged.'});
 
 i18nBoot();
 </script></body></html>
