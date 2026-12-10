@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creator · Música para Todos · v106</title>
+<title>Creator · Música para Todos · v107</title><meta name="claude:search" content="Editor de video vertical para músicos: importa tablaturas Guitar Pro, partituras, acordes y video, y los reproduce sincronizados para TikTok o Reels. Interfaz oscura tipo CapCut con lienzo 9:16, línea de tiempo y grabación con la cámara del computador o del celular por código QR.">
 <style>
 :root{--ac:#08b9e5;--bg:#0a0b0e;--p1:#111318;--p2:#171a20;--bd:#252a32;--tx:#e8edf0;--mu:#8793a0}
 *{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
@@ -1111,6 +1111,12 @@ html.camOnly #cmGal{font-size:17px;padding:14px 24px;min-height:52px;background:
 #tourBox .tActs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
 #tourBox .tActs .sp{flex:1}
 #tourBox .tActs button{min-height:32px;padding:6px 12px;border-radius:8px;font-size:12.5px}
+
+/* v107 · código corto debajo del QR */
+.phQc{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
+#phCode{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+#phCode .phCl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+#phCodeV{font:700 30px/1.1 ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.12em;color:inherit;user-select:all}
 </style></head><body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
@@ -1345,7 +1351,7 @@ html.camOnly #cmGal{font-size:17px;padding:14px 24px;min-height:52px;background:
   <div id="tlNav" role="group" aria-label="Navegación de la línea de tiempo"><div id="tlMini" role="scrollbar" aria-orientation="horizontal" aria-controls="tlScroll" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Barra de zoom: arrastra para moverte, arrastra un borde para acercar o alejar, doble clic para ver todo" title="Arrastra para moverte · arrastra un borde para acercar o alejar · doble clic: ver todo (\)"><canvas id="tlMiniCv" aria-hidden="true"></canvas><div id="tlThumb"><span class="h l" aria-hidden="true"></span><span class="h r" aria-hidden="true"></span></div></div><div class="tfG" role="group" aria-labelledby="tfZL" title="Zoom horizontal: = acerca, − aleja, \ ver todo (Ctrl + rueda sobre la línea de tiempo)"><svg class="i" aria-hidden="true"><use href="#i-zoom"/></svg><span class="tfL" id="tfZL">Zoom</span><button class="sec ic" id="tlZOut" title="Alejar (−)" aria-label="Alejar la línea de tiempo" aria-keyshortcuts="-"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><input id="tlZoom" type="range" min="0" max="1000" value="764" aria-label="Zoom horizontal de la línea de tiempo"><button class="sec ic" id="tlZIn" title="Acercar (=)" aria-label="Acercar la línea de tiempo" aria-keyshortcuts="="><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button><button class="sec" id="tlFit" title="Ver todo el proyecto (\)" aria-keyshortcuts="\">Ver todo</button></div><span class="tfSep" aria-hidden="true"></span><div class="tfG" title="Alto de las pistas (Alt + rueda sobre la línea de tiempo)"><svg class="i" aria-hidden="true"><use href="#i-rows"/></svg><label for="tlH" class="tfL">Alto</label><input id="tlH" type="range" min="28" max="140" value="40"></div></div>
  </div>
 </div>
-<div id="phDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="phT" aria-describedby="phP"><div class="box"><h3 id="phT">Grabar con el celular</h3><p class="hint" id="phP">Escanea este código con el celular. Tú mismo grabas desde la app del celular: el video sale con la calidad de la cámara de tu celular y llega solo al editor.</p><div id="phBox"><canvas id="phQR" width="264" height="264" aria-label="Código QR para abrir la cámara en el celular" role="img"></canvas><div id="phSide"><ol class="phSteps"><li><b>Escanea el código</b> con la cámara del celular.</li><li><b>Android:</b> se abre la app «Creator Cámara». Si no la tienes, el enlace te enseña a descargarla e instalarla.</li><li><b>iPhone:</b> por ahora solo puedes enviar videos de tu galería.</li><li>Pon el celular en el trípode. Puedes usar la <b>cámara trasera y ver la imagen antes de grabar</b>.</li><li>Pulsa <b>Grabar</b> en la app del celular y espera <b>10 segundos</b>: empieza la grabación y suena la tab.</li><li>Al terminar pulsa <b>Detener</b>: el video se envía solo y se carga en el editor, con la <b>calidad de la cámara de tu celular</b>.</li></ol><p class="hint">Funciona mejor con los dos equipos en la misma red wifi. Necesita internet solo para enlazarse.</p><p class="hint phApp" id="phApp">¿Aún no tienes la app en Android? <a href="https://creator.musicaparatodos.app/cam/instalar.html" target="_blank" rel="noopener">Cómo instalar «Creator Cámara»</a></p></div></div><div class="phLink"><input id="phUrl" readonly aria-label="Enlace para el celular"><button class="sec" id="phCopy" type="button">Copiar</button></div><p id="phSt" role="status" aria-live="polite"></p><p id="phDiag" class="hint phDiag"></p><div class="acts"><button class="sec" id="phOff" type="button" hidden>Desconectar celular</button><button class="sec" id="phNo" type="button">Cerrar</button></div></div></div>
+<div id="phDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="phT" aria-describedby="phP"><div class="box"><h3 id="phT">Grabar con el celular</h3><p class="hint" id="phP">Escanea este código con el celular. Tú mismo grabas desde la app del celular: el video sale con la calidad de la cámara de tu celular y llega solo al editor.</p><div id="phBox"><div class="phQc"><canvas id="phQR" width="264" height="264" aria-label="Código QR para abrir la cámara en el celular" role="img"></canvas><div id="phCode" aria-live="polite"><span class="phCl">Código</span><b id="phCodeV">———·———</b></div></div><div id="phSide"><ol class="phSteps"><li><b>Escanea el código</b> con la cámara del celular, o en la app <b>Creator Cámara</b> toca <b>Escanear código</b> (o escribe el código de 6 letras).</li><li><b>Android:</b> se abre la app «Creator Cámara». Si no la tienes, el enlace te enseña a descargarla e instalarla.</li><li><b>iPhone:</b> por ahora solo puedes enviar videos de tu galería.</li><li>Pon el celular en el trípode. Puedes usar la <b>cámara trasera y ver la imagen antes de grabar</b>.</li><li>Pulsa <b>Grabar</b> en la app del celular y espera <b>10 segundos</b>: empieza la grabación y suena la tab.</li><li>Al terminar pulsa <b>Detener</b>: el video se envía solo y se carga en el editor, con la <b>calidad de la cámara de tu celular</b>.</li></ol><p class="hint">Funciona mejor con los dos equipos en la misma red wifi. Necesita internet solo para enlazarse.</p><p class="hint phApp" id="phApp">¿Aún no tienes la app en Android? <a href="https://creator.musicaparatodos.app/cam/instalar.html" target="_blank" rel="noopener">Cómo instalar «Creator Cámara»</a></p></div></div><div class="phLink"><input id="phUrl" readonly aria-label="Enlace para el celular"><button class="sec" id="phCopy" type="button">Copiar</button></div><p id="phSt" role="status" aria-live="polite"></p><p id="phDiag" class="hint phDiag"></p><div class="acts"><button class="sec" id="phOff" type="button" hidden>Desconectar celular</button><button class="sec" id="phNo" type="button">Cerrar</button></div></div></div>
 <div id="camMode" hidden role="dialog" aria-modal="true" aria-labelledby="cmT"><video id="cmVid" muted playsinline autoplay></video><div class="cmTop"><b id="cmT">Música para Todos · Cámara</b><span id="cmRec" hidden><i></i><span id="cmTime">00:00</span></span></div><div class="cmBot"><p id="cmSt" role="status" aria-live="polite">Toca «Activar cámara» para usar este celular como cámara del computador.</p><p id="cmDiag" class="cmDiag"></p><div class="cmBtns"><button id="cmGo" type="button">Activar cámara</button><button class="sec" id="cmFlip" type="button" hidden aria-label="Cambiar de cámara"><svg class="i" aria-hidden="true"><use href="#i-flip"/></svg><span>Girar</span></button><a id="cmSave" class="sec btnA" hidden download>Guardar la toma en el celular</a><button class="sec" id="cmX" type="button">Salir</button></div></div></div>
 <div id="syDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="syT" aria-describedby="syP"><div class="box"><h3 id="syT">Sync · sincronizar por audio</h3><p class="hint" id="syP">Compara el sonido de las tomas y las alinea con la referencia. Sirve una palmada o el primer acorde al grabar. Ctrl+Z deshace.</p><div class="row two"><label for="syRef">Referencia</label><select id="syRef"></select></div><h4 class="ish" id="syLT">Clips a alinear</h4><div id="syList" role="group" aria-labelledby="syLT"></div><h4 class="ish">Ajustes</h4><div class="row two"><label for="syStrict">Coincidencia</label><select id="syStrict"><option value="5">Flexible (más tomas, más riesgo)</option><option value="7" selected>Normal</option><option value="10">Estricta (solo coincidencias muy claras)</option></select></div><div class="row two"><label for="syMax">Desfase máximo</label><select id="syMax"><option value="0" selected>Sin límite</option><option value="60">1 minuto</option><option value="15">15 segundos</option><option value="5">5 segundos</option></select></div><label class="chk"><input id="syMute" type="checkbox" checked>Silenciar el audio de las cámaras si hay audio externo</label><label class="chk"><input id="syLane" type="checkbox" checked>Si un clip se solapa con otro, pasarlo a un canal libre</label><div id="syRes" role="status" aria-live="polite"></div><div class="acts"><button class="sec" id="syNo" type="button">Cancelar</button><button id="syGo" type="button"><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg><span>Sincronizar</span></button></div></div></div>
 <div id="chPop" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="chName" aria-describedby="chEs"><div class="box"><button class="sec ic" id="chPopX" type="button" aria-label="Cerrar" title="Cerrar (Esc)"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
@@ -6141,7 +6147,7 @@ function loadRec(rec){
 }
 const RIFF_MAGIC='RIFFPROJ',RIFF_VER=1,fmtMB=n=>(n/1048576).toFixed(n<10485760?1:0)+' MB';
 function packProject(rec){
- const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Creator v106',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
+ const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Creator v107',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
   data:{clips:d.clips,ch:d.ch,nid:d.nid,tpl:d.tpl||null,fmt:d.fmt||'v',lv:d.lv||[],xl:d.xl||[],lm:d.lm||[],ls:d.ls||[],io:d.io||null,lo:d.lo||null,look:d.look||null,sk:d.sk||[],tabs:[],medias:[]}};let off=0;
  d.tabs.forEach(tb=>{const o={id:tb.id,name:tb.name,kind:tb.kind,off:0,len:0};if(tb.bytes){const u=tb.bytes instanceof Uint8Array?tb.bytes:new Uint8Array(tb.bytes);o.off=off;o.len=u.byteLength;off+=u.byteLength;parts.push(u)}head.data.tabs.push(o)});
  d.medias.forEach(m=>{if(!m.blob)return;head.data.medias.push({id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h,au:!!m.au,sc:!!m.sc,im:!!m.im,sys:m.sys||null,type:m.blob.type||'video/mp4',off,len:m.blob.size});off+=m.blob.size;parts.push(m.blob)});
@@ -10941,13 +10947,13 @@ const phDesc=pc=>({type:pc.localDescription.type,sdp:pc.localDescription.sdp});
 
 /* ─── lado computador ─── */
 function phCamUrl(){const l=location,own=l.protocol==='https:'&&!/claude\.ai|anthropic|claudeusercontent|claude\.site/i.test(l.hostname);const base=own?l.origin+l.pathname:PH_WEB;/* v102: en el sitio propio el QR va por /cam/ (lo abre la app Android) y lleva la versión (el celular no usa una copia guardada) */
- return(/^https:\/\/creator\.musicaparatodos\.app\/?$/.test(base)?'https://creator.musicaparatodos.app/cam/?v=106':base)+'#cam='+PH.sess}
+ return /^https:\/\/creator\.musicaparatodos\.app\/?$/.test(base)?'https://creator.musicaparatodos.app/c/'+PH.sess.toUpperCase():base+'#cam='+PH.sess}
 function phSay(m,k){const e=$('#phSt');if(!e)return;e.className=k||'';e.textContent=m?T(m):''}
 function phDrawQR(url){const cv=$('#phQR'),x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
  try{const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),s=Math.floor(cv.width/(n+8)),o=Math.floor((cv.width-s*n)/2);x.fillStyle='#000';
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect(o+c*s,o+r*s,s,s);cv.dataset.n=n}catch(e){x.fillStyle='#c00';x.font='14px sans-serif';x.fillText('QR',10,20)}}
 function phSigRe(){if(PH.sig||(PH.reN||0)>40||(REC.state==='off'&&$('#phDlg').hidden))return;PH.reN=(PH.reN||0)+1;PH.keep=true;phSigStart()}
-function phSigStart(){if(PH.sig)return;PH.sess=PH.keep&&PH.sess?PH.sess:phRand(8);PH.keep=false;const me='mptc-'+PH.sess+'-pc',url=phCamUrl();$('#phUrl').value=url;phDrawQR(url);PH.st='wait';phSay('Conectando con el servidor de enlace…');
+function phSigStart(){if(PH.sig)return;PH.sess=PH.keep&&PH.sess?PH.sess:phCode();PH.keep=false;const me='mptc-'+PH.sess+'-pc',url=phCamUrl();$('#phUrl').value=url;phDrawQR(url);PH.st='wait';phSay('Conectando con el servidor de enlace…');
  PH.sig=phSigOpen(me,{open:()=>{PH.reN=0;if(PH.st!=='on')PH.st='wait';if(!PH.pc)phSay('Listo: escanea el código con el celular.','ok')},
   msg:m=>{if(m.type==='OFFER'&&m.payload){PH.diagS='offer';phOnOffer(m.src,m.payload)}else if(m.type==='CANDIDATE'&&m.payload)phCand(PH.pc&&PH.peer===m.src?PH.pc:null,PH.rd,PH.cq=PH.cq||[],m.payload)},
   lost:()=>{PH.sig=null;if(PH.st!=='on'&&!$('#phDlg').hidden)phSay('Reconectando con el servidor de enlace…');setTimeout(phSigRe,1500)},
@@ -11318,7 +11324,7 @@ phSigOpen=function(id,h){
  const live=x=>V.some(v=>v!==x&&v.st==='open'),pend=()=>V.some(v=>v.st==='open'||v.st==='wait');
  const mk=(name,fn)=>{const v={name,st:'wait',rx:0,n:0,o:null,q:[]};V.push(v);
   const re=()=>{if(closed||v.n++>=20)return;v.st='wait';v.o=fn(id,hh)};
-  const hh={open:()=>{if(closed)return;v.st='open';v.n=0;if(!opened){opened=true;h.open()}const q=v.q;v.q=[];q.forEach(x=>v.o.send(...x))},
+  const hh={open:()=>{if(closed)return;v.st='open';v.n=0;if(!opened){opened=true;cfTurnWait().then(()=>{if(!closed)h.open()})}const q=v.q;v.q=[];q.forEach(x=>v.o.send(...x))},
    msg:m=>{if(closed)return;let p=m.payload;if(p&&typeof p==='object'&&p._k){if(seen.has(p._k))return;seen.add(p._k);p=Object.assign({},p);delete p._k;m=Object.assign({},m,{payload:p})}
     v.rx++;h.msg(m)},
    expire:m=>{if(!closed&&!live(v)&&h.expire)h.expire(m)},
@@ -11328,6 +11334,7 @@ phSigOpen=function(id,h){
     if(pend())return;closed=true;const pk=(V[0]&&V[0].k)||k;V.forEach(x=>x.o&&x.o.close());h.err(pk)}};
   v.o=fn(id,hh)};
  mk('PeerJS',_phSigOpen97);
+ if(cfBase())mk('Creator',cfOpen);
  mqUrls().forEach(u=>mk(/emqx/i.test(u)?'EMQX':/hivemq/i.test(u)?'HiveMQ':'MQTT',mqOpen.bind(null,u)));
  return{via:V,send:(type,payload,dst)=>{const p=payload&&typeof payload==='object'?Object.assign({},payload,{_k:phRand(12)}):payload;V.forEach(v=>{if(v.st==='open')v.o.send(type,p,dst);else if(v.st!=='err'&&v.q.length<80)v.q.push([type,p,dst])})},
   close:()=>{closed=true;V.forEach(v=>v.o&&v.o.close())}}};
@@ -12485,6 +12492,59 @@ Object.assign(I18N_EN,{'sección':'section','de':'of','Atrás':'Back','Siguiente
  'Reproducir desde la barra':'Play from the bar','Reproduce y pausa desde la barra de la línea de tiempo (o con Espacio).':'Play and pause from the timeline bar (or with Space).',
  'Exporta en MP4 o WebM. Eliges el rango (todo o Entrada/Salida) y la calidad, y puedes cancelar cuando quieras.':'Exports to MP4 or WebM. You choose the range (all or In/Out) and the quality, and you can cancel anytime.',
  'En Proyecto eliges Español o English.':'In Project you choose Español or English.','¡Listo!':'Done!','Ya conoces Creator. Vuelve a esta guía cuando quieras con el botón Tutorial.':'Now you know Creator. Come back to this guide anytime with the Tutorial button.'});
+
+/* ═══ v107 · código corto, enlace corto y servidor de enlace propio en Cloudflare ═══
+   - Código de sesión de 6 caracteres sin letras que se confunden (sin 0/O, 1/I/L). Se muestra grande debajo del QR como
+     K3F-9XA y se puede escribir en la app Creator Cámara 1.2. Internamente es el mismo id de siempre (en minúsculas).
+   - El QR lleva creator.musicaparatodos.app/c/CÓDIGO: más corto, se lee más rápido y de más lejos.
+   - Vía «Creator»: WebSocket al Worker de Cloudflare (una sala por sesión, Durable Object). El contenido va cifrado igual
+     que en MQTT (AES-GCM con la clave derivada del código) y la sala es un hash: el servidor no ve el código.
+     PeerJS, EMQX y HiveMQ siguen abiertos a la vez como respaldo.
+   - Relevo TURN de Cloudflare Realtime: el Worker entrega credenciales temporales; se agregan a los servidores ICE.
+   Pruebas: localStorage['riff-cf']='http://127.0.0.1:8787' usa otro servidor (wrangler dev); 'off' apaga la vía. */
+const PH_ABC='23456789ABCDEFGHJKMNPQRSTUVWXYZ',CF_DEF='https://creator-enlace.somos-musicaparatodos.workers.dev';
+function phCode(){const r=new Uint32Array(6);crypto.getRandomValues(r);let s='';for(let i=0;i<6;i++)s+=PH_ABC[r[i]%PH_ABC.length];return s.toLowerCase()}
+const phCodeFmt=s=>{s=String(s||'').toUpperCase();return s.length===6?s.slice(0,3)+'-'+s.slice(3):s};
+function cfBase(){try{const v=localStorage.getItem('riff-cf');if(v==='off')return'';if(/^https?:\/\//.test(v||''))return v.replace(/\/+$/,'')}catch(e){}
+ if(phTestSig())return'';return CF_DEF}
+/* el código grande debajo del QR */
+var _phDrawQR107=phDrawQR;phDrawQR=function(url){_phDrawQR107(url);const e=$('#phCodeV');if(e)e.textContent=PH.sess?phCodeFmt(PH.sess):'———·———'};
+/* ── vía «Creator» (Cloudflare Worker + Durable Object) ── */
+async function cfRoom(sess){return mqHex(await mqHash('riff-cf-r:'+sess)).slice(0,32)}
+function cfOpen(id,h){
+ let ws=null,ok=false,done=false,pi=0;const sess=mqSess(id),q=[];
+ const fail=k=>{if(done)return;done=true;clearTimeout(to);clearInterval(pi);try{ws&&ws.close()}catch(e){}h.err(k||'net')};
+ const to=setTimeout(()=>{if(!ok)fail('net')},9000);
+ cfRoom(sess).then(room=>{if(done)return;
+  try{ws=new WebSocket(cfBase().replace(/^http/,'ws')+'/enlace/'+room)}catch(e){return fail('net')}
+  ws.binaryType='arraybuffer';
+  ws.onopen=()=>{if(done)return;ok=true;clearTimeout(to);pi=setInterval(()=>{try{ws.readyState===1&&ws.send('ping')}catch(e){}},25000);h.open();q.splice(0).forEach(b=>ws.send(b))};
+  ws.onmessage=async e=>{if(typeof e.data==='string')return;const d=new Uint8Array(e.data);if(d.length<29)return;
+   try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12)},await mqKey(sess),d.subarray(12));const m=JSON.parse(mqTD.decode(pt));if(m&&m.dst===id&&!done)h.msg(m)}catch(x){}};
+  ws.onerror=()=>{if(!ok)fail('net')};
+  ws.onclose=()=>{clearInterval(pi);if(done)return;if(ok){done=true;h.lost&&h.lost()}else fail('net')}}).catch(()=>fail('net'));
+ return{send:async(type,payload,dst)=>{try{const iv=crypto.getRandomValues(new Uint8Array(12));
+   const c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await mqKey(mqSess(dst)),mqTE.encode(JSON.stringify({type,payload,dst,src:id})))),b=mqCat(iv,c);
+   if(ws&&ws.readyState===1)ws.send(b);else if(q.length<80)q.push(b)}catch(e){}},
+  close:()=>{if(done)return;done=true;clearTimeout(to);clearInterval(pi);try{ws&&ws.close()}catch(e){}}}}
+/* ── relevo TURN de Cloudflare: credenciales de 12 h, guardadas 6 h en la pestaña ── */
+var CF_TURN=null;
+function cfTurnSet(list){for(let i=PH_ICE.length-1;i>=0;i--)if(PH_ICE[i]._cf)PH_ICE.splice(i,1);(list||[]).forEach(s=>{if(s&&s.urls){const o=Object.assign({},s);Object.defineProperty(o,'_cf',{value:1});PH_ICE.push(o)}});
+ PH.turn=(list||[]).length>0}
+function cfTurn(){const b=cfBase();if(!b)return Promise.resolve(false);
+ try{const c=JSON.parse(sessionStorage.getItem('riff-turn-cf')||'null');if(c&&c.b===b&&Date.now()-c.t<6*3600e3){cfTurnSet(c.s);return Promise.resolve(true)}}catch(e){}
+ if(CF_TURN)return CF_TURN;
+ CF_TURN=fetch(b+'/turn',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{const s=d&&Array.isArray(d.iceServers)?d.iceServers:[];cfTurnSet(s);
+   if(s.length){try{sessionStorage.setItem('riff-turn-cf',JSON.stringify({b,t:Date.now(),s}))}catch(e){}}CF_TURN=null;return s.length>0})
+  .catch(()=>{CF_TURN=null;return false});
+ return CF_TURN}
+function cfTurnWait(){return Promise.race([cfTurn(),new Promise(r=>setTimeout(r,1500))]).catch(()=>{})}
+/* diagnóstico: si hay relevo disponible */
+var _phDiag107=phDiag;phDiag=function(){_phDiag107();const e=$('#phDiag');if(e&&PH.sess){e.textContent=e.textContent.replace(PH.sess,phCodeFmt(PH.sess));if(cfBase())e.textContent+=' · '+T('Relevo TURN')+': '+T(PH.turn?'listo':'no disponible')}};
+var _cmDiag107=cmDiag;cmDiag=function(){_cmDiag107();const e=$('#cmDiag');if(e&&CM.sess){e.textContent=e.textContent.replace(CM.sess,phCodeFmt(CM.sess));if(cfBase())e.textContent+=' · '+T('Relevo TURN')+': '+T(PH.turn?'listo':'no disponible')}};
+Object.assign(I18N_EN,{'Código':'Code','Relevo TURN':'TURN relay','listo':'ready','no disponible':'not available',
+ 'con la cámara del celular, o en la app':'with the phone camera, or in the','toca':'app tap','Escanear código':'Scan code','(o escribe el código de 6 letras).':'(or type the 6-letter code).'});
+try{I18.cache.clear()}catch(e){}
 
 i18nBoot();
 </script></body></html>

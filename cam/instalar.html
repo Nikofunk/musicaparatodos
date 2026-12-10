@@ -8,23 +8,34 @@ p,li{color:#d6d6d6}ol{padding-left:22px;margin:14px 0}li{margin:12px 0}li b{colo
 .dl{background:#FFD23F;color:#111}.op{background:#26262a;color:#FFD23F}
 .note{background:#1b1b1d;border:1px solid #333;border-radius:12px;padding:12px 14px;font-size:14px;color:#bdbdbd;margin-top:18px}
 .lt{display:block;margin-top:16px;color:#bdbdbd;font-size:14px}
+#wait{position:fixed;inset:0;background:#0f0f10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}#wait[hidden]{display:none}
+.sp{width:38px;height:38px;border:4px solid #333;border-top-color:#FFD23F;border-radius:50%;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+.code{background:#1b1b1d;border:1px solid #333;border-radius:12px;padding:12px 14px;margin:14px 0;text-align:center}.code b{display:block;font:700 30px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:#FFD23F}
 small{display:block;margin-top:22px;color:#8a8a8a;font-size:13px}
 </style></head><body>
+<div id="wait" hidden><div class="sp"></div><b>Abriendo la app Creator Cámara…</b><span style="color:#aaa;font-size:14px">Si no la tienes instalada, en un momento te mostramos cómo instalarla.</span></div>
 <h1>Instala <b>Creator Cámara</b></h1>
 <p>Con la app grabas con la cámara de tu celular a su máxima calidad, puedes usar la cámara trasera y ver la imagen antes de grabar. Al terminar, el video llega solo al editor del computador.</p>
 <a class="btn dl" id="dl" href="/app/creator-camara.apk" download="creator-camara.apk">Descargar la app</a>
 <ol>
-<li>Toca <b>Descargar la app</b> (archivo <b>creator-camara.apk</b>, menos de 1 MB). Si el navegador pregunta, toca <b>Descargar de todos modos</b>.</li>
+<li>Toca <b>Descargar la app</b> (archivo <b>creator-camara.apk</b>, unos 1,2 MB). Si el navegador pregunta, toca <b>Descargar de todos modos</b>.</li>
 <li>Abre el archivo desde la notificación o desde <b>Descargas</b>.</li>
 <li>Si Android dice que no puede instalar apps de esta fuente, toca <b>Ajustes</b> y activa <b>Permitir de esta fuente</b> (también se llama <b>Instalar apps desconocidas</b>) para tu navegador. Luego vuelve atrás.</li>
 <li>Toca <b>Instalar</b> y espera a que termine. Al abrirla, permite la <b>cámara</b> y el <b>micrófono</b>.</li>
 <li>Vuelve a <b>escanear el código QR</b> del computador: ahora se abre la app. También puedes tocar <b>Abrir la app</b>.</li>
 </ol>
 <a class="btn op" id="op" href="#">Abrir la app</a>
+<div class="code" id="cd" hidden>Tu código<b id="cdv"></b><span style="font-size:14px;color:#bdbdbd">Si la app abre sin enlazarse, toca <b style="display:inline;font:inherit;color:#fff;letter-spacing:0">Escanear código</b> o escribe este código.</span></div>
 <div class="note">En la app: pon el celular en el trípode, pulsa <b>Grabar</b> y espera <b>10 segundos</b>. Empieza la grabación y suena la tab en el computador. Al pulsar <b>Detener</b>, el video se envía solo.</div>
 <a class="lt" id="only" href="/">Solo quiero enviar un video de la galería</a>
 <small>Si Google Play Protect muestra un aviso, toca «Más detalles» y «Instalar de todos modos». La app es de Música para Todos y solo usa la cámara, el micrófono y la conexión con tu computador.</small>
 <script>(function(){var m=/[#&]cam=([a-z0-9]{4,16})/i.exec(location.hash||''),s=m?m[1].toLowerCase():'',v=(location.search.match(/[?&]v=(\w+)/)||[])[1]||'';
  var op=document.getElementById('op');op.href='intent://creator.musicaparatodos.app/cam/'+(s?'?s='+s:'')+'#Intent;scheme=https;package=app.musicaparatodos.creatorcam;S.browser_fallback_url='+encodeURIComponent(location.href.split('#')[0])+';end';
+ if(s.length===6){document.getElementById('cdv').textContent=s.toUpperCase().slice(0,3)+'-'+s.toUpperCase().slice(3);document.getElementById('cd').hidden=false}
+ /* v107: intenta abrir la app sola una vez por código; si no se abre (no está instalada o el navegador lo bloquea) quedan los pasos */
+ var k='cc-try-'+s,auto=s&&!/[?&]auto=0/.test(location.search);try{if(sessionStorage.getItem(k))auto=false;sessionStorage.setItem(k,'1')}catch(e){}
+ if(auto){var w=document.getElementById('wait');w.hidden=false;var fb=location.href.split('#')[0];fb+=(fb.indexOf('?')<0?'?':'&')+'auto=0#cam='+s;
+  var it='intent://creator.musicaparatodos.app/cam/?s='+s+'#Intent;scheme=https;package=app.musicaparatodos.creatorcam;S.browser_fallback_url='+encodeURIComponent(fb)+';end';
+  setTimeout(function(){location.href=it},60);setTimeout(function(){w.hidden=true},document.hidden?6000:2200);document.addEventListener('visibilitychange',function(){if(!document.hidden)w.hidden=true})}
  var on=document.getElementById('only');if(s)on.href='/?v='+(v||Date.now())+'#cam='+s+'&only=1';else on.style.display='none'})();</script>
 </body></html>
