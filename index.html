@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creator · Música para Todos · v107</title><meta name="claude:search" content="Editor de video vertical para músicos: importa tablaturas Guitar Pro, partituras, acordes y video, y los reproduce sincronizados para TikTok o Reels. Interfaz oscura tipo CapCut con lienzo 9:16, línea de tiempo y grabación con la cámara del computador o del celular por código QR.">
+<title>Creator · Música para Todos · v110</title><meta name="claude:search" content="Editor de video vertical 9:16 y horizontal 16:9 para músicos: tablaturas Guitar Pro, partituras, acordes y videos sincronizados en una línea de tiempo con canales de video y audio. Se importan tomas, se graban con la cámara y se alinean por su sonido. Parecido a CapCut o Premiere Rush para guitarristas.">
 <style>
 :root{--ac:#08b9e5;--bg:#0a0b0e;--p1:#111318;--p2:#171a20;--bd:#252a32;--tx:#e8edf0;--mu:#8793a0}
 *{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
@@ -691,7 +691,7 @@ h4{text-transform:none;letter-spacing:0;font-size:var(--fs2);font-weight:500;col
 #syRes{margin:10px 0 0;font-size:var(--fs2);color:var(--tx2)}
 #syRes:empty{display:none}
 #syRes ul{margin:4px 0 0;padding-left:18px}
-#syRes .ok{color:var(--ok,#5fd38d)}#syRes .no{color:var(--mu)}
+#syRes .ok{color:var(--ok,#5fd38d)}#syRes .no{color:var(--mu)}#syRes .low{color:var(--ac,#ffc93c)}#vidList .item.vid[draggable=true]{cursor:grab}#vidList .item.vid[draggable=true]:active{cursor:grabbing}#tlLabels>div[data-lane].apair .ln{opacity:.92}
 #syDlg .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 /* ── v84: barra de navegación de la línea de tiempo (zoom tipo Premiere/CapCut) */
 #tlNav{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:5px 10px;border-top:1px solid var(--bd2,var(--bd));background:var(--p1);flex:none;font-size:var(--fs2);color:var(--tx2)}
@@ -1100,15 +1100,15 @@ html.camNoApp #cmGo,html.camNoApp #cmFlip,html.camNoApp #cmPro,html.camNoApp #cm
 html.camOnly #cmGal{font-size:17px;padding:14px 24px;min-height:52px;background:#FFD23F;color:#111;font-weight:700;border-radius:999px}
 #tourL{position:fixed;inset:0;z-index:9000;pointer-events:none}
 #tourL[hidden]{display:none}
-#tourHi{position:fixed;border-radius:12px;box-shadow:0 0 0 3px var(--ac,#FFD23F),0 0 0 9999px rgba(0,0,0,.5);transition:all .18s ease;pointer-events:none}
-#tourHi.none{box-shadow:0 0 0 9999px rgba(0,0,0,.5);width:0!important;height:0!important}
+#tourHi{position:fixed;border-radius:12px;box-shadow:0 0 0 3px var(--ac,#FFD23F),0 0 0 9999px rgba(0,0,0,.5);transition:left .18s ease,top .18s ease,width .18s ease,height .18s ease,box-shadow .18s ease;pointer-events:none}
+#tourHi.none{box-shadow:0 0 0 0 transparent,0 0 0 9999px rgba(0,0,0,.5);width:0!important;height:0!important}
 #tourBox{position:fixed;width:min(360px,calc(100vw - 24px));background:var(--p2,#1d1d20);color:var(--tx,#f2f2f2);border:1px solid var(--bd3,#444);border-radius:14px;box-shadow:0 18px 50px #000b;padding:14px 16px 12px;pointer-events:auto;font-size:13.5px;line-height:1.45}
 #tourBox .tSec{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ac,#FFD23F);font-weight:700;display:flex;justify-content:space-between;gap:8px}
 #tourBox .tSec span:last-child{color:var(--mu,#999);font-weight:600}
 #tourBox h4{margin:6px 0 4px;font-size:16px}
 #tourBox p{margin:0;color:var(--tx2,#d6d6d6)}
 #tourBox ul{margin:6px 0 0;padding-left:18px}#tourBox li{margin:3px 0}
-#tourBox .tActs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+#tourBox .tNo{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--mu,#999);cursor:pointer;min-height:28px}#tourBox .tNo input{width:16px;height:16px;margin:0;accent-color:var(--ac,#FFD23F);cursor:pointer}#tourBox .tActs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
 #tourBox .tActs .sp{flex:1}
 #tourBox .tActs button{min-height:32px;padding:6px 12px;border-radius:8px;font-size:12.5px}
 
@@ -1117,7 +1117,7 @@ html.camOnly #cmGal{font-size:17px;padding:14px 24px;min-height:52px;background:
 #phCode{display:flex;flex-direction:column;align-items:center;line-height:1.1}
 #phCode .phCl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 #phCodeV{font:700 30px/1.1 ui-monospace,'SF Mono',Menlo,Consolas,monospace;letter-spacing:.12em;color:inherit;user-select:all}
-</style></head><body>
+#pqDlg{position:fixed;inset:0;z-index:2000;background:rgba(6,6,6,.72);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px;overflow:auto;color:#f3efe8}#pqDlg[hidden]{display:none}#pqDlg .pqBx{width:min(880px,100%);background:#161513;border:1px solid #2c2a26;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;margin:auto}#pqDlg .pqArt{background:radial-gradient(120% 90% at 30% 20%,#2a2416,#121110 70%);display:grid;place-items:center;padding:20px}#pqDlg .pqArt svg{max-width:420px;display:block}#pqDlg .pqTx{padding:30px 30px 24px}#pqDlg .pqEy{display:inline-flex;gap:6px;align-items:center;background:#ffc93c1f;color:#ffc93c;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600}#pqDlg h2{font-size:30px;line-height:1.08;margin:12px 0 6px;font-weight:700;color:#f3efe8}#pqDlg #pqS{color:#b9b3a8;font-size:14px;margin:0 0 16px;line-height:1.45}#pqDlg ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}#pqDlg li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}#pqDlg li i{width:36px;height:36px;border-radius:10px;background:#ffc93c;color:#141310;display:grid;place-items:center;font-style:normal}#pqDlg li i svg{width:18px;height:18px}#pqDlg li b{display:block;font-size:14.5px}#pqDlg li span{color:#b9b3a8;font-size:13px;line-height:1.4}#pqDlg .pqActs{display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap}#pqDlg .pqActs button{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-size:14.5px;cursor:pointer}#pqDlg #pqGo{background:#ffc93c;color:#141310;font-weight:700}#pqDlg #pqLater{background:#24221f;color:#f3efe8}#pqDlg .pqActs button:focus-visible,#pqDlg .pqNo input:focus-visible{outline:2px solid #ffc93c;outline-offset:2px}#pqDlg .pqNo{display:flex;gap:8px;align-items:center;color:#8f897f;font-size:12.5px;margin-top:14px;cursor:pointer}#pqDlg .pqNo input{accent-color:#ffc93c}#pqDlg .pqFine{color:#7f796f;font-size:11.5px;margin-top:8px;line-height:1.4}@media (max-width:760px){#pqDlg .pqBx{grid-template-columns:1fr}#pqDlg .pqArt{padding:8px}#pqDlg .pqArt svg{max-height:230px}#pqDlg h2{font-size:24px}#pqDlg .pqTx{padding:22px 20px 20px}}@media (prefers-reduced-motion:no-preference){#pqDlg:not([hidden]) .pqBx{animation:pqIn .22s cubic-bezier(.2,.8,.2,1)}@keyframes pqIn{from{opacity:0;transform:translateY(8px) scale(.98)}}}</style></head><body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8M7 21v-7h10v7"/></symbol>
@@ -1353,7 +1353,7 @@ html.camOnly #cmGal{font-size:17px;padding:14px 24px;min-height:52px;background:
 </div>
 <div id="phDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="phT" aria-describedby="phP"><div class="box"><h3 id="phT">Grabar con el celular</h3><p class="hint" id="phP">Escanea este código con el celular. Tú mismo grabas desde la app del celular: el video sale con la calidad de la cámara de tu celular y llega solo al editor.</p><div id="phBox"><div class="phQc"><canvas id="phQR" width="264" height="264" aria-label="Código QR para abrir la cámara en el celular" role="img"></canvas><div id="phCode" aria-live="polite"><span class="phCl">Código</span><b id="phCodeV">———·———</b></div></div><div id="phSide"><ol class="phSteps"><li><b>Escanea el código</b> con la cámara del celular, o en la app <b>Creator Cámara</b> toca <b>Escanear código</b> (o escribe el código de 6 letras).</li><li><b>Android:</b> se abre la app «Creator Cámara». Si no la tienes, el enlace te enseña a descargarla e instalarla.</li><li><b>iPhone:</b> por ahora solo puedes enviar videos de tu galería.</li><li>Pon el celular en el trípode. Puedes usar la <b>cámara trasera y ver la imagen antes de grabar</b>.</li><li>Pulsa <b>Grabar</b> en la app del celular y espera <b>10 segundos</b>: empieza la grabación y suena la tab.</li><li>Al terminar pulsa <b>Detener</b>: el video se envía solo y se carga en el editor, con la <b>calidad de la cámara de tu celular</b>.</li></ol><p class="hint">Funciona mejor con los dos equipos en la misma red wifi. Necesita internet solo para enlazarse.</p><p class="hint phApp" id="phApp">¿Aún no tienes la app en Android? <a href="https://creator.musicaparatodos.app/cam/instalar.html" target="_blank" rel="noopener">Cómo instalar «Creator Cámara»</a></p></div></div><div class="phLink"><input id="phUrl" readonly aria-label="Enlace para el celular"><button class="sec" id="phCopy" type="button">Copiar</button></div><p id="phSt" role="status" aria-live="polite"></p><p id="phDiag" class="hint phDiag"></p><div class="acts"><button class="sec" id="phOff" type="button" hidden>Desconectar celular</button><button class="sec" id="phNo" type="button">Cerrar</button></div></div></div>
 <div id="camMode" hidden role="dialog" aria-modal="true" aria-labelledby="cmT"><video id="cmVid" muted playsinline autoplay></video><div class="cmTop"><b id="cmT">Música para Todos · Cámara</b><span id="cmRec" hidden><i></i><span id="cmTime">00:00</span></span></div><div class="cmBot"><p id="cmSt" role="status" aria-live="polite">Toca «Activar cámara» para usar este celular como cámara del computador.</p><p id="cmDiag" class="cmDiag"></p><div class="cmBtns"><button id="cmGo" type="button">Activar cámara</button><button class="sec" id="cmFlip" type="button" hidden aria-label="Cambiar de cámara"><svg class="i" aria-hidden="true"><use href="#i-flip"/></svg><span>Girar</span></button><a id="cmSave" class="sec btnA" hidden download>Guardar la toma en el celular</a><button class="sec" id="cmX" type="button">Salir</button></div></div></div>
-<div id="syDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="syT" aria-describedby="syP"><div class="box"><h3 id="syT">Sync · sincronizar por audio</h3><p class="hint" id="syP">Compara el sonido de las tomas y las alinea con la referencia. Sirve una palmada o el primer acorde al grabar. Ctrl+Z deshace.</p><div class="row two"><label for="syRef">Referencia</label><select id="syRef"></select></div><h4 class="ish" id="syLT">Clips a alinear</h4><div id="syList" role="group" aria-labelledby="syLT"></div><h4 class="ish">Ajustes</h4><div class="row two"><label for="syStrict">Coincidencia</label><select id="syStrict"><option value="5">Flexible (más tomas, más riesgo)</option><option value="7" selected>Normal</option><option value="10">Estricta (solo coincidencias muy claras)</option></select></div><div class="row two"><label for="syMax">Desfase máximo</label><select id="syMax"><option value="0" selected>Sin límite</option><option value="60">1 minuto</option><option value="15">15 segundos</option><option value="5">5 segundos</option></select></div><label class="chk"><input id="syMute" type="checkbox" checked>Silenciar el audio de las cámaras si hay audio externo</label><label class="chk"><input id="syLane" type="checkbox" checked>Si un clip se solapa con otro, pasarlo a un canal libre</label><div id="syRes" role="status" aria-live="polite"></div><div class="acts"><button class="sec" id="syNo" type="button">Cancelar</button><button id="syGo" type="button"><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg><span>Sincronizar</span></button></div></div></div>
+<div id="syDlg" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="syT" aria-describedby="syP"><div class="box"><h3 id="syT">Sync · sincronizar por audio</h3><p class="hint" id="syP">Compara el sonido de las tomas con la referencia (bandas del espectro y la onda) y las alinea en el punto donde mejor coinciden, aunque la canción sea repetitiva o la guitarra suene más fuerte que la pista. Si la coincidencia es poco clara, te avisa. Ctrl+Z deshace.</p><div class="row two"><label for="syRef">Referencia</label><select id="syRef"></select></div><h4 class="ish" id="syLT">Clips a alinear</h4><div id="syList" role="group" aria-labelledby="syLT"></div><h4 class="ish">Ajustes</h4><div class="row two"><label for="syMax">Desfase máximo</label><select id="syMax"><option value="0" selected>Sin límite</option><option value="60">1 minuto</option><option value="15">15 segundos</option><option value="5">5 segundos</option></select></div><label class="chk"><input id="syMute" type="checkbox" checked>Silenciar el audio de las cámaras si hay audio externo</label><label class="chk"><input id="syLane" type="checkbox" checked>Si un clip se solapa con otro, pasarlo a un canal libre</label><div id="syRes" role="status" aria-live="polite"></div><div class="acts"><button class="sec" id="syNo" type="button">Cancelar</button><button id="syGo" type="button"><svg class="i" aria-hidden="true"><use href="#i-wave"/></svg><span>Sincronizar</span></button></div></div></div>
 <div id="chPop" class="mdlg" hidden role="dialog" aria-modal="true" aria-labelledby="chName" aria-describedby="chEs"><div class="box"><button class="sec ic" id="chPopX" type="button" aria-label="Cerrar" title="Cerrar (Esc)"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div id="chPrev">
      <div class="hd"><span id="chName"></span><span id="chEs"></span></div><div class="chInst" role="radiogroup" aria-label="Instrumento de los acordes"><button type="button" role="radio" data-i="g" aria-checked="true">Guitarra</button><button type="button" role="radio" data-i="p" aria-checked="false"><svg class="i" aria-hidden="true"><use href="#i-keys"/></svg>Piano</button></div>
@@ -6126,7 +6126,7 @@ const DB={db:null,mem:new Map(),metaMem:{},
  setMeta(k,v){return new Promise(r=>{if(!this.db){this.metaMem[k]=v;return r()}try{const tx=this.db.transaction('meta','readwrite');tx.objectStore('meta').put(v,k);tx.oncomplete=()=>r();tx.onerror=()=>r()}catch(e){r()}})}};
 let curProj=null,lastSig='';
 const DEMO_PLAN=(()=>{const sc=parseTex(DEMO);return buildPlan(sc,firstTrack(sc))})();
-const stripC=c=>{const o={...c};delete o.el;delete o.gnode;delete o._cc;delete o._ct;delete o._cv;delete o._nz;delete o._fd;return o};
+const stripC=c=>{const o={...c};delete o.el;delete o.gnode;delete o._cc;delete o._ct;delete o._cv;delete o._nz;delete o._fd;delete o._sk;delete o._pre;delete o._el;return o};
 function snapshot(){return{clips:clips.map(stripC),tabs:tabsLib.map(tb=>({id:tb.id,name:tb.name,kind:tb.kind,bytes:tb.bytes})),medias:Object.values(medias).map(m=>({id:m.id,name:m.name,blob:m.blob,dur:m.dur,w:m.w,h:m.h,au:!!m.au,sc:!!m.sc,im:!!m.im,sys:m.sys||null})),look:LOOK,sk:usedSkins(),ch:{show:C.show,name:C.name,cap:C.cap},nid,tpl,fmt:FMT,lv:[...laneHid],xl:XL.map(o=>({...o})),lm:[...laneMute],ls:[...laneSolo],io:{...io},lo:LORDU||null}}
 const sigNow=()=>JSON.stringify({f:FMT,lv:[...laneHid],xl:XL,lo:LORDU||null,tp:tpl,lm:[...laneMute],ls:[...laneSolo],io,lk:LOOK,lvol:typeof LVOL==='object'?LVOL:null,c:clips.map(stripC),ch:[C.show,C.name,C.cap],n:$('#projName').value,m:Object.keys(medias),t:tabsLib.map(x=>x.name)});
 function thumbOf(){const tc=document.createElement('canvas');const hz=FMT==='h';tc.width=hz?240:135;tc.height=hz?135:240;try{tc.getContext('2d').drawImage(stage,0,0,tc.width,tc.height);return tc.toDataURL('image/jpeg',.72)}catch(e){return null}}
@@ -6147,7 +6147,7 @@ function loadRec(rec){
 }
 const RIFF_MAGIC='RIFFPROJ',RIFF_VER=1,fmtMB=n=>(n/1048576).toFixed(n<10485760?1:0)+' MB';
 function packProject(rec){
- const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Creator v107',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
+ const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Creator v110',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
   data:{clips:d.clips,ch:d.ch,nid:d.nid,tpl:d.tpl||null,fmt:d.fmt||'v',lv:d.lv||[],xl:d.xl||[],lm:d.lm||[],ls:d.ls||[],io:d.io||null,lo:d.lo||null,look:d.look||null,sk:d.sk||[],tabs:[],medias:[]}};let off=0;
  d.tabs.forEach(tb=>{const o={id:tb.id,name:tb.name,kind:tb.kind,off:0,len:0};if(tb.bytes){const u=tb.bytes instanceof Uint8Array?tb.bytes:new Uint8Array(tb.bytes);o.off=off;o.len=u.byteLength;off+=u.byteLength;parts.push(u)}head.data.tabs.push(o)});
  d.medias.forEach(m=>{if(!m.blob)return;head.data.medias.push({id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h,au:!!m.au,sc:!!m.sc,im:!!m.im,sys:m.sys||null,type:m.blob.type||'video/mp4',off,len:m.blob.size});off+=m.blob.size;parts.push(m.blob)});
@@ -6208,8 +6208,8 @@ $('#newProj').onclick=askNew;$('#projExp').onclick=()=>exportProject();$('#impPr
 {const h=$('#home'),isF=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');h.addEventListener('dragover',e=>{if(isF(e)){e.preventDefault();h.classList.add('drop')}});h.addEventListener('dragleave',e=>{if(e.target===h||!h.contains(e.relatedTarget))h.classList.remove('drop')});
  h.addEventListener('drop',e=>{h.classList.remove('drop');if(!isF(e))return;e.preventDefault();importProject(e.dataTransfer.files[0])})}
 $('#backProj').onclick=backToProjects;$('#saveBtn').onclick=()=>saveProject();
-setInterval(()=>{if(curProj&&$('#app').style.display!=='none'&&sigNow()!==lastSig)saveProject()},2500);
-setInterval(()=>{if(curProj&&$('#app').style.display!=='none'&&sigNow()!==lastSig&&!$('#saveState').classList.contains('dirty'))saveUi('dirty')},600);
+setInterval(()=>{if(curProj&&!playing&&!exporting&&$('#app').style.display!=='none'&&sigNow()!==lastSig)saveProject()},2500);
+setInterval(()=>{if(curProj&&!playing&&!exporting&&$('#app').style.display!=='none'&&sigNow()!==lastSig&&!$('#saveState').classList.contains('dirty'))saveUi('dirty')},600);
 addEventListener('beforeunload',()=>{if(curProj&&sigNow()!==lastSig)saveProject()});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code==='KeyS'){e.preventDefault();if(curProj)saveProject()}else if(!e.ctrlKey&&!e.metaKey&&e.code==='KeyF'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&$('#app').style.display!=='none')toggleFocus()});
 
@@ -7587,23 +7587,25 @@ async function syncByAudio(refId,opt){opt=opt||{};
  if(SP(A)!==1){status(T('El clip de referencia tiene la velocidad cambiada: déjala en 100 % para sincronizar.'),'err');return null}
  const mA=medias[A.media],targets=clips.filter(c=>(c.kind==='v'||c.kind==='a')&&c.vaV==null&&c.media!==A.media&&medias[c.media]&&(!opt.ids||opt.ids.includes(c.id)));
  if(!targets.length){status(T('No hay otros clips de video o audio para sincronizar con este.'),'err');return null}
- if(playing)pause();asBusy=true;asBtns();const res={moved:[],fail:[],speed:[],ref:asName(A),muted:false};
- try{status(T('Analizando el audio de la referencia…'));const eA=await asEnv(mA);
-  if(!eA||eA.length<ASR){status(T('El clip de referencia no tiene audio que se pueda analizar.'),'err');return null}
+ if(playing)pause();asBusy=true;asBtns();const res={moved:[],fail:[],speed:[],low:[],noau:[],ref:asName(A),muted:false};
+ try{status(T('Analizando el audio de la referencia…'));const eA=await as2Get(mA);
+  if(!eA){status(T('El clip de referencia no tiene audio que se pueda analizar.'),'err');return null}
   const byMedia=new Map();targets.forEach(c=>{if(!byMedia.has(c.media))byMedia.set(c.media,[]);byMedia.get(c.media).push(c)});
   let k=0;for(const [mid,cs] of byMedia){k++;status(T('Comparando ondas…')+' '+k+'/'+byMedia.size);await new Promise(r=>setTimeout(r,0));
-   const m=medias[mid],eB=await asEnv(m),B0=cs[0],L0=(B0.start-A.start+A.in-B0.in)/1000*ASR,M=opt.max>0?opt.max*ASR:null,r=eB&&eB.length>=ASR?asLag(eA,eB,M!=null?L0-M:null,M!=null?L0+M:null):null;
-   if(!asOk(r,opt.z)){res.fail.push(m.name);continue}
+   const m=medias[mid],B0=cs[0],L0=(B0.start-A.start+A.in-B0.in)/1000,M=opt.max>0?opt.max:null,r=await as2Match(mA,m,L0,M);
+   if(!r){res.fail.push(m.name);res.noau.push(m.name);continue}
+   if(r.conf==='baja'){if(opt.strict){res.fail.push(m.name);continue}res.low.push(m.name)}
    for(const B of cs){if(SP(B)!==1){res.speed.push(m.name);continue}
     let st=A.start-A.in+r.L*1000+B.in,inn=B.in,du=B.dur;if(st<0){inn-=st;du+=st;st=0}if(du<100){res.fail.push(m.name);continue}
     const old=B.start;B.start=Math.round(st*10)/10;B.in=inn;B.dur=du;
     if(opt.lane!==false&&clips.some(c=>c!==B&&c.lane===B.lane&&c.start<cEnd(B)&&cEnd(c)>B.start))B.lane=freeLane(B.kind,B.start,B.dur,B);
-    res.moved.push({id:B.id,name:m.name,d:(B.start-old)/1000,L:r.L,z:r.z,rho:r.rho})}}
+    res.moved.push({id:B.id,name:m.name,d:(B.start-old)/1000,L:r.L,z:r.z,conf:r.conf,how:r.how,rho:r.p||0})}}
   RS.d=1;renderTL();syncVideos();syncInspector();
   const parts=[];if(res.moved.length)parts.push(T('Sincronizados')+': '+res.moved.length+' '+(res.moved.length===1?T('clip'):T('clips'))+' ('+res.moved.map(x=>x.name+' '+(x.d>=0?'+':'')+x.d.toFixed(2)+' s').join(', ')+')');
-  if(res.fail.length)parts.push(T('Sin coincidencia clara, no se movieron')+': '+[...new Set(res.fail)].join(', '));
+  if(res.low.length)parts.push(T('Coincidencia poco clara (revisa que suene a tiempo; Ctrl+Z deshace)')+': '+[...new Set(res.low)].join(', '));
+  if(res.fail.length)parts.push(T(res.noau.length===res.fail.length?'Sin audio que comparar, no se movieron':'Sin coincidencia clara, no se movieron')+': '+[...new Set(res.fail)].join(', '));
   if(res.speed.length)parts.push(T('Con velocidad cambiada, no se movieron')+': '+[...new Set(res.speed)].join(', '));
-  status(parts.join(' · ')||T('Nada que sincronizar.'),res.moved.length?(res.fail.length||res.speed.length?'':'ok'):'err');
+  status(parts.join(' · ')||T('Nada que sincronizar.'),res.moved.length?(res.fail.length||res.speed.length||res.low.length?'':'ok'):'err');
   // audio externo como sonido principal: ofrece silenciar las cámaras
   const vids=[A,...res.moved.map(x=>byId(x.id))].filter(c=>c&&c.kind==='v'&&!c.mute),hasA=A.kind==='a'||res.moved.some(x=>byId(x.id).kind==='a');
   if(res.moved.length&&hasA&&vids.length&&opt.ask!==false){const y=opt.mute!=null?opt.mute:await askDlg(T('¿Silenciar el audio de las cámaras?'),T('El audio externo queda como sonido principal. Puedes volver a activarlo en el Inspector, clip por clip.'),T('Silenciar'));
@@ -7652,13 +7654,13 @@ async function syRun(){if(SYD.done){closeSync();return}
  const ids=[...document.querySelectorAll('#syList input:checked')].map(i=>+i.value);
  if(!ids.length){$('#syRes').textContent=T('Marca al menos un clip para alinear.');return}
  const g=$('#syGo');g.disabled=true;$('#syRes').textContent=T('Comparando ondas…');
- const r=await syncByAudio(+$('#syRef').value,{ids,z:+$('#syStrict').value,max:+$('#syMax').value,mute:$('#syMute').checked,lane:$('#syLane').checked});
+ const r=await syncByAudio(+$('#syRef').value,{ids,max:+$('#syMax').value,mute:$('#syMute').checked,lane:$('#syLane').checked});
  g.disabled=false;const box=$('#syRes');box.innerHTML='';
  if(!r){box.textContent=$('#status').textContent;return}
  const h=document.createElement('b');h.textContent=r.moved.length?T('Sincronizados')+': '+r.moved.length+' '+T(r.moved.length===1?'clip':'clips'):T('Ningún clip se movió.');box.appendChild(h);
  const ul=document.createElement('ul');
- r.moved.forEach(x=>{const li=document.createElement('li');li.className='ok';li.textContent='✓ '+x.name+' · '+(x.d>=0?'+':'')+x.d.toFixed(2)+' s';ul.appendChild(li)});
- [...new Set(r.fail)].forEach(n=>{const li=document.createElement('li');li.className='no';li.textContent='✕ '+n+' · '+T('sin coincidencia clara, no se movió');ul.appendChild(li)});
+ r.moved.forEach(x=>{const li=document.createElement('li'),lo=x.conf==='baja';li.className=lo?'low':'ok';li.textContent=(lo?'⚠ ':'✓ ')+x.name+' · '+(x.d>=0?'+':'')+x.d.toFixed(2)+' s'+(lo?' · '+T('coincidencia poco clara: escúchalo y ajusta a mano si hace falta'):'');ul.appendChild(li)});
+ [...new Set(r.fail)].forEach(n=>{const li=document.createElement('li');li.className='no';li.textContent='✕ '+n+' · '+T((r.noau||[]).includes(n)?'sin audio que comparar, no se movió':'sin coincidencia clara, no se movió');ul.appendChild(li)});
  [...new Set(r.speed)].forEach(n=>{const li=document.createElement('li');li.className='no';li.textContent='✕ '+n+' · '+T('velocidad cambiada, no se movió');ul.appendChild(li)});
  box.appendChild(ul);if(r.muted){const p=document.createElement('p');p.className='hint';p.textContent=T('Se silenció el audio de las cámaras.');box.appendChild(p)}
  SYD.done=true;syGoUi();g.focus()}
@@ -11388,7 +11390,7 @@ var AS98={off:false};
 async function asAuto(id){const c=byId(id);if(!c||c.kind!=='a'||asBusy)return;
  const takes=clips.filter(x=>x.kind==='v'&&medias[x.media]&&/^(Toma|Take) \d+/.test(medias[x.media].name||''));if(!takes.length)return;
  const tk=takes.reduce((a,b)=>b.id>a.id?b:a);status(T('Alineando el audio con')+' '+asName(tk)+'…');
- const r=await syncByAudio(tk.id,{ids:[id],mute:true,lane:true});
+ const r=await syncByAudio(tk.id,{ids:[id],mute:true,lane:true,strict:true});
  if(r&&r.moved.length){select(id);const a=byId(id),dd=a?((a.start-a.in)-(tk.start-tk.in))/1000:0;
   status(T('Audio alineado con')+' '+asName(tk)+' ('+T('desfase')+' '+(dd>=0?'+':'')+dd.toFixed(2)+' s). '+T('Se silenció el sonido de la cámara. Ajuste fino: Inicio (s) en el Inspector.'),'ok')}
  else if(r)status(T('No se encontró la coincidencia con la toma. Selecciona la toma y pulsa Sync, o mueve el audio a mano.'),'err')}
@@ -11946,10 +11948,10 @@ function tlBarFit(){const bar=$('#tlBar'),tp2=$('#tlBar .tlTp2');if(!bar||!tp2)r
 /* ═══ v103 · barra de Grabar flotante que se puede mover (Niko: a veces tapa lo que quiere ver) ═══
    Se arrastra desde el asa (⠿) o desde cualquier parte vacía de la barra. Doble clic en el asa: vuelve a su sitio.
    Flechas con el asa enfocada: 10 px (Mayús: 40 px). La posición se recuerda. */
-var RBM={k:'riff-recbar',pos:null};
+var RBM={k:'riff-recbar2',pos:null};
 function rbApply(){const b=$('#recBar'),c=$('#center');if(!b||!c)return;const p=RBM.pos;
- if(!p){b.style.left=b.style.top=b.style.bottom=b.style.transform='';b.classList.remove('moved');return}
- const W=c.clientWidth,H=c.clientHeight,w=b.offsetWidth,h=b.offsetHeight,x=Math.max(4,Math.min(W-w-4,p.x*W-w/2)),y=Math.max(4,Math.min(H-h-4,p.y*H-h/2));
+ if(!p){b.style.left=b.style.top=b.style.bottom=b.style.transform=b.style.position=b.style.zIndex='';b.classList.remove('moved');return}
+ b.style.position='fixed';b.style.zIndex='60';const W=innerWidth,H=innerHeight,w=b.offsetWidth,h=b.offsetHeight,x=Math.max(4,Math.min(W-w-4,p.x*W-w/2)),y=Math.max(4,Math.min(H-h-4,p.y*H-h/2));
  b.style.left=Math.round(x)+'px';b.style.top=Math.round(y)+'px';b.style.bottom='auto';b.style.transform='none';b.classList.add('moved')}
 function rbSave(){try{RBM.pos?localStorage.setItem(RBM.k,JSON.stringify(RBM.pos)):localStorage.removeItem(RBM.k)}catch(e){}}
 (function(){const b=$('#recBar'),m=b&&b.querySelector('.rbMain'),c=$('#center');if(!b||!m||!c||$('#recGrip'))return;
@@ -11957,7 +11959,7 @@ function rbSave(){try{RBM.pos?localStorage.setItem(RBM.k,JSON.stringify(RBM.pos)
  const g=document.createElement('button');g.type='button';g.id='recGrip';g.className='sec ic rbGrip';
  g.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></g></svg>';
  g.title=T('Mover la barra (arrastra). Doble clic: volver a su sitio.');g.setAttribute('aria-label',T('Mover la barra de grabar'));m.insertBefore(g,m.firstChild);
- const set=(cx,cy)=>{const r=c.getBoundingClientRect();RBM.pos={x:Math.max(0,Math.min(1,(cx-r.left)/r.width)),y:Math.max(0,Math.min(1,(cy-r.top)/r.height))};rbApply()};
+ const set=(cx,cy)=>{const r={left:0,top:0,width:innerWidth,height:innerHeight};RBM.pos={x:Math.max(0,Math.min(1,(cx-r.left)/r.width)),y:Math.max(0,Math.min(1,(cy-r.top)/r.height))};rbApply()};
  let d=null;
  b.addEventListener('pointerdown',e=>{if(e.button!==0)return;const t=e.target;if(t!==g&&!g.contains(t)&&t.closest('button,select,input,label,a,details,summary,textarea'))return;
   RBM.g0=t===g||g.contains(t);const r=b.getBoundingClientRect();d={id:e.pointerId,dx:e.clientX-(r.left+r.width/2),dy:e.clientY-(r.top+r.height/2),moved:false,x0:e.clientX,y0:e.clientY};try{b.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
@@ -11969,7 +11971,7 @@ function rbSave(){try{RBM.pos?localStorage.setItem(RBM.k,JSON.stringify(RBM.pos)
  g.addEventListener('keydown',e=>{const s=e.shiftKey?40:10,k={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];
   if(e.key==='Home'||e.key==='Escape'&&RBM.pos){RBM.pos=null;rbApply();rbSave();e.preventDefault();e.stopPropagation();return}
   if(!k)return;e.preventDefault();e.stopPropagation();const r=b.getBoundingClientRect();set(r.left+r.width/2+k[0],r.top+r.height/2+k[1]);rbSave()});
- try{new ResizeObserver(()=>{if(RBM.pos)rbApply()}).observe(c);new ResizeObserver(()=>{if(RBM.pos)rbApply()}).observe(b)}catch(e){}
+ addEventListener('resize',()=>{if(RBM.pos)rbApply()});try{new ResizeObserver(()=>{if(RBM.pos)rbApply()}).observe(c);new ResizeObserver(()=>{if(RBM.pos)rbApply()}).observe(b)}catch(e){}
  new MutationObserver(()=>{if(!b.hidden)requestAnimationFrame(rbApply)}).observe(b,{attributes:true,attributeFilter:['hidden']});rbApply()})();
 Object.assign(I18N_EN,{'Mover la barra (arrastra). Doble clic: volver a su sitio.':'Move the bar (drag). Double-click: back to its place.','Mover la barra de grabar':'Move the recording bar'});
 /* ═══ v103 · reenviar una toma cuyo envío se cortó (Niko: «grabó pero se cortó el envío») ═══
@@ -12421,9 +12423,9 @@ function tourTarget(sel){if(!sel)return null;for(const q of sel.split(',')){let 
 function tourSecs(){const S=[];TOUR_STEPS.forEach((s,i)=>{if(!S.length||S[S.length-1].n!==s[0])S.push({n:s[0],i})});return S}
 function tourBuild(){if($('#tourL'))return;const L=document.createElement('div');L.id='tourL';L.hidden=true;
  L.innerHTML='<div id="tourHi"></div><div id="tourBox" role="dialog" aria-modal="false" aria-labelledby="tourT" aria-describedby="tourP"><div class="tSec"><span id="tourS"></span><span id="tourN"></span></div><h4 id="tourT"></h4><p id="tourP"></p><ul id="tourU" hidden></ul>'+
-  '<div class="tActs"><button type="button" class="sec" id="tourX"></button><button type="button" class="sec" id="tourSk"></button><span class="sp"></span><button type="button" class="sec" id="tourB"></button><button type="button" id="tourF"></button></div></div>';
+  '<label class="tNo"><input type="checkbox" id="tourNo"><span id="tourNoT">No volver a mostrar este mensaje</span></label><div class="tActs"><button type="button" class="sec" id="tourX"></button><button type="button" class="sec" id="tourSk"></button><span class="sp"></span><button type="button" class="sec" id="tourB"></button><button type="button" id="tourF"></button></div></div>';
  document.body.appendChild(L);
- $('#tourX').onclick=()=>tourClose();$('#tourSk').onclick=()=>tourSkip();$('#tourB').onclick=()=>tourGo(TOUR.i-1);$('#tourF').onclick=()=>TOUR.i>=TOUR_STEPS.length-1?tourClose():tourGo(TOUR.i+1);
+ $('#tourNo').onchange=e=>{if(e.target.checked)LS.set('riff-tour108-off','1');else{try{localStorage.removeItem('riff-tour108-off')}catch(x){}}};$('#tourX').onclick=()=>tourClose();$('#tourSk').onclick=()=>tourSkip();$('#tourB').onclick=()=>tourGo(TOUR.i-1);$('#tourF').onclick=()=>TOUR.i>=TOUR_STEPS.length-1?tourClose():tourGo(TOUR.i+1);
  $('#tourBox').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();tourClose()}else if(e.key==='ArrowRight'&&!/INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();e.stopPropagation();$('#tourF').click()}else if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();if(TOUR.i>0)tourGo(TOUR.i-1)}});
  addEventListener('resize',()=>{if(TOUR.on)tourPlace()});addEventListener('scroll',()=>{if(TOUR.on)tourPlace()},true)}
 function tourPlace(){const s=TOUR_STEPS[TOUR.i];if(!s)return;const hi=$('#tourHi'),bx=$('#tourBox');let e=tourTarget(s[1]);TOUR.el=e;
@@ -12441,7 +12443,7 @@ function tourGo(i){i=Math.max(0,Math.min(TOUR_STEPS.length-1,i));TOUR.i=i;const 
  $('#tourS').textContent=T(s[0]);const sc=secs[k],nIn=(k<secs.length-1?secs[k+1].i:TOUR_STEPS.length)-sc.i;$('#tourN').textContent=(i-sc.i+1)+' / '+nIn+' · '+T('sección')+' '+(k+1)+' '+T('de')+' '+secs.length;
  $('#tourT').textContent=T(s[2]);$('#tourP').textContent=T(s[3]);const u=$('#tourU');u.innerHTML='';u.hidden=!s[4];(s[4]||[]).forEach(x=>{const li=document.createElement('li');li.textContent=T(x);u.appendChild(li)});
  $('#tourB').textContent=T('Atrás');$('#tourB').disabled=i===0;$('#tourF').textContent=T(i>=TOUR_STEPS.length-1?'Terminar':'Siguiente');
- $('#tourSk').textContent=T('Saltar sección');$('#tourSk').hidden=k>=secs.length-1;$('#tourX').textContent=T('Salir');
+ $('#tourSk').textContent=T('Saltar sección');$('#tourSk').hidden=k>=secs.length-1;$('#tourX').textContent=T('Salir');$('#tourNoT').textContent=T('No volver a mostrar este mensaje');$('#tourNo').checked=LS.get('riff-tour108-off')==='1';
  requestAnimationFrame(tourPlace)}
 function tourSkip(){const secs=tourSecs(),k=secs.findIndex((x,j)=>x.i<=TOUR.i&&(j===secs.length-1||secs[j+1].i>TOUR.i));if(k<secs.length-1)tourGo(secs[k+1].i);else tourClose()}
 function tourOpen(at){tourBuild();TOUR.on=true;$('#tourL').hidden=false;tourGo(at||0);LS.set('riff-tour106','1');clearInterval(TOUR.tm);TOUR.tm=setInterval(()=>{if(TOUR.on)tourPlace()},500);
@@ -12451,8 +12453,8 @@ function tourClose(){TOUR.on=false;clearInterval(TOUR.tm);const L=$('#tourL');if
 window.tourOpen=tourOpen;window.tourClose=tourClose;
 (function(){const b=$('#tourBtn');if(b)b.onclick=()=>{if(TOUR.on)tourClose();else tourOpen(0)};
  /* primera vez en el editor: se abre solo (no en el celular ni en las pruebas automáticas) */
- setInterval(()=>{if(TOUR.on||LS.get('riff-tour106')||navigator.webdriver||CM.sess)return;const a=$('#app');if(!a||a.style.display==='none'||typeof curProj==='undefined'||!curProj)return;tourOpen(0)},1200)})();
-Object.assign(I18N_EN,{'sección':'section','de':'of','Atrás':'Back','Siguiente':'Next','Terminar':'Finish','Saltar sección':'Skip section','Salir':'Exit',
+ setInterval(()=>{if(TOUR.on||TOUR.auto||LS.get('riff-tour108-off')==='1'||navigator.webdriver||CM.sess||(typeof REC!=='undefined'&&(REC.state==='rec'||REC.state==='saving')))return;const a=$('#app');if(!a||a.style.display==='none'||typeof curProj==='undefined'||!curProj)return;TOUR.auto=true;tourOpen(0)},1200)})();
+Object.assign(I18N_EN,{'No volver a mostrar este mensaje':'Don\'t show this again','sección':'section','de':'of','Atrás':'Back','Siguiente':'Next','Terminar':'Finish','Saltar sección':'Skip section','Salir':'Exit',
  'Bienvenida':'Welcome','Proyecto':'Project','Agregar (+)':'Add (+)','Vista previa':'Preview','Canales':'Tracks','Edición':'Editing','Navegación':'Navigation','Exportar':'Export','Idioma':'Language',
  'Bienvenido a Creator':'Welcome to Creator','Te muestro cada parte del editor en pocos pasos. Usa Siguiente y Atrás, salta una sección o sal cuando quieras. Lo vuelves a abrir con el botón Tutorial de la barra de la izquierda.':'I\'ll show you each part of the editor in a few steps. Use Next and Back, skip a section or exit whenever you want. Open it again with the Tutorial button in the left bar.',
  'Tus proyectos':'Your projects','Vuelve a Mis proyectos: ahí creas, abres y borras proyectos. Todo se guarda solo.':'Go back to My projects: there you create, open and delete projects. Everything saves by itself.',
@@ -12545,6 +12547,373 @@ var _cmDiag107=cmDiag;cmDiag=function(){_cmDiag107();const e=$('#cmDiag');if(e&&
 Object.assign(I18N_EN,{'Código':'Code','Relevo TURN':'TURN relay','listo':'ready','no disponible':'not available',
  'con la cámara del celular, o en la app':'with the phone camera, or in the','toca':'app tap','Escanear código':'Scan code','(o escribe el código de 6 letras).':'(or type the 6-letter code).'});
 try{I18.cache.clear()}catch(e){}
+
+/* ═══ v109 · Sync tipo Premiere: compara bandas del espectro y la onda, y siempre alinea en el mejor sitio ═══
+   1) Huella por bandas (as2Feat): 16 bandas de 80 Hz a 3,8 kHz, 100 cuadros/s; en cada banda, los ataques (flujo
+      espectral positivo) sin el nivel medio. Una canción repetitiva tiene el mismo ritmo en cada coro, pero no las
+      mismas voces ni los mismos detalles en cada banda: la suma por bandas separa las partes que se parecen.
+   2) Candidatos (as2Coarse): correlación cruzada por FFT de cada banda; se guardan los 8 mejores picos.
+   3) Verificación y ajuste fino (as2Fine): en cada candidato se compara la onda misma (GCC-PHAT, 8 kHz) en un
+      tramo de hasta 20 s: la posición correcta da un pico finísimo; las parecidas, no. Resolución < 0,2 ms.
+   4) Siempre se alinea en el mejor candidato. Si la coincidencia es poco clara, se avisa (conf:'baja').
+   Sin red ni Workers: todo en la página, con pausas cortas para no congelar la interfaz. */
+var AS2={fps:100,sr:8000,nb:16};
+async function as2Pcm(m){if(m._apcm)return m._apcm;
+ const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OC||!m.blob||m.blob.size>600*1048576)return null;
+ let ab;try{const buf=await m.blob.arrayBuffer(),oc=new OC(1,1,AS2.sr);ab=await new Promise((ok,ko)=>{const p=oc.decodeAudioData(buf,ok,ko);if(p&&p.catch)p.catch(ko)})}catch(e){return null}
+ const len=Math.min(ab.length,Math.floor(ab.sampleRate*1500)),x=new Float32Array(len);
+ for(let ch=0;ch<ab.numberOfChannels;ch++){const d=ab.getChannelData(ch);for(let i=0;i<len;i++)x[i]+=d[i]}
+ m._apcm=x;m._apsr=ab.sampleRate;return x}
+const as2Idle=()=>new Promise(r=>setTimeout(r,0));
+/* huella por bandas: Float32Array por banda, normalizada (media 0, desvío 1) */
+async function as2Feat(x,sr){const W=256,hop=Math.round(sr/AS2.fps),n=Math.max(0,Math.floor((x.length-W)/hop)+1),nb=AS2.nb;
+ const win=new Float64Array(W);for(let i=0;i<W;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/W);
+ // límites de banda (bins) en escala logarítmica
+ const f0=80,f1=Math.min(3800,sr*.475),edge=[];for(let b=0;b<=nb;b++)edge.push(Math.max(1,Math.round(f0*Math.pow(f1/f0,b/nb)/(sr/W))));
+ for(let b=1;b<=nb;b++)if(edge[b]<=edge[b-1])edge[b]=edge[b-1]+1;
+ const E=[];for(let b=0;b<nb;b++)E.push(new Float32Array(n));
+ const re=new Float64Array(W),im=new Float64Array(W);let tot=0;
+ for(let t=0;t<n;t++){const o=t*hop;for(let i=0;i<W;i++){re[i]=x[o+i]*win[i];im[i]=0}asFFT(re,im,false);
+  for(let b=0;b<nb;b++){let s=0;for(let k=edge[b];k<edge[b+1]&&k<W/2;k++)s+=re[k]*re[k]+im[k]*im[k];E[b][t]=s;tot+=s}
+  if((t&4095)===4095)await as2Idle()}
+ const mean=tot/Math.max(1,n*nb);if(!(mean>1e-12))return null;
+ const K=25,F=[];
+ for(let b=0;b<nb;b++){const e=E[b],f=new Float32Array(n);let prev=Math.log(1e-3*mean+e[0]);
+  for(let t=0;t<n;t++){const l=Math.log(1e-3*mean+e[t]);f[t]=Math.max(0,l-prev);prev=l}
+  // quita la media móvil de ±0,25 s y normaliza la banda
+  const P=new Float64Array(n+1);for(let t=0;t<n;t++)P[t+1]=P[t]+f[t];const g=new Float32Array(n);let s2=0;
+  for(let t=0;t<n;t++){const a=Math.max(0,t-K),c=Math.min(n,t+K+1);g[t]=f[t]-(P[c]-P[a])/(c-a);s2+=g[t]*g[t]}
+  const sd=Math.sqrt(s2/Math.max(1,n))||1;for(let t=0;t<n;t++)g[t]/=sd;F.push(g)}
+ return F}
+async function as2Get(m){if(m._as2)return m._as2;const x=await as2Pcm(m);if(!x||x.length<AS2.sr)return null;let mx=0;for(let i=0;i<x.length;i+=7){const v=Math.abs(x[i]);if(v>mx)mx=v}
+ if(mx<1e-4)return null;const F=await as2Feat(x,m._apsr||AS2.sr);if(!F)return null;m._as2={F,x,sr:m._apsr||AS2.sr};return m._as2}
+/* correlación por bandas: curva de puntaje por desfase (cuadros) y los mejores picos */
+async function as2Coarse(FA,FB,lo,hi){const nA=FA[0].length,nB=FB[0].length;lo=Math.max(-(nB-1),lo==null?-1e9:Math.floor(lo));hi=Math.min(nA-1,hi==null?1e9:Math.ceil(hi));if(lo>hi)return null;
+ let N=1;while(N<nA+nB)N<<=1;const acc=new Float64Array(N),ar=new Float64Array(N),ai=new Float64Array(N),br=new Float64Array(N),bi=new Float64Array(N);
+ for(let b=0;b<FA.length;b++){ar.fill(0);ai.fill(0);br.fill(0);bi.fill(0);ar.set(FA[b]);br.set(FB[b]);asFFT(ar,ai,false);asFFT(br,bi,false);
+  for(let i=0;i<N;i++){const r=ar[i]*br[i]+ai[i]*bi[i],q=ai[i]*br[i]-ar[i]*bi[i];ar[i]=r;ai[i]=q}asFFT(ar,ai,true);for(let i=0;i<N;i++)acc[i]+=ar[i]/N;await as2Idle()}
+ const nb=FA.length,minOv=Math.min(nA,nB,Math.max(AS2.fps*3,.3*Math.min(nA,nB)));
+ const len=hi-lo+1,sc=new Float64Array(len),rh=new Float64Array(len);let sum=0,sum2=0,cnt=0;
+ for(let L=lo;L<=hi;L++){const ov=Math.min(nA,L+nB)-Math.max(0,L),k=L-lo;if(ov<minOv){sc[k]=NaN;continue}const v=acc[(L+N)%N]/nb;sc[k]=v/Math.sqrt(ov);rh[k]=v/ov;sum+=sc[k];sum2+=sc[k]*sc[k];cnt++}
+ if(!cnt)return null;const mean=sum/cnt,sd=Math.sqrt(Math.max(1e-12,sum2/cnt-mean*mean));
+ // picos locales (separados ≥ 0,2 s), de mayor a menor
+ const pk=[],ex=Math.round(AS2.fps*.2);for(let k=0;k<len;k++){const v=sc[k];if(!(v>-1e9))continue;let ok=true;for(let j=Math.max(0,k-ex);j<=Math.min(len-1,k+ex);j++){if(j!==k&&sc[j]>v){ok=false;break}}if(ok)pk.push(k)}
+ pk.sort((a,b)=>sc[b]-sc[a]);
+ const top=pk.slice(0,8).map(k=>{const y0=sc[k-1],y2=sc[k+1],y1=sc[k];let d=0;if(y0>-1e9&&y2>-1e9){const den=y0-2*y1+y2;if(den<0)d=Math.max(-.5,Math.min(.5,.5*(y0-y2)/den))}
+  return{L:(k+lo+d)/AS2.fps,z:(y1-mean)/sd,rho:rh[k]}});
+ return{top,mean,sd}}
+/* verificación con la onda: GCC-PHAT entre un tramo de B (≤ 20 s) y el tramo de A que le toca con ±W s de margen */
+function as2Fine(xa,xb,sr,L,W,seg){W=W||.12;seg=seg||20;const nA=xa.length,nB=xb.length,s0=Math.round(L*sr);
+ // solape de B con A en el desfase L: B[j] suena en A[j+s0]
+ let j0=Math.max(0,-s0),j1=Math.min(nB,nA-s0);if(j1-j0<sr*1.5)return null;
+ const want=Math.round(seg*sr);if(j1-j0>want){const c=(j0+j1)>>1;j0=c-(want>>1);j1=j0+want}
+ const w=Math.round(W*sr),a0=Math.max(0,j0+s0-w),a1=Math.min(nA,j1+s0+w);
+ let N=1;while(N<(a1-a0)+(j1-j0))N<<=1;const ar=new Float64Array(N),ai=new Float64Array(N),br=new Float64Array(N),bi=new Float64Array(N);
+ for(let i=a0;i<a1;i++)ar[i-a0]=xa[i];for(let j=j0;j<j1;j++)br[j-j0]=xb[j];asFFT(ar,ai,false);asFFT(br,bi,false);
+ const kLo=Math.floor(80*N/sr),kHi=Math.ceil(3800*N/sr);
+ for(let i=0;i<N;i++){const k=i<=N/2?i:N-i;let r=ar[i]*br[i]+ai[i]*bi[i],q=ai[i]*br[i]-ar[i]*bi[i];
+  if(k<kLo||k>kHi){r=q=0}else{const mg=Math.sqrt(r*r+q*q)+1e-20;r/=mg;q/=mg}ar[i]=r;ai[i]=q}
+ asFFT(ar,ai,true);
+ // corr[d] (d = desplazamiento dentro de A): A[a0+d+j-j0] ~ B[j]  →  desfase total = a0+d-j0
+ const dLo=Math.max(0,j0+s0-w-a0),dHi=Math.min(N-1,j0+s0+w-a0);let best=-1e9,bd=dLo,sum=0,sum2=0,cnt=0;
+ for(let d=dLo;d<=dHi;d++){const v=ar[d]/N;sum+=v;sum2+=v*v;cnt++;if(v>best){best=v;bd=d}}
+ if(cnt<8)return null;const mean=sum/cnt,sd=Math.sqrt(Math.max(1e-20,sum2/cnt-mean*mean));
+ // pico frente al segundo pico (fuera de ±2 ms): la onda correcta da un pico único
+ const ex=Math.round(sr*.002);let sec=-1e9;for(let d=dLo;d<=dHi;d++){if(Math.abs(d-bd)<=ex)continue;const v=ar[d]/N;if(v>sec)sec=v}
+ const y0=ar[bd-1]/N,y2=ar[bd+1]/N;let f=0;const den=y0-2*best+y2;if(den<0&&bd>dLo&&bd<dHi)f=Math.max(-.5,Math.min(.5,.5*(y0-y2)/den));
+ return{L:(a0+bd+f-j0)/sr,p:best,z:(best-mean)/sd,psr:sec>0?best/sec:9}}
+/* búsqueda en toda la onda (GCC-PHAT por bloques): un tramo de hasta 30 s del medio más corto contra todo el más largo.
+   Encuentra la toma aunque la pista suene bajita detrás de la guitarra. Devuelve los mejores picos con su z global. */
+async function as2Global(xa,xb,sr,loS,hiS){const aLong=xa.length>=xb.length,X=aLong?xa:xb,Y=aLong?xb:xa;
+ const S=Math.min(Y.length,Math.round(30*sr));if(S<sr*1.5)return[];const y0=Math.max(0,((Y.length-S)>>1));
+ let N=1;while(N<X.length+S&&N<(1<<20))N<<=1;while(N<2*S)N<<=1;const step=N-S;
+ const yr=new Float64Array(N),yi=new Float64Array(N);for(let j=0;j<S;j++)yr[j]=Y[y0+j];asFFT(yr,yi,false);
+ const kLo=Math.floor(80*N/sr),kHi=Math.ceil(3800*N/sr),xr=new Float64Array(N),xi=new Float64Array(N);
+ const sep=Math.round(sr*.1),top=[];let sum=0,sum2=0,cnt=0;
+ const toL=o=>aLong?(o-y0)/sr:(y0-o)/sr;
+ for(let bs=0;bs<X.length;bs+=step){xr.fill(0);xi.fill(0);const e=Math.min(X.length,bs+N);for(let i=bs;i<e;i++)xr[i-bs]=X[i];asFFT(xr,xi,false);
+  for(let i=0;i<N;i++){const k=i<=N/2?i:N-i;if(k<kLo||k>kHi){xr[i]=xi[i]=0;continue}const r=xr[i]*yr[i]+xi[i]*yi[i],q=xi[i]*yr[i]-xr[i]*yi[i],mg=Math.sqrt(r*r+q*q)+1e-20;xr[i]=r/mg;xi[i]=q/mg}
+  asFFT(xr,xi,true);const dMax=Math.min(step-1,X.length-1-bs);
+  for(let d=0;d<=dMax;d++){const v=xr[d]/N,L=toL(bs+d);if(loS!=null&&(L<loS||L>hiS))continue;sum+=v;sum2+=v*v;cnt++;
+   if(top.length<12||v>top[top.length-1].v){const o=bs+d;let k=top.findIndex(t=>Math.abs(t.o-o)<sep);
+    if(k>=0){if(v>top[k].v){top[k]={o,v}}}else top.push({o,v});top.sort((a,b)=>b.v-a.v);if(top.length>12)top.length=12}}
+  await as2Idle()}
+ if(!cnt)return[];const mean=sum/cnt,sd=Math.sqrt(Math.max(1e-20,sum2/cnt-mean*mean));
+ return top.map(t=>({L:toL(t.o),z:(t.v-mean)/sd}))}
+/* busca el desfase: L (s) tal que el instante t de B suena en t+L de A, con su confianza */
+async function as2Match(mA,mB,L0,M){const A=await as2Get(mA),B=await as2Get(mB);if(!A||!B)return null;
+ const fps=AS2.fps,C=await as2Coarse(A.F,B.F,M!=null?(L0-M)*fps:null,M!=null?(L0+M)*fps:null);if(!C||!C.top.length)return null;
+ const G=await as2Global(A.x,B.x,A.sr,M!=null?L0-M:null,M!=null?L0+M:null);
+ // candidatos: los mejores de la huella por bandas y los de la onda (sin repetir los que caen a < 40 ms)
+ const cand=[];[...G.slice(0,6).map(g=>({L:g.L,gz:g.z,z:0})),...C.top.map(c=>({L:c.L,z:c.z,gz:0}))].forEach(c=>{const o=cand.find(x=>Math.abs(x.L-c.L)<.04);if(o){o.gz=Math.max(o.gz,c.gz);o.z=Math.max(o.z,c.z)}else cand.push(c)});
+ const fin=[];for(const c of cand){const f=as2Fine(A.x,B.x,A.sr,c.L,.12,30);fin.push(f?{...f,c}:{L:c.L,p:0,z:0,c});await as2Idle()}
+ const byP=fin.slice().sort((a,b)=>b.p-a.p),f1=byP[0],f2=byP[1],c1=C.top[0],c2=C.top[1],cRatio=c2?c1.z/Math.max(.01,c2.z):9;
+ const pr=f2?f1.p/Math.max(1e-9,f2.p):9,gz=G.length?G[0].z:0,gr=G.length>1?G[0].z/Math.max(.01,G[1].z):9;
+ let r;
+ if(f1&&f1.p>0&&f1.z>=6&&pr>=1.3){r={L:f1.L,conf:pr>=1.6||gr>=1.15?'alta':'baja',how:'onda'}}
+ else{// la onda no decide (p. ej. solo guitarra, sin la pista en el micrófono): manda la huella por bandas
+  const f=fin.find(x=>x.c.L===c1.L||Math.abs(x.c.L-c1.L)<.04),near=f&&f.z>=6&&Math.abs(f.L-c1.L)<.06;
+  r={L:near?f.L:c1.L,conf:c1.z>=8&&cRatio>=1.15?'media':'baja',how:near?'onda':'bandas'}}
+ Object.assign(r,{z:+(f1?f1.z:0).toFixed(1),pr:+pr.toFixed(2),gz:+gz.toFixed(1),gr:+gr.toFixed(2),cz:+c1.z.toFixed(1),ratio:+cRatio.toFixed(2)});return r}
+window.as2Match=as2Match;window.as2Get=as2Get;
+
+/* ═══ v109 · canales de video con su audio debajo, + de sección con Archivo o Grabar, plantillas que no pierden videos,
+   arrastrar entre secciones y soltar videos en una sección ═══ */
+
+/* ── 2 · los canales de video no suenan: su sonido va en el canal de audio enlazado de abajo (Video 1 ↔ Audio 1, como Premiere) */
+var _laneHasAudio109=laneHasAudio;
+laneHasAudio=function(l){return laneK(l)==='v'?false:_laneHasAudio109(l)};
+/* canal de video al que pertenece un canal de audio enlazado (todos sus clips son audio de videos de ese canal) */
+function vaPairOf(l){const o=xlOf(l);if(!o||o.k!=='a')return null;let v=null,ok=false;
+ for(const c of clips){if(c.lane!==l)continue;if(c.kind!=='a'||c.vaV==null)return null;const x=byId(c.vaV);if(!x||x.kind!=='v')return null;if(v==null)v=x.lane;else if(v!==x.lane)return null;ok=true}
+ return ok?v:null}
+const vaNum=vl=>{const m=/(\d+)\s*$/.exec(laneName(vl)||'');return m?+m[1]:1};
+var _xlName109=xlName;
+xlName=function(l){const o=xlOf(l);if(!o||o.k!=='a')return _xlName109(l);
+ const pv=vaPairOf(l);if(pv!=null)return LK_N.a+' '+vaNum(pv);
+ const A=XL.filter(x=>x.k==='a'),used=new Set();A.forEach(x=>{const q=vaPairOf(x.id);if(q!=null)used.add(vaNum(q))});
+ let n=0;for(const x of A){if(vaPairOf(x.id)!=null)continue;do n++;while(used.has(n));if(x.id===l)return LK_N.a+' '+n}
+ return _xlName109(l)};
+const vaPairSig=()=>XL.filter(x=>x.k==='a').map(x=>x.id+':'+vaPairOf(x.id)).join();
+var _drawLabels109=drawLabels;
+drawLabels=function(){const lb=$('#tlLabels'),ps=vaPairSig();if(lb.dataset.pair!==ps){lb.dataset.k='';lb.dataset.pair=ps}
+ const r=_drawLabels109.apply(this,arguments);
+ lb.querySelectorAll(':scope>div[data-lane]').forEach(d=>{const l=+d.dataset.lane;if(l<0)return;const pv=vaPairOf(l);d.classList.toggle('apair',pv!=null);
+  if(pv!=null&&!d.dataset.p109){d.dataset.p109=1;d.title=laneName(l)+' · '+T('sonido de')+' '+laneName(pv)}});
+ return r};
+/* en el clip de video ya no va el botón de sonido si tiene su audio enlazado (el sonido se maneja en el clip de audio) */
+var _renderTL109=renderTL;
+renderTL=function(){const r=_renderTL109.apply(this,arguments);
+ try{tlI.querySelectorAll('.clip').forEach(d=>{const c=byId(+d.dataset.id);if(c&&c.kind==='v'&&c.vaA!=null&&byId(c.vaA)){const b=d.querySelector('.mbtn');if(b)b.remove()}})}catch(e){}return r};
+/* proyectos de antes: cada video con sonido recibe su canal de audio enlazado al abrirlo */
+function vaMigrate(){let n=0;
+ clips.filter(v=>v.kind==='v'&&!v.fz&&(v.vaA==null||!byId(v.vaA))&&medias[v.media]&&!medias[v.media].noA&&!medias[v.media].im&&!medias[v.media].sc).forEach(v=>{
+  const lm=laneMute.has(v.lane),lv=typeof LVOL==='object'&&LVOL[v.lane]!=null?LVOL[v.lane]:1,a=vaMk(v);if(!a)return;n++;
+  if(lm)a.mute=true;if(lv!==1)a.vol=clamp((a.vol==null?1:a.vol)*lv,0,1.5)});
+ clips.filter(c=>c.kind==='v').forEach(c=>{laneMute.delete(c.lane);laneSolo.delete(c.lane);if(typeof LVOL==='object')delete LVOL[c.lane]});
+ return n}
+var _loadRec109=loadRec;
+loadRec=function(rec){const r=_loadRec109.apply(this,arguments);try{const n=AS98.off?0:vaMigrate();[...laneSolo].forEach(l=>{if(laneK(l)==='v')laneSolo.delete(l)});[...laneMute].forEach(l=>{if(laneK(l)==='v')laneMute.delete(l)});if(n){applyGains();renderTL();syncVideos();histReset()}}catch(e){console.warn('v109 migrar audio',e)}return r};
+
+/* ── secciones de la plantilla: canal de cada una y videos que hay en ella */
+const slotLaneOf=i=>SLOT_LANE[i];
+const vLanes=()=>[...new Set([...SLOT_LANE,...XL.filter(o=>o.k==='v').map(o=>o.id)])];
+const laneVids=l=>clips.filter(c=>isV(c)&&c.lane===l);
+function slotAny(p){if(!tpl)return null;const W=stage.width,H=stage.height;const i=tpl.slots.findIndex(s=>p.x>=s.x*W&&p.x<=(s.x+s.w)*W&&p.y>=s.y*H&&p.y<=(s.y+s.h)*H);return i<0?null:i}
+/* silencia el audio enlazado de un video que queda guardado (tpm = lo silenció la plantilla) o lo devuelve */
+function vaPark(c,on){const a=c&&c.vaA!=null&&byId(c.vaA);if(!a)return;if(on){if(!a.mute){a.mute=true;a.tpm=1}}else if(a.tpm){a.mute=false;delete a.tpm}}
+/* el audio enlazado vuelve a quedar justo debajo de su video después de cambiar de canal */
+function vaRelane(vs){const as=vs.map(v=>v.vaA!=null&&byId(v.vaA)).filter(Boolean);if(!as.length)return;const old=new Map(as.map(a=>[a,a.lane]));as.forEach(a=>a.lane=-999);
+ as.forEach(a=>{const v=byId(a.vaV);let l=-1;try{l=v?vaLaneFor(v,a):-1}catch(e){}a.lane=l>=0?l:old.get(a)});
+ // canales de audio que quedaron vacíos y sin uso se quitan (no dejan filas sueltas)
+ [...new Set(old.values())].forEach(l=>{const o=xlOf(l);if(o&&o.k==='a'&&!clips.some(c=>c.lane===l)){XL=XL.filter(x=>x!==o);laneMute.delete(l);laneSolo.delete(l);laneHid.delete(l);if(typeof LVOL==='object')delete LVOL[l]}})}
+/* intercambia el contenido de dos canales (todos sus clips) */
+function laneSwap(A,B){if(A===B)return;clips.forEach(c=>{if(!isV(c))return;if(c.lane===A)c.lane=B;else if(c.lane===B)c.lane=A})}
+/* deja guardado en la línea de tiempo el video de una sección: canal de video libre fuera de las secciones, oculto, con su audio en silencio */
+function parkSlot(i){const L0=slotLaneOf(i),vs=laneVids(L0);if(!vs.length)return null;const n=tpl?tpl.n:1;
+ const free=l=>!clips.some(c=>c.lane===l&&!vs.includes(c)&&vs.some(v=>c.start<cEnd(v)&&cEnd(c)>v.start));
+ const cand=[...SLOT_LANE.slice(n),...XL.filter(o=>o.k==='v').map(o=>o.id)].filter(l=>l!==L0);
+ let L=cand.find(l=>laneHid.has(l)&&free(l));if(L==null)L=cand.find(free);if(L==null){L=addLane('v',true);if(L==null)return null}
+ const st=Math.min(...vs.map(c=>c.start));vs.forEach(c=>{c.lane=L;delete c.slot;c.fr=false;c.crop={x:0,y:0,w:1,h:1};c.s=1;c.cx=.5;c.cy=.5;vaPark(c,true)});laneHid.add(L);vaRelane(vs);return{L,n:vs.length,st}}
+
+/* ── 4 · cambiar de plantilla sin perder ni descolocar videos: al reducir, los que sobran quedan guardados en la línea de tiempo
+   (canal oculto, audio en silencio) y al ampliar vuelven a las secciones libres */
+var _applyFT109=applyFT;
+applyFT=function(f,n){n=clamp(n|0,1,3);if(playing)pause();
+ // canales de video con clips, en orden: primero los que ya estaban en una sección (por número), luego el resto
+ const tr=vLanes().filter(l=>laneVids(l).length),sl=l=>{const c=laneVids(l).find(c=>c.slot!=null&&tpl&&c.slot<tpl.n);return c?c.slot:null};
+ const ord=tr.filter(l=>sl(l)!=null).sort((a,b)=>sl(a)-sl(b)).concat(tr.filter(l=>sl(l)==null&&!laneHid.has(l)),tr.filter(l=>sl(l)==null&&laneHid.has(l)));
+ const show=ord.slice(0,n),moved=[];
+ // cada canal que se muestra pasa al canal de su sección (intercambiando contenido si hace falta)
+ show.forEach((l,i)=>{const T0=slotLaneOf(i);if(l===T0)return;const hA=laneHid.has(l),hB=laneHid.has(T0);laneSwap(l,T0);
+  if(hA)laneHid.add(T0);else laneHid.delete(T0);if(hB)laneHid.add(l);else laneHid.delete(l);
+  for(let k=i+1;k<show.length;k++){if(show[k]===T0)show[k]=l}moved.push(...laneVids(T0),...laneVids(l))});
+ const r=_applyFT109(f,n);
+ const vis=new Set(SLOT_LANE.slice(0,n)),parked=[];
+ vLanes().forEach(l=>{const vs=laneVids(l);if(!vs.length)return;
+  if(vis.has(l)){laneHid.delete(l);vs.forEach(c=>vaPark(c,false))}
+  else{if(!laneHid.has(l))laneHid.add(l);vs.forEach(c=>{delete c.slot;c.fr=false;vaPark(c,true)});parked.push(l)}});
+ if(moved.length)vaRelane([...new Set(moved)]);
+ applyGains();slotKey='';renderTL();syncVideos();syncInspector();RS.d=1;
+ const k=SLOT_LANE.slice(0,n).filter(l=>laneVids(l).length).length,np=parked.reduce((s,l)=>s+laneVids(l).length,0);
+ status(FMTS[FMT].n+' '+FMTS[FMT].ar+' · '+T('plantilla de')+' '+n+' '+(n>1?T('videos'):T('video'))+(k?' · '+k+' '+T(k>1?'videos en sus secciones':'video en su sección'):'')+
+  (np?' · '+np+' '+T(np>1?'videos quedaron guardados en la línea de tiempo (canal oculto); vuelven al ampliar la plantilla':'video quedó guardado en la línea de tiempo (canal oculto); vuelve al ampliar la plantilla'):'')+
+  (emptySlots().length?' · '+T('usa los botones + para las secciones vacías'):''),'ok');return r};
+var _noteFT109=noteFT;
+noteFT=function(f,n){const L=[];if(f!==FMT)L.push(T('El lienzo pasa a')+' '+FMTS[f].n.toLowerCase()+' '+FMTS[f].ar+' ('+FMTS[f].big+').');
+ const tr=vLanes().filter(l=>laneVids(l).length).length;
+ if(tr>n)L.push(T('Ningún video se pierde')+': '+(tr-n)+' '+T(tr-n>1?'quedan guardados en la línea de tiempo y vuelven a sus secciones al ampliar la plantilla.':'queda guardado en la línea de tiempo y vuelve a su sección al ampliar la plantilla.'));
+ else if(tr>(tpl?tpl.n:1)&&n>(tpl?tpl.n:1))L.push(T('Los videos guardados en la línea de tiempo ocupan las secciones nuevas.'));
+ if(f===FMT&&n===(tpl?tpl.n:1))L.push(T('Es la configuración actual.'));return L.join(' ')};
+
+/* ── 3 · el + de una sección: «Archivo de video» o «Grabar» (la ventana de grabación de siempre), y el resultado va a esa sección */
+async function slotAdd(i){if(playing)pause();const nm=i!=null&&tpl&&tpl.n>1?' · '+T('Sección')+' '+(i+1):'';
+ const O=[{k:'c',ic:'chord',t:T('Acordes'),d:T('Diagramas de acordes del banco o tuyos, en esta sección.')},
+  {k:'t',ic:'music',t:T('Tablatura'),d:T('Guitar Pro (suena), o imagen o PDF de una tab (avanza con un cursor).')},
+  {k:'s',ic:'score',t:T('Partitura'),d:T('Desde una imagen o un PDF: avanza con un cursor a tu tempo.')},
+  {k:'file',ic:'film',t:T('Archivo de video'),d:T('MP4, MOV o WebM desde tu equipo. También puedes soltarlo en la sección.')},
+  {k:'rec',ic:'cam',t:T('Grabar'),d:T('Con el computador o con el celular: tocas sobre la tab y la toma queda en esta sección.')}];
+ const k=await askChoice(T('Agregar contenido')+nm,T('¿Qué quieres poner en este espacio?'),O);if(!k)return;
+ if(k==='file'){pickSlot=i;$('#videoPicker').click();return}
+ if(k==='rec'){REC.wantSlot=i;try{if(window.recOpen)await recOpen()}finally{REC.wantSlot=null}return}
+ SLOTPEND=i!=null&&tpl?{i,k,ids:new Set(clips.map(c=>c.id)),until:performance.now()+600000}:null;qaAct(k)}
+/* tab, partitura o acordes elegidos desde el + de una sección: el clip nuevo se acomoda dentro de esa sección */
+var SLOTPEND=null;
+function slotFit(c,i){const s=tpl&&tpl.slots[i];if(!s||!c.rect)return;const r=c.rect,cx=s.x+s.w/2,cy=s.y+s.h/2;let w,h;
+ if(c.kind==='c'){const k=Math.min(1,s.w*.9/r.w,s.h*.9/r.h);w=r.w*k;h=r.h*k}else{w=s.w*.94;h=Math.min(r.h,s.h*.9)}
+ c.rect={x:clamp(cx-w/2,0,1-w),y:clamp(cy-h/2,0,1-h),w,h};c.slot109=i}
+function slotPendApply(){const P=SLOTPEND;if(!P)return;if(performance.now()>P.until||!tpl){SLOTPEND=null;return}const want=P.k==='t'?['t','s']:[P.k];
+ const nw=clips.filter(c=>!P.ids.has(c.id)&&want.includes(c.kind)&&c.rect);if(nw.length){nw.forEach(c=>slotFit(c,P.i));if(P.k!=='c')SLOTPEND=null;else nw.forEach(c=>P.ids.add(c.id));RS.d=1}}
+var _renderTL109b=renderTL;renderTL=function(){const r=_renderTL109b.apply(this,arguments);try{slotPendApply()}catch(e){}return r};
+['addChordClip','addTabClip','addScoreClip'].forEach(n=>{const o=window[n];if(typeof o!=='function')return;window[n]=function(){const P=SLOTPEND,pre=new Set(clips.map(c=>c.id)),r=o.apply(this,arguments);try{if(P&&tpl){const want=P.k==='t'?['t','s']:[P.k];clips.filter(c=>!pre.has(c.id)&&want.includes(c.kind)&&c.rect).forEach(c=>{slotFit(c,P.i);P.ids.add(c.id)});RS.d=1}slotPendApply()}catch(e){}return r}});
+addEventListener('pointerdown',e=>{const P=SLOTPEND;if(P&&P.k==='c'&&e.target.closest&&e.target.closest('#slotLayer,.slotBtn'))SLOTPEND=null},true);
+var _recWhereUi109=recWhereUi;
+recWhereUi=function(){const r=_recWhereUi109.apply(this,arguments);const s=$('#recWhere');
+ if(REC.wantSlot!=null&&s){const v=tpl&&tpl.n>1?'s'+REC.wantSlot:'full';if([...s.options].some(o=>o.value===v)){s.value=v;REC.where=v}REC.wantSlot=null}return r};
+/* pone un video en la sección i: si ya había uno, ese queda guardado en la línea de tiempo */
+function slotPut(i,add){let pk=null;if(tpl&&slotFilled(i))pk=parkSlot(i);slotKey='';const c=add(pk?pk.st:null);
+ if(c&&tpl&&c.slot!==i){placeInSlot(c,i)}if(c)vaRelane([c]);renderTL();syncVideos();syncInspector();RS.d=1;
+ if(c&&pk)status(T('Video reemplazado en la sección')+' '+(i+1)+' · '+T('el anterior quedó guardado en la línea de tiempo')+' ('+laneName(pk.L)+', '+T('oculto')+')','ok');return c}
+function loadVideoAt(f,i){if(!f||!f.type.startsWith('video/'))return;const url=URL.createObjectURL(f),p=document.createElement('video');p.preload='metadata';p.src=url;
+ p.onloadedmetadata=()=>{const m={id:nid++,name:f.name,url,blob:f,dur:p.duration,w:p.videoWidth,h:p.videoHeight};medias[m.id]=m;
+  const had=tpl&&slotFilled(i),c=slotPut(i,st=>addVideoClip(m,st,i));drawLib();if(c&&!had)status(T('Video agregado')+': '+f.name+(tpl&&tpl.n>1?' · '+T('en la sección')+' '+(i+1):''),'ok')};
+ p.onerror=()=>status(T('No se pudo leer el video.'),'err')}
+const dtMedia=e=>{try{const v=e.dataTransfer&&e.dataTransfer.getData('application/x-riff-media');return v?medias[+v]:null}catch(x){return null}};
+const dtHasMedia=e=>!!(e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('application/x-riff-media'));
+var _renderSlotLayer109=renderSlotLayer;
+renderSlotLayer=function(){const r=_renderSlotLayer109.apply(this,arguments);const L=$('#slotLayer');if(!L)return r;const es=exporting?[]:emptySlots();
+ [...L.querySelectorAll('.slotBtn')].forEach((b,k)=>{const any=b.classList.contains('anyBtn'),i=any?null:es[k];if(!any&&i==null)return;const key=(i==null?'a':i)+'|'+(tpl?tpl.n:0)+(I18.on?"en":"es");if(b.dataset.s109===key)return;b.dataset.s109=key;if(i!=null)b.dataset.slot=i;
+  const lb=T('Agregar contenido')+(i!=null&&tpl&&tpl.n>1?' '+(i+1):'');b.lastChild.textContent=lb;b.setAttribute('aria-label',lb);
+  b.onclick=()=>slotAdd(i);b.title=T('Agregar acordes, tablatura, partitura, un video o grabar en este espacio (o suelta un video aquí)');
+  if(i==null)return;
+  b.ondragover=e=>{e.preventDefault();b.classList.add('over')};
+  b.ondrop=e=>{e.preventDefault();e.stopPropagation();b.classList.remove('over');DSW=null;RS.d=1;const m=dtMedia(e);if(m&&!m.au&&!m.im){slotPut(i,st=>addVideoClip(m,st,i));return}
+   const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('video/'))loadVideoAt(f,i);else status(T('Suelta aquí un archivo de video.'),'err')}});return r};
+
+/* ── 5 · en el lienzo, arrastrar un video sobre otra sección los intercambia; si la sección está vacía, solo lo mueve */
+var DSW=null;
+function slotSwap(i,j){if(!tpl||i===j)return;const A=slotLaneOf(i),B=slotLaneOf(j),va=laneVids(A),vb=laneVids(B);
+ va.forEach(c=>{c.lane=B});vb.forEach(c=>{c.lane=A});va.forEach(c=>placeInSlot(c,j));vb.forEach(c=>placeInSlot(c,i));
+ const ha=laneHid.has(A),hb=laneHid.has(B);if(ha)laneHid.add(B);else laneHid.delete(B);if(hb)laneHid.add(A);else laneHid.delete(A);
+ vaRelane([...va,...vb]);slotKey='';renderTL();syncVideos();syncInspector();RS.d=1;
+ status(vb.length?T('Videos intercambiados')+': '+T('sección')+' '+(i+1)+' ↔ '+(j+1):T('Video movido a la sección')+' '+(j+1),'ok')}
+stage.addEventListener('pointermove',e=>{const d=drag;if(!d||d.mode!=='move'||!isV(d.c)||!tpl||tpl.n<2||d.c.slot==null||d.pan){if(DSW&&DSW.k==='m'){DSW=null;RS.d=1}return}
+ const p=toCv(e),j=slotAny(p),far=Math.hypot(p.x-d.p0.x,p.y-d.p0.y)>Math.min(stage.width,stage.height)*.06,nx=j!=null&&j!==d.c.slot&&far?{k:'m',j,sw:slotFilled(j)}:null;
+ if(JSON.stringify(nx)!==JSON.stringify(DSW)){DSW=nx;RS.d=1}});
+stage.addEventListener('pointerup',e=>{const d=drag,w=DSW;if(w&&w.k==='m'){DSW=null;RS.d=1}
+ if(!d||d.mode!=='move'||!isV(d.c)||!tpl||tpl.n<2||d.c.slot==null||d.pan||!w||w.k!=='m')return;
+ const c=d.c;c.crop={...d.o.crop};c.cx=d.o.cx;c.cy=d.o.cy;slotSwap(c.slot,w.j)},true);
+stage.addEventListener('pointercancel',()=>{if(DSW){DSW=null;RS.d=1}},true);
+/* ── 6 · soltar un video (archivo o de la biblioteca) en una sección lo carga ahí; si había otro, ese queda en la línea de tiempo */
+stage.addEventListener('dragover',e=>{if(!tpl)return;const j=slotAny(toCv(e)),nx=j!=null?{k:'d',j,sw:slotFilled(j)}:null;if(JSON.stringify(nx)!==JSON.stringify(DSW)){DSW=nx;RS.d=1}},true);
+stage.addEventListener('dragleave',()=>{if(DSW&&DSW.k==='d'){DSW=null;RS.d=1}},true);
+stage.addEventListener('drop',e=>{if(DSW){DSW=null;RS.d=1}const m=dtMedia(e),f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0],j=tpl?slotAny(toCv(e)):null;
+ if(m&&!m.au&&!m.im){e.preventDefault();e.stopImmediatePropagation();if(j!=null)slotPut(j,st=>addVideoClip(m,st,j));else addVideoClip(m);drawLib();return}
+ if(f&&f.type&&f.type.startsWith('video/')&&j!=null){e.preventDefault();e.stopImmediatePropagation();loadVideoAt(f,j)}},true);
+/* resalta la sección de destino mientras se arrastra (no sale en el video) */
+var _compose109=compose;
+compose=function(c,W,H,tm){const r=_compose109.apply(this,arguments);const w=DSW;if(!w||exporting||!tpl||!tpl.slots[w.j])return r;
+ const s=tpl.slots[w.j],u=Math.min(W,H)/540,x=s.x*W,y=s.y*H,ww=s.w*W,hh=s.h*H;c.save();c.fillStyle='rgba(255,201,60,.16)';c.fillRect(x,y,ww,hh);
+ c.strokeStyle='#ffc93c';c.lineWidth=3*u;c.setLineDash([10*u,6*u]);c.strokeRect(x+4*u,y+4*u,ww-8*u,hh-8*u);c.setLineDash([]);
+ const tx=T(w.k==='m'?(w.sw?'Soltar para intercambiar':'Soltar para mover aquí'):(w.sw?'Soltar para reemplazar':'Soltar para cargar aquí'));
+ c.font='700 '+(15*u)+'px "RS UI",Inter,Arial';const tw=c.measureText(tx).width+24*u;c.fillStyle='rgba(12,12,12,.82)';rr(c,x+ww/2-tw/2,y+hh/2-17*u,tw,34*u,17*u);c.fill();
+ c.fillStyle='#ffc93c';c.textAlign='center';c.textBaseline='middle';c.fillText(tx,x+ww/2,y+hh/2);c.restore();return r};
+/* los videos de la biblioteca se pueden arrastrar al lienzo */
+var _drawLib109=drawLib;
+drawLib=function(){const r=_drawLib109.apply(this,arguments);try{const vm=Object.values(medias).filter(m=>!m.sc&&!m.im&&!m.au),its=[...$('#vidList').querySelectorAll('.item.vid')];
+ its.forEach((d,k)=>{const m=vm[k];if(!m)return;d.draggable=true;d.title=T('Arrástralo a una sección del lienzo para cargarlo ahí');d.ondragstart=e=>{e.dataTransfer.setData('application/x-riff-media',String(m.id));e.dataTransfer.effectAllowed='copy'}})}catch(e){}return r};
+try{drawLib()}catch(e){}
+
+Object.assign(I18N_EN,{'sonido de':'sound of',
+ 'Coincidencia poco clara (revisa que suene a tiempo; Ctrl+Z deshace)':'Unclear match (check that it sounds in time; Ctrl+Z undoes)',
+ 'Sin audio que comparar, no se movieron':'No audio to compare, not moved','sin audio que comparar, no se movió':'no audio to compare, not moved',
+ 'coincidencia poco clara: escúchalo y ajusta a mano si hace falta':'unclear match: listen and adjust by hand if needed',
+ 'Compara el sonido de las tomas con la referencia (bandas del espectro y la onda) y las alinea en el punto donde mejor coinciden, aunque la canción sea repetitiva o la guitarra suene más fuerte que la pista. Si la coincidencia es poco clara, te avisa. Ctrl+Z deshace.':'Compares the sound of the takes with the reference (spectrum bands and the waveform) and lines them up where they match best, even if the song is repetitive or the guitar is louder than the track. If the match is unclear, it tells you. Ctrl+Z undoes it.',
+ 'plantilla de':'template with','videos':'videos','video':'video','videos en sus secciones':'videos in their sections','video en su sección':'video in its section',
+ 'videos quedaron guardados en la línea de tiempo (canal oculto); vuelven al ampliar la plantilla':'videos were kept on the timeline (hidden track); they come back when you enlarge the template',
+ 'video quedó guardado en la línea de tiempo (canal oculto); vuelve al ampliar la plantilla':'video was kept on the timeline (hidden track); it comes back when you enlarge the template',
+ 'usa los botones + para las secciones vacías':'use the + buttons for the empty sections','El lienzo pasa a':'The canvas becomes',
+ 'Ningún video se pierde':'No video is lost','quedan guardados en la línea de tiempo y vuelven a sus secciones al ampliar la plantilla.':'stay on the timeline and go back to their sections when you enlarge the template.',
+ 'queda guardado en la línea de tiempo y vuelve a su sección al ampliar la plantilla.':'stays on the timeline and goes back to its section when you enlarge the template.',
+ 'Los videos guardados en la línea de tiempo ocupan las secciones nuevas.':'The videos kept on the timeline fill the new sections.','Es la configuración actual.':'This is the current setting.',
+ 'Sección':'Section','sección':'section','Archivo de video':'Video file','Grabar':'Record','De la biblioteca':'From the library','Agregar video':'Add video','¿De dónde viene el video?':'Where does the video come from?',
+ 'MP4, MOV o WebM desde tu equipo. También puedes soltarlo en la sección.':'MP4, MOV or WebM from your computer. You can also drop it on the section.',
+ 'Con el computador o con el celular: tocas sobre la tab y la toma queda en esta sección.':'With the computer or the phone: you play over the tab and the take lands in this section.',
+ 'Agregar contenido':'Add content','¿Qué quieres poner en este espacio?':'What do you want to put in this space?','Acordes':'Chords','Tablatura':'Tab','Partitura':'Sheet music','Diagramas de acordes del banco o tuyos, en esta sección.':'Chord diagrams from the bank or your own, in this section.','Guitar Pro (suena), o imagen o PDF de una tab (avanza con un cursor).':'Guitar Pro (plays), or an image or PDF of a tab (scrolls with a cursor).','Desde una imagen o un PDF: avanza con un cursor a tu tempo.':'From an image or a PDF: it scrolls with a cursor at your tempo.','Agregar acordes, tablatura, partitura, un video o grabar en este espacio (o suelta un video aquí)':'Add chords, tab, sheet music, a video or record in this space (or drop a video here)',
+ 'Video reemplazado en la sección':'Video replaced in section','el anterior quedó guardado en la línea de tiempo':'the previous one was kept on the timeline','oculto':'hidden',
+ 'Video agregado':'Video added','en la sección':'in section','No se pudo leer el video.':'Couldn\'t read the video.','Suelta aquí un archivo de video.':'Drop a video file here.',
+ 'Videos intercambiados':'Videos swapped','Video movido a la sección':'Video moved to section',
+ 'Soltar para intercambiar':'Drop to swap','Soltar para mover aquí':'Drop to move here','Soltar para reemplazar':'Drop to replace','Soltar para cargar aquí':'Drop to load here',
+ 'Arrástralo a una sección del lienzo para cargarlo ahí':'Drag it onto a canvas section to load it there'});
+try{I18.cache.clear()}catch(e){}
+
+/* ── v110 · aviso «Graba con tu celular» en la primera pantalla (antes del tutorial)
+   Se abre solo en cada carga sobre Mis proyectos hasta marcar «No volver a mostrar» (riff-promo110-off).
+   «Probar ahora» abre el último proyecto (o uno nuevo) y muestra el QR del celular. */
+var PQ={on:false,shown:false,el:null,last:null};
+function pqArt(){const t=s=>T(s);return '<svg viewBox="0 0 420 380" width="100%" role="img" aria-label="'+t('El celular en un trípode graba con la cámara trasera y el computador muestra la imagen en vivo')+'">'
++'<defs><linearGradient id="pqSc" x1="0" x2="1"><stop offset="0" stop-color="#3b2b1a"/><stop offset="1" stop-color="#1d1712"/></linearGradient></defs>'
++'<rect x="150" y="40" width="250" height="160" rx="10" fill="#26241f" stroke="#3a372f"/><rect x="160" y="50" width="230" height="140" rx="4" fill="#0e0d0b"/>'
++'<rect x="230" y="56" width="70" height="124" rx="3" fill="url(#pqSc)"/><circle cx="265" cy="92" r="13" fill="#d9a37a"/><path d="M243 150 q22-38 44 0 v24 h-44z" fill="#6b4a2e"/>'
++'<rect x="248" y="132" width="40" height="9" rx="3" fill="#a9733f" transform="rotate(-18 268 136)"/>'
++'<rect x="234" y="60" width="32" height="10" rx="4" fill="#e24b4b"/><text x="250" y="67.5" font-size="6" fill="#fff" text-anchor="middle" font-weight="700">'+t('EN VIVO')+'</text>'
++'<rect x="306" y="60" width="78" height="118" rx="3" fill="#1b1a17"/><rect x="312" y="70" width="66" height="8" rx="2" fill="#ffc93c"/><rect x="312" y="84" width="50" height="8" rx="2" fill="#7a5cff"/><rect x="312" y="98" width="58" height="8" rx="2" fill="#2fb6a0"/>'
++'<rect x="312" y="150" width="66" height="10" rx="2" fill="#ffc93c" opacity=".9"/><text x="345" y="158" font-size="6.5" fill="#141310" text-anchor="middle" font-weight="700">'+t('Toma 1')+' ✓</text>'
++'<path d="M135 210 h280 l-18 14 h-244z" fill="#2f2c26"/>'
++'<g stroke="#55514a" stroke-width="5" stroke-linecap="round"><line x1="70" y1="250" x2="40" y2="360"/><line x1="70" y1="250" x2="100" y2="360"/><line x1="70" y1="250" x2="70" y2="355"/></g>'
++'<rect x="42" y="140" width="56" height="110" rx="10" fill="#1d1c1a" stroke="#ffc93c" stroke-width="2"/><circle cx="58" cy="158" r="7" fill="#0b0b0a" stroke="#8a857c" stroke-width="2"/><circle cx="58" cy="174" r="5" fill="#0b0b0a" stroke="#8a857c" stroke-width="2"/>'
++'<text x="70" y="232" font-size="8.5" fill="#ffc93c" text-anchor="middle" font-weight="700">'+t('TRASERA')+'</text>'
++'<path d="M104 170 C 140 150, 150 120, 200 112" fill="none" stroke="#ffc93c" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M196 105 l10 7 -11 6z" fill="#ffc93c"/>'
++'<g transform="translate(170,250)"><rect width="74" height="74" rx="8" fill="#fff"/><g fill="#141310"><rect x="8" y="8" width="18" height="18"/><rect x="48" y="8" width="18" height="18"/><rect x="8" y="48" width="18" height="18"/><rect x="32" y="10" width="6" height="6"/><rect x="32" y="22" width="10" height="6"/><rect x="30" y="34" width="6" height="10"/><rect x="42" y="34" width="10" height="6"/><rect x="56" y="34" width="8" height="6"/><rect x="34" y="50" width="6" height="14"/><rect x="46" y="48" width="8" height="6"/><rect x="56" y="56" width="10" height="10"/><rect x="44" y="60" width="6" height="6"/><rect x="10" y="34" width="12" height="6"/></g>'
++'<g fill="#fff"><rect x="12" y="12" width="10" height="10"/><rect x="52" y="12" width="10" height="10"/><rect x="12" y="52" width="10" height="10"/></g><g fill="#141310"><rect x="14" y="14" width="6" height="6"/><rect x="54" y="14" width="6" height="6"/><rect x="14" y="54" width="6" height="6"/></g></g>'
++'<text x="207" y="342" font-size="11" fill="#f3efe8" text-anchor="middle" font-weight="700">QR</text>'
++'<text x="300" y="282" font-size="11" fill="#b9b3a8">1. '+t('Escanea')+'</text><text x="300" y="300" font-size="11" fill="#b9b3a8">2. '+t('Graba')+'</text><text x="300" y="318" font-size="11" fill="#b9b3a8">3. '+t('Llega sola')+'</text></svg>'}
+function pqBuild(){const d=document.createElement('div');d.id='pqDlg';d.hidden=true;
+ const it=(ic,b,s)=>'<li><i aria-hidden="true">'+ico(ic)+'</i><div><b>'+T(b)+'</b><span>'+T(s)+'</span></div></li>';
+ d.innerHTML='<div class="pqBx" role="dialog" aria-modal="true" aria-labelledby="pqT" aria-describedby="pqS"><div class="pqArt">'+pqArt()+'</div>'
+ +'<div class="pqTx"><span class="pqEy"><span aria-hidden="true">●</span> '+T('Nuevo · Cámara del celular')+'</span>'
+ +'<h2 id="pqT">'+T('Graba con tu celular, edita aquí')+'</h2>'
+ +'<p id="pqS">'+T('Escanea un código QR y tu celular se vuelve la cámara de Creator. Tocas sobre la tab y la toma queda sincronizada.')+'</p><ul>'
+ +it('cam','Cámara trasera','La mejor cámara de tu celular, no la frontal.')
+ +it('eye','Te ves en vivo','La imagen del celular aparece en el computador mientras te acomodas.')
+ +it('laptop','Llega sola','Al detener, el video se envía automático al editor. Sin cables ni WhatsApp.')
+ +it('film','Calidad original','Con la resolución de tu propia cámara, sincronizado con la tab.')
+ +'</ul><div class="pqActs"><button type="button" id="pqGo" class="pri">'+T('Probar ahora')+'</button><button type="button" id="pqLater" class="sec">'+T('Después')+'</button></div>'
+ +'<label class="pqNo"><input type="checkbox" id="pqNo"> <span>'+T('No volver a mostrar')+'</span></label>'
+ +'<div class="pqFine">'+T('Android: con la app Creator Cámara. iPhone: por ahora envías videos de la galería.')+'</div></div></div>';
+ document.body.appendChild(d);PQ.el=d;
+ $('#pqNo').checked=LS.get('riff-promo110-off')==='1';
+ $('#pqNo').onchange=e=>{if(e.target.checked)LS.set('riff-promo110-off','1');else{try{localStorage.removeItem('riff-promo110-off')}catch(x){}}};
+ $('#pqLater').onclick=()=>pqClose();$('#pqGo').onclick=()=>pqTry();
+ d.addEventListener('mousedown',e=>{if(e.target===d)pqClose()});
+ d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();pqClose();return}
+  if(e.key==='Tab'){const f=[...d.querySelectorAll('button,input')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
+   if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
+ return d}
+function pqOpen(){if(PQ.on)return;if(PQ.el){PQ.el.remove();PQ.el=null}pqBuild();PQ.last=document.activeElement;PQ.on=true;PQ.shown=true;PQ.el.hidden=false;
+ setTimeout(()=>{try{$('#pqGo').focus({preventScroll:true})}catch(e){}},30)}
+function pqClose(){if(!PQ.on)return;PQ.on=false;if(PQ.el)PQ.el.hidden=true;try{PQ.last&&PQ.last.focus&&PQ.last.focus({preventScroll:true})}catch(e){}}
+async function pqTry(){pqClose();if(typeof TOUR!=='undefined')TOUR.auto=true; /* no tapar el QR con el tutorial en esta carga */
+ try{if(!curProj){const all=(await DB.all()).sort((a,b)=>(b.updated||0)-(a.updated||0));if(all.length)await openProject(all[0].id);else await newProject(1,'v')}
+  if(curProj&&typeof recOpenPhone==='function')setTimeout(()=>{try{recOpenPhone()}catch(e){console.error(e)}},250)}catch(e){console.error(e);status(T('No se pudo abrir la grabación con el celular.'),'err')}}
+window.pqOpen=pqOpen;window.pqClose=pqClose;window.pqTry=pqTry;
+/* el tutorial espera a que se cierre el aviso */
+(function(){let n=0;const tm=setInterval(()=>{n++;if(PQ.shown||n>40){clearInterval(tm);return}
+ if(LS.get('riff-promo110-off')==='1'||navigator.webdriver||(typeof CM!=='undefined'&&CM.sess)){clearInterval(tm);return}
+ const h=$('#home');if(!h||getComputedStyle(h).display==='none')return; /* solo sobre la primera pantalla */
+ clearInterval(tm);pqOpen()},300)})();
+if(typeof tourOpen==='function'){var _tourOpen110=tourOpen;tourOpen=function(){if(PQ.on&&TOUR&&!TOUR.on){TOUR.auto=false;return}return _tourOpen110.apply(this,arguments)};window.tourOpen=tourOpen}
+Object.assign(I18N_EN,{'Nuevo · Cámara del celular':'New · Phone camera','Graba con tu celular, edita aquí':'Record with your phone, edit here',
+ 'Escanea un código QR y tu celular se vuelve la cámara de Creator. Tocas sobre la tab y la toma queda sincronizada.':'Scan a QR code and your phone becomes Creator\'s camera. You play over the tab and the take stays in sync.',
+ 'Cámara trasera':'Rear camera','La mejor cámara de tu celular, no la frontal.':'Your phone\'s best camera, not the front one.',
+ 'Te ves en vivo':'See yourself live','La imagen del celular aparece en el computador mientras te acomodas.':'The phone\'s image shows on the computer while you get ready.',
+ 'Llega sola':'It arrives on its own','Al detener, el video se envía automático al editor. Sin cables ni WhatsApp.':'When you stop, the video is sent to the editor automatically. No cables, no WhatsApp.',
+ 'Calidad original':'Original quality','Con la resolución de tu propia cámara, sincronizado con la tab.':'At your own camera\'s resolution, in sync with the tab.',
+ 'Probar ahora':'Try it now','Después':'Later','No volver a mostrar':'Don\'t show again',
+ 'Android: con la app Creator Cámara. iPhone: por ahora envías videos de la galería.':'Android: with the Creator Camera app. iPhone: for now you send videos from the gallery.',
+ 'EN VIVO':'LIVE','TRASERA':'REAR','Toma 1':'Take 1','Escanea':'Scan','Graba':'Record',
+ 'El celular en un trípode graba con la cámara trasera y el computador muestra la imagen en vivo':'The phone on a tripod records with the rear camera and the computer shows the image live',
+ 'No se pudo abrir la grabación con el celular.':'Couldn\'t open phone recording.'});
 
 i18nBoot();
 </script></body></html>
