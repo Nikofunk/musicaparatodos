@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creator · Música para Todos · v113</title><meta name="claude:search" content="Editor de video vertical 9:16 y horizontal 16:9 para músicos: tablaturas Guitar Pro, partituras, acordes y videos sincronizados en una línea de tiempo con canales de video y audio. Se importan tomas, se graban con la cámara y se alinean por su sonido. Parecido a CapCut o Premiere Rush para guitarristas.">
+<title>Creator · Música para Todos · v114</title><meta name="claude:search" content="Editor de video vertical 9:16 y horizontal 16:9 para músicos: tablaturas Guitar Pro, partituras, acordes y videos sincronizados en una línea de tiempo con canales de video y audio. Se importan tomas, se graban con la cámara y se alinean por su sonido. Parecido a CapCut o Premiere Rush para guitarristas.">
 <style>
 :root{--ac:#08b9e5;--bg:#0a0b0e;--p1:#111318;--p2:#171a20;--bd:#252a32;--tx:#e8edf0;--mu:#8793a0}
 *{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
@@ -1341,6 +1341,21 @@ html.camOnly #cmGal{font-size:17px;padding:14px 24px;min-height:52px;background:
 #pqDlg .pqActs .pqNo{margin:0 0 0 auto;font-size:12px;white-space:nowrap}
 #pqDlg .pqFine{margin-top:12px;font-size:11px;padding-top:10px;border-top:1px solid #2c2a26}
 @media (max-width:760px){#pqDlg .pqArt svg{max-height:190px}#pqDlg .pqTx{padding:18px 18px 16px}#pqDlg h2{font-size:22px}#pqDlg #pqS{margin-bottom:12px}#pqDlg li i{width:32px;height:32px}#pqDlg li{grid-template-columns:32px 1fr;gap:10px}#pqDlg .pqActs{flex-wrap:wrap}#pqDlg .pqActs button{flex:1 1 0}#pqDlg .pqActs .pqNo{flex-basis:100%;margin:4px 0 0}}
+/* v114 · fila Master solo con el encendido (sin onda) y sección Master por plataforma */
+#mstRow.v114{height:30px}
+#mstRow.v114 #mstHd{flex-wrap:nowrap}
+#mstRow.v114 #mstLu{display:none}
+#mstRow.v114 #mstHd{padding-right:22px}
+#mstRow.v114 #mstPre{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#mstIns .mstTgt{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:8px 0 4px}
+#mstIns .mstTgt div{background:var(--p2);border-radius:6px;padding:6px 8px;min-width:0;border:1px solid transparent}
+#mstIns .mstTgt small{display:block;color:var(--mu);font-size:11px}
+#mstIns .mstTgt b{display:block;font:600 16px/1.25 var(--sans);font-variant-numeric:tabular-nums}
+#mstIns .mstTgt s{display:block;text-decoration:none;color:var(--mu);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mstIns .mstTgt.ok div:last-child{border-color:color-mix(in srgb,var(--ac) 60%,transparent)}#mstIns .mstTgt.ok div:last-child s{color:var(--ac)}
+#mstIns .mstTgt.short div:last-child s{color:var(--warn,#e0a23a)}
+#mstIns .mstFine{opacity:.8;font-size:11px}
+#mstIns.off .mstTgt{opacity:.5}
 </style></head><body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
@@ -6430,7 +6445,7 @@ function loadRec(rec){
 }
 const RIFF_MAGIC='RIFFPROJ',RIFF_VER=1,fmtMB=n=>(n/1048576).toFixed(n<10485760?1:0)+' MB';
 function packProject(rec){
- const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Creator v113',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
+ const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Creator v114',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
   data:{clips:d.clips,ch:d.ch,nid:d.nid,tpl:d.tpl||null,fmt:d.fmt||'v',lv:d.lv||[],xl:d.xl||[],lm:d.lm||[],ls:d.ls||[],io:d.io||null,lo:d.lo||null,look:d.look||null,sk:d.sk||[],lvol:d.lvol||null,vs:d.vs||[],mst:d.mst||null,tabs:[],medias:[]}};let off=0;
  d.tabs.forEach(tb=>{const o={id:tb.id,name:tb.name,kind:tb.kind,off:0,len:0};if(tb.bytes){const u=tb.bytes instanceof Uint8Array?tb.bytes:new Uint8Array(tb.bytes);o.off=off;o.len=u.byteLength;off+=u.byteLength;parts.push(u)}head.data.tabs.push(o)});
  d.medias.forEach(m=>{if(!m.blob)return;head.data.medias.push({id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h,au:!!m.au,sc:!!m.sc,im:!!m.im,sys:m.sys||null,type:m.blob.type||'video/mp4',off,len:m.blob.size});off+=m.blob.size;parts.push(m.blob)});
@@ -13992,6 +14007,153 @@ try{mstRowBuild();mstInsBuild();mstInsSync();pbBuild();lgBuild()}catch(e){consol
 /* v113 · aviso «Graba con tu celular»: la casilla «No volver a mostrar» va en la fila de los botones */
 if(typeof pqBuild==='function'){const _pqBuild113=pqBuild;pqBuild=function(){const d=_pqBuild113.apply(this,arguments);
  try{const a=d.querySelector('.pqActs'),n=d.querySelector('.pqNo');if(a&&n)a.appendChild(n)}catch(e){}return d}}
+
+/* v114 · master: el tope del limitador distingue golpes cortos de partes sostenidas.
+   Un golpe de púa o una palmada de sincronía dura pocos milisegundos: se puede bajar hasta MST_GR_PK dB sin que se oiga.
+   Lo que no se permite es aplastar partes sostenidas: la reducción promediada en 400 ms no pasa de MST_GR_SUS dB. */
+const MST_GR_PK=14,MST_GR_SUS=3;
+function mstGrStat(g,sr){let mn=1;const N=g.length;for(let i=0;i<N;i++)if(g[i]<mn)mn=g[i];
+ const W=Math.max(1,Math.round(.4*sr)),hop=Math.max(1,Math.round(sr/200));let s=0,mx=0;
+ /* media de la reducción en dB sobre 400 ms (muestreada cada 5 ms) */
+ const d=new Float32Array(Math.ceil(N/hop));for(let i=0,j=0;i<N;i+=hop,j++)d[j]=g[i]<1?-20*Math.log10(g[i]):0;
+ const w=Math.max(1,Math.round(W/hop));const ww=Math.min(w,d.length);for(let j=0;j<d.length;j++){s+=d[j];if(j>=w)s-=d[j-w];const m=s/ww;if(m>mx)mx=m}
+ return{pk:-linDb(mn),sus:mx}}
+/* limitador v114: misma curva que la v113 (lookahead, mínimo hacia adelante, media móvil sin sobrepico) pero la
+   liberación Auto (con 13 ms de retención, para no deformar graves de hasta 40 Hz) parte en 25 ms para golpes aislados y solo se alarga (hasta 350 ms) cuando la limitación se sostiene. */
+function mstGain114(P,sr,G,ceil,o,g){const N=P.length,W=Math.max(2,Math.round((o.la||1.5)/1000*sr)),req=g||new Float32Array(N);
+ for(let n=0;n<N;n++){const p=P[n]*G;req[n]=p>ceil?ceil/p:1}
+ const h=new Float32Array(N),q=new Int32Array(N);let qh=0,qt=0;
+ for(let i=N-1;i>=0;i--){while(qt>qh&&req[q[qt-1]]>=req[i])qt--;q[qt++]=i;while(q[qh]>i+W-1)qh++;h[i]=req[q[qh]]}
+ const rf=Math.exp(-1/(.025*sr)),rs=Math.exp(-1/(.35*sr)),sa=Math.exp(-1/(.15*sr));
+ const H=Math.round(.013*sr);let cur=1,sus=0,hd=0;for(let n=0;n<N;n++){const t=h[n];sus=sus*sa+(t<.97?1-sa:0);const k=rf+(rs-rf)*Math.min(1,Math.max(0,(sus-.35)/.5));
+  if(t<=cur){cur=t;hd=H}else if(hd>0)hd--;else cur=1-(1-cur)*k;if(cur>t)cur=t;h[n]=cur}
+ let s=0;for(let n=0;n<N;n++){s+=h[n];if(n>=W)s-=h[n-W];req[n]=n>=W-1?s/W:Math.min(h[n],s/(n+1))}
+ return req}
+async function mstMaster114(L,R,sr,o,prog){const t0=performance.now(),tick=async m=>{if(prog)prog(m);await new Promise(r=>setTimeout(r,0))};
+ const ceilDb=o.tp==null?-1:o.tp,ceil=dbLin(ceilDb-.05),tgt=o.lufs==null?-14:o.lufs;
+ await tick(T('Midiendo la mezcla…'));
+ const m0=mstMeasure(L,R,sr,o.fast);const rep={I0:m0.I,TP0:m0.TP,LRA0:m0.LRA,tgt,ceil:ceilDb};
+ if(!isFinite(m0.I)){rep.skip='silencio';return rep}
+ await tick(T('Buscando los picos reales…'));
+ const P=o.fast?mstPeak1(L,R):mstPeak4(L,R);let G0=Math.min(MST_UP_MAX,tgt-m0.I),g=new Float32Array(L.length),st={pk:0,sus:0},I=m0.I,cap=null;
+ const over=s=>Math.max(s.pk-MST_GR_PK,s.sus-MST_GR_SUS);
+ if(tgt-m0.I>MST_UP_MAX)cap='boost';
+ for(let pass=0;pass<8;pass++){await tick(T('Limitando')+' · '+(pass+1));
+  mstGain114(P,sr,dbLin(G0),ceil,o,g);st=mstGrStat(g,sr);const ov=over(st);
+  if(ov>.05){G0-=Math.max(.1,ov*(st.sus-MST_GR_SUS>st.pk-MST_GR_PK?1.5:1));cap='gr';continue}
+  I=mstInt(mstSeg(L,R,sr,g,dbLin(G0)));const d=tgt-I;
+  if(Math.abs(d)<=.2||cap==='gr'&&d>0||G0>=MST_UP_MAX&&d>0)break;
+  G0=Math.min(MST_UP_MAX,G0+d)}
+ for(let k=0;k<6;k++){mstGain114(P,sr,dbLin(G0),ceil,o,g);st=mstGrStat(g,sr);const ov=over(st);if(ov<=.05)break;G0-=Math.max(.1,ov);cap='gr'}
+ const G=dbLin(G0);for(let n=0;n<L.length;n++){const k=G*g[n];L[n]*=k;if(R!==L)R[n]*=k}
+ await tick(T('Comprobando el resultado…'));
+ let m1=mstMeasure(L,R,sr,o.fast);
+ if(m1.TP>ceilDb+.02){const k=dbLin(ceilDb-m1.TP-.02);for(let n=0;n<L.length;n++){L[n]*=k;if(R!==L)R[n]*=k}m1=mstMeasure(L,R,sr,o.fast)}
+ if(m1.I>=tgt-.3)cap=null;else if(cap!=='boost')cap='gr';
+ Object.assign(rep,{I:m1.I,TP:m1.TP,SP:m1.SP,LRA:m1.LRA,S:m1.S,G:G0,gr:st.pk,grS:st.sus,cap,ms:Math.round(performance.now()-t0)});
+ const hop=Math.round(sr/100),nr=Math.ceil(L.length/hop),GR=new Float32Array(nr);for(let i=0;i<nr;i++){let mn=1;const e=Math.min(L.length,(i+1)*hop);for(let n=i*hop;n<e;n++)if(g[n]<mn)mn=g[n];GR[i]=-linDb(mn)}
+ rep.grc=GR;rep.grR=100;return rep}
+
+/* ══ v114 · master por plataforma y automático (pedido de Niko tras probar la v113)
+   - Eliges la plataforma y todo se ajusta solo: volumen (LUFS), techo (dBTP) y limitador. Sin controles manuales.
+   - Al cambiar de plataforma se recalcula al instante, también mientras suena (la mezcla queda en memoria).
+   - El limitador deja bajar los golpes cortos (púa, palmada) hasta 14 dB pero no aplasta las partes sostenidas
+     (máximo 3 dB promediados en 400 ms): así las tomas de cámara también llegan al volumen de la plataforma.
+   - La fila Master queda solo con el encendido (sin onda). Todo es del master: los canales no se tocan. */
+Object.assign(I18N_EN,{'Plataforma':'Platform','Objetivo':'Target','Logrado':'Achieved','techo':'ceiling',
+ 'Golpes':'Transients','Sostenido':'Sustained','Se ajusta solo según la plataforma: volumen, techo y limitador.':'Adjusts itself for the platform: loudness, ceiling and limiter.',
+ 'Llega al volumen de la plataforma con el pico real bajo el techo. La exportación aplica el master exacto.':'Reaches the platform loudness with the true peak under the ceiling. The export applies the exact master.',
+ 'Queda a':'It stays at','del objetivo: los picos de la mezcla no dejan subir más sin aplastar el sonido.':'from the target: the mix peaks do not allow more without squashing the sound.',
+ 'Calculando para':'Calculating for','Midiendo la mezcla…':'Measuring the mix…','Instagram Reels':'Instagram Reels',
+ 'TikTok, Instagram, Spotify y YouTube piden el mismo volumen (−14 LUFS); Apple Music pide −16.':'TikTok, Instagram, Spotify and YouTube ask for the same loudness (−14 LUFS); Apple Music asks for −16.',
+ 'Master: lleva la mezcla al volumen de la plataforma sin distorsión · clic para elegir la plataforma':'Master: brings the mix to the platform loudness without distortion · click to choose the platform'});
+
+/* 1 · plataformas (sin «Propio» ni «Fuerte») */
+Object.keys(MST_PRE).forEach(k=>delete MST_PRE[k]);Object.keys(MST_SHORT).forEach(k=>delete MST_SHORT[k]);
+Object.assign(MST_PRE,{tiktok:['TikTok',-14,-1],instagram:['Instagram Reels',-14,-1],youtube:['YouTube',-14,-1],spotify:['Spotify',-14,-1],apple:['Apple Music',-16,-1]});
+Object.assign(MST_SHORT,{tiktok:'TikTok',instagram:'Instagram',youtube:'YouTube',spotify:'Spotify',apple:'Apple Music'});
+function mstFix114(m){if(!MST_PRE[m.pre])m.pre='tiktok';const q=MST_PRE[m.pre];m.lufs=q[1];m.tp=q[2];m.rel='auto';m.la=1.5;return m}
+var _mstLoad114=mstLoad;mstLoad=function(o){return mstFix114(_mstLoad114.apply(this,arguments))};
+var _mstDef114=mstDef;mstDef=function(on){return mstFix114(_mstDef114(on))};
+mstName=function(){return T(MST_SHORT[MST.pre]||'TikTok')+' '+fmtDb(MST.lufs,0)};
+
+/* 2 · motor nuevo (p114_mst.js) para el análisis y la exportación */
+var _mstMaster113=mstMaster;
+mstMaster=async function(L,R,sr,o,prog){const r=await mstMaster114(L,R,sr,o,prog);if(r&&o)r.pre=o.pre;return r};
+
+/* 3 · la mezcla analizada queda en memoria: cambiar de plataforma solo repite el master (rápido, también sonando) */
+var MST_MIX=null,MST_ANN=false;
+var _mstMix114=mstMix;mstMix=async function(ra,rb,sr,prog){const full=ra===0&&Math.abs(rb-projDur())<1,sig=full?sigMst():null;
+ if(full&&MST_MIX&&MST_MIX.sig===sig&&MST_MIX.sr===sr)return{L:MST_MIX.L.slice(),R:MST_MIX.R.slice(),N:MST_MIX.N};
+ const X=await _mstMix114.apply(this,arguments);
+ if(full&&X.N<=sr*60*15){if(sig===sigMst())MST_MIX={sig,sr,L:X.L.slice(),R:X.R.slice(),N:X.N};}return X};
+function mstCached(){return !!(MST_MIX&&ac&&MST_MIX.sig===sigMst()&&MST_MIX.sr===ac.sampleRate)}
+mstSoon=function(ms){clearTimeout(MST_T);MST_T=setTimeout(()=>{
+  if((playing&&!mstCached())||hist&&hist.down){mstSoon(1500);return}
+  if(MST.on&&!exporting&&curProj&&projDur()<=15*60000&&(sigMst()!==MST_SIG||MST_A&&MST_A.pre!==MST.pre))mstAnalyze(false)},ms==null?1200:ms)};
+var _mstAnalyze114=mstAnalyze;mstAnalyze=function(manual){const p=_mstAnalyze114.apply(this,arguments);
+ return Promise.resolve(p).then(r=>{if(MST_A&&MST_A.pre!==MST.pre&&MST.on){MST_SIG='';mstSoon(50)}
+  else if(MST_ANN&&r&&!r.empty&&isFinite(r.I)){MST_ANN=false;status(T(MST_PRE[MST.pre][0])+' · '+T('Objetivo')+' '+fmtDb(MST.lufs,0)+' LUFS · '+T('Logrado')+' '+fmtDb(r.I)+' LUFS','ok')}
+  mstInsSync();return r})};
+mstPreSet=function(p){if(!MST_PRE[p])return;MST.pre=p;mstFix114(MST);MST_SIG='';MST_ANN=true;
+ if(MST_A&&!MST_A.empty)MST_A.stale=true;mstRoute();mstInsSync();mstRowDraw();RS.d=1;
+ if(MST.on){if(!MST_RUN)mstAnalyze(false);else mstSoon(60)}};
+
+/* 4 · fila Master: solo el encendido y la plataforma (sin onda) */
+mstRowBuild=function(){if($('#mstRow'))return;const tb=$('#tlBody');if(!tb)return;const r=document.createElement('div');r.id='mstRow';r.className='v114';
+ r.innerHTML='<div id="mstHd" role="button" tabindex="0"><b>Master</b><button type="button" id="mstOn" aria-pressed="false"></button><span id="mstPre"></span><span id="mstLu"></span><span class="mstMt" aria-hidden="true"><i id="mstML"></i><i id="mstMR"></i></span></div>';
+ tb.after(r);
+ $('#mstOn').onclick=e=>{e.stopPropagation();MST.on=!MST.on;if(MST.on)MST_SIG='';mstChanged();status(MST.on?T('Master encendido')+' · '+mstName()+' LUFS':T('Master apagado · el sonido queda como antes'),'ok')};
+ const open=()=>mstOpen();$('#mstHd').onclick=open;$('#mstHd').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+ $('#mstHd').title=T('Master: lleva la mezcla al volumen de la plataforma sin distorsión · clic para elegir la plataforma');
+ new ResizeObserver(()=>mstRowDraw()).observe(r)};
+mstRowDraw=function(){const r=$('#mstRow');if(!r)return;const lb=$('#tlLabels');$('#mstHd').style.width=(lb?lb.offsetWidth:176)+'px';
+ r.classList.toggle('off',!MST.on);const on=$('#mstOn');on.setAttribute('aria-pressed',MST.on?'true':'false');on.textContent=MST.on?'On':'Off';on.setAttribute('aria-label',T(MST.on?'Apagar el master':'Encender el master'));
+ $('#mstPre').textContent=mstName();const A=MST_A;$('#mstLu').textContent=MST.on&&A&&!A.stale&&isFinite(A.I)&&!playing?fmtDb(A.I)+' LUFS':'';
+ r.classList.toggle('busy',!!MST_RUN)};
+
+/* 5 · sección Master en Proyecto: plataforma, objetivo y logrado, medidores y A/B (sin ajustes manuales) */
+mstInsBuild=function(){if($('#mstIns'))return;const P=$('#insProj');if(!P)return;const s=document.createElement('section');s.id='mstIns';s.className='open v114';
+ s.innerHTML='<h4 class="ish mstH">Master <span id="mstInsV"></span></h4>'+
+ '<div class="row two"><span>'+T('Normalizar')+'</span><label class="chk"><input id="mstOnI" type="checkbox">'+T('al reproducir y exportar')+'</label></div>'+
+ '<div class="row mstPreR"><span>'+T('Plataforma')+'</span><div class="chips" id="mstPres" role="group" aria-label="'+T('Plataforma')+'">'+Object.keys(MST_PRE).map(k=>'<button type="button" class="chip" data-p="'+k+'" aria-pressed="false">'+T(MST_PRE[k][0])+'</button>').join('')+'</div></div>'+
+ '<div class="mstTgt" id="mstTgt"><div><small>'+T('Objetivo')+'</small><b id="mstTgO">—</b><s id="mstTgC"></s></div><div><small>'+T('Logrado')+'</small><b id="mstGot">—</b><s id="mstGotD"></s></div></div>'+
+ '<div class="mstMeters" id="mstMeters"><div><small>'+T('Integrado')+'</small><b id="mstMI">—</b><s id="mstMI0"></s></div><div><small>'+T('Pico real')+'</small><b id="mstMT">—</b><s id="mstMT0"></s></div><div><small>LRA</small><b id="mstMR2">—</b><s id="mstMR0"></s></div><div><small>'+T('Corto plazo')+'</small><b id="mstLive">—</b><s>'+T('en vivo')+'</s></div></div>'+
+ '<div class="row"><span>'+T('Golpes')+'</span><span class="mstGr" title="'+T('Reducción máxima del limitador en golpes cortos')+'"><i id="mstGrI"></i></span><output id="mstGrO">—</output></div>'+
+ '<div class="row"><span>'+T('Sostenido')+'</span><span class="mstGr" title="'+T('Reducción promediada en 400 ms (lo que se oiría como «aplastado»)')+'"><i id="mstGsI"></i></span><output id="mstGsO">—</output></div>'+
+ '<div class="btns"><button type="button" class="sec" id="mstAB" aria-pressed="false">'+T('Sin master (A/B)')+'</button></div>'+
+ '<p class="hint" id="mstNote"></p><p class="hint mstFine">'+T('TikTok, Instagram, Spotify y YouTube piden el mismo volumen (−14 LUFS); Apple Music pide −16.')+'</p>';
+ P.prepend(s);
+ $('#mstOnI').onchange=()=>{MST.on=$('#mstOnI').checked;if(MST.on)MST_SIG='';mstChanged()};
+ $('#mstPres').onclick=e=>{const b=e.target.closest('.chip');if(b)mstPreSet(b.dataset.p)};
+ $('#mstAB').onclick=()=>{MST_AB=!MST_AB;mstRoute();mstInsSync();status(MST_AB?T('Sin master, al mismo volumen percibido para comparar'):T('Con master'),'ok')};
+ $('#mstAB').title=T('Escucha la mezcla sin limitador al mismo volumen percibido, para no confundir «más fuerte» con «mejor»')};
+mstInsSync=function(){mstInsBuild();const s=$('#mstIns');if(!s)return;const A0=MST_A&&!MST_A.empty?MST_A:null,A=A0&&!A0.stale?A0:null;
+ $('#mstOnI').checked=MST.on;s.classList.toggle('off',!MST.on);$('#mstInsV').textContent=MST.on?mstName()+' LUFS':T('apagado');
+ s.querySelectorAll('#mstPres .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===MST.pre?'true':'false'));
+ $('#mstTgO').textContent=fmtDb(MST.lufs,0)+' LUFS';$('#mstTgC').textContent=T('techo')+' '+fmtDb(MST.tp)+' dBTP';
+ const busy=MST.on&&(!!MST_RUN||A0&&A0.stale);
+ $('#mstGot').textContent=busy?'…':A&&MST.on?fmtDb(A.I)+' LUFS':'—';
+ const dv=A&&MST.on?A.I-MST.lufs:NaN;$('#mstGotD').textContent=busy?T('Calculando para')+' '+T(MST_PRE[MST.pre][0]):isFinite(dv)?(Math.abs(dv)<=.3?'✓ '+T('en el objetivo'):fmtSg(dv)+' dB'):'';
+ $('#mstTgt').classList.toggle('ok',isFinite(dv)&&Math.abs(dv)<=.3);$('#mstTgt').classList.toggle('short',isFinite(dv)&&dv<-.3);
+ $('#mstMI').textContent=A?fmtDb(A.I):'—';$('#mstMI0').textContent=A?T('antes')+' '+fmtDb(A.I0):'';$('#mstMT').textContent=A?fmtDb(A.TP):'—';$('#mstMT0').textContent=A?T('antes')+' '+fmtDb(A.TP0):'';
+ $('#mstMR2').textContent=A?fmtDb(A.LRA).replace('−',''):'—';$('#mstMR0').textContent=A?T('antes')+' '+fmtDb(A.LRA0).replace('−',''):'';
+ const gr=A&&isFinite(A.gr)?A.gr:0,gs=A&&isFinite(A.grS)?A.grS:0;
+ $('#mstGrI').style.width=clamp(gr/MST_GR_PK*100,0,100)+'%';$('#mstGrO').textContent=A?fmtDb(-gr)+' dB':'—';
+ $('#mstGsI').style.width=clamp(gs/MST_GR_SUS*100,0,100)+'%';$('#mstGsO').textContent=A?fmtDb(-gs)+' dB':'—';
+ $('#mstAB').setAttribute('aria-pressed',MST_AB?'true':'false');$('#mstAB').disabled=!MST.on;
+ const n=$('#mstNote');n.textContent=!MST.on?T('Apagado: el sonido queda como antes. Enciéndelo para llevar la mezcla al volumen correcto sin distorsión.'):
+  MST_A&&MST_A.empty?T('No hay audio en el proyecto.'):busy||!A?T('Se ajusta solo según la plataforma: volumen, techo y limitador.'):
+  A.cap==='boost'?T('La mezcla es muy baja: se subió +12 dB como máximo. Graba más fuerte o sube los canales.'):
+  isFinite(dv)&&dv<-.3?T('Queda a')+' '+fmtDb(dv).replace('−','')+' dB '+T('del objetivo: los picos de la mezcla no dejan subir más sin aplastar el sonido.'):
+  T('Llega al volumen de la plataforma con el pico real bajo el techo. La exportación aplica el master exacto.');
+ mstRowDraw()};
+/* el aviso de «quedó corto» de la exportación usa el mismo criterio */
+var _mstAfter114=mstAfter;mstAfter=function(b){if(MST_X&&MST_X.cap==='gr'&&isFinite(MST_X.I)&&MST_X.I>=MST_X.tgt-.3)MST_X.cap=null;return _mstAfter114.apply(this,arguments)};
+/* proyectos que tenían «Propio» o «Fuerte»: pasan a TikTok al abrirse; el estado actual también */
+try{mstFix114(MST)}catch(e){}
+/* la v113 ya armó la fila y la sección al cargar: se rehacen con la versión nueva */
+try{['#mstIns','#mstRow'].forEach(q=>{const e=$(q);if(e)e.remove()});mstRowBuild();mstRowDraw();mstInsSync()}catch(e){console.warn('v114 master',e)}
 
 i18nBoot();
 </script></body></html>
