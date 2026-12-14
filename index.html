@@ -1417,6 +1417,43 @@ html.camOnly #cmGal{font-size:17px;padding:14px 24px;min-height:52px;background:
 /* título de bienvenida liviano (la fuente incrustada más delgada es la 400) */
 #acGate h2{font-weight:400;letter-spacing:-.01em}
 
+/* ── v115 · diseño minimalista de la ventana de entrar ── */
+#acGate{background:radial-gradient(ellipse 60% 40% at 50% 0%,#2a2109 0%,transparent 70%),var(--bg0)}
+#acGate .box{max-width:348px;background:transparent;border:0;box-shadow:none;padding:8px 4px;text-align:center}
+#acGate .acBrand{display:inline-flex;align-items:center;gap:8px;margin:0 0 26px}
+#acGate .acMk{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--ac);color:#141310;font-weight:700;font-size:15px}
+#acGate .acBn{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--tx)}
+#acGate h2{font-size:22px;font-weight:400;line-height:1.2;letter-spacing:-.015em;margin:0 0 4px}
+#acGate p#acSub{display:block;font-size:14px;color:var(--mu);margin:0 0 24px}
+#acGate .acG{height:44px;border-radius:10px;font-weight:500;font-size:14.5px}
+#acGate .or{margin:18px 0;font-size:12.5px;color:var(--mu2,var(--mu))}
+#acGate .or::before,#acGate .or::after{background:var(--bd2,var(--bd))}
+#acGate form{text-align:left}
+#acGate form label:not(.ck){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#acGate input[type=email],#acGate input[type=password],#acGate input[type=text]{height:44px;border-radius:10px;background:transparent;border:1px solid var(--bd3,var(--bd));margin:0 0 10px;padding:0 14px;transition:border-color .15s}
+#acGate input[type=email]:focus,#acGate input[type=password]:focus,#acGate input[type=text]:focus{outline:none;border-color:var(--ac)}
+#acGate input::placeholder{color:var(--mu2,var(--mu))}
+#acGate .ck{font-size:13px;line-height:1.45;margin:4px 0 0;color:var(--mu)}
+#acGate .ck a{color:var(--tx);text-decoration:underline;text-decoration-color:var(--bd3,var(--bd));text-underline-offset:2px}
+#acGate .acGo{height:44px;border-radius:10px;margin-top:18px;font-weight:600}
+#acGate .links{justify-content:center;gap:18px;margin-top:16px}
+#acGate .links button{color:var(--mu);font-size:13.5px;padding:6px 2px}
+#acGate .links button:hover{color:var(--tx)}
+#acMsg{font-size:13.5px;text-align:center}
+@media (max-height:620px){#acGate .acBrand{margin-bottom:14px}#acGate p#acSub{margin-bottom:14px}#acGate .or{margin:12px 0}#acGate .acGo{margin-top:12px}#acGate .links{margin-top:8px}}
+@media (max-height:600px){#acGate p#acSub{display:none}#acGate h2{margin-bottom:14px}#acGate input[type=email],#acGate input[type=password],#acGate input[type=text]{height:40px;margin-bottom:8px}}
+/* pulido (revisión de diseño): áreas táctiles de 44px, separador legible, error junto a la acción */
+#acGate .ck{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 0;margin:0;cursor:pointer}
+#acGate .ck input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--ac)}
+#acGate .or{font-size:13px}
+#acGate .links{gap:8px}
+#acGate .links button{min-height:44px;padding:0 10px}
+#acMsg{text-align:left;line-height:1.4}#acMsg:not(:empty){margin:6px 0 0}
+#acGate .acGo{margin-top:14px}
+#acGate .acG:focus-visible,#acGate .acGo:focus-visible,#acGate .links button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+@media (max-height:600px){#acGate .ck{min-height:40px;padding:6px 0}#acGate .links button{min-height:40px}}
+#acGate .box:focus{outline:none}
+
 </style></head><body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
@@ -14264,7 +14301,7 @@ function acErr(e){const c=(e&&e.code)||'';return({
  }[c])||acL('No se pudo completar. Inténtalo otra vez.','Could not complete it. Try again.')+(c?' ('+c.replace('auth/','')+')':'')}
 const AC_GICO='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 function acGateBuild(){if($('#acGate'))return;const g=document.createElement('div');g.id='acGate';g.hidden=true;g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');g.setAttribute('aria-labelledby','acH');g.setAttribute('translate','no');
- g.innerHTML='<div class="box"><div class="brand brandH"><span class="mark">C</span><span class="bw"><span class="bfam">Música para Todos</span><span class="bname">Creator</span></span></div>'+
+ g.innerHTML='<div class="box"><div class="acBrand"><span class="acMk">C</span><span class="acBn">Creator</span></div>'+
  '<h2 id="acH"></h2><p id="acSub"></p>'+
  '<button type="button" class="acG" id="acGoogle">'+AC_GICO+'<span></span></button>'+
  '<div class="or"><span id="acOr"></span></div>'+
@@ -14272,9 +14309,9 @@ function acGateBuild(){if($('#acGate'))return;const g=document.createElement('di
  '<label for="acEmail"></label><input type="email" id="acEmail" autocomplete="email" inputmode="email">'+
  '<label for="acPass"></label><input type="password" id="acPass" autocomplete="current-password">'+
  '<label class="ck" id="acCkW"><input type="checkbox" id="acCk"><span id="acCkT"></span></label>'+
+ '<div id="acMsg" role="status" aria-live="polite"></div>'+
  '<button type="submit" class="acGo" id="acGo"></button></form>'+
- '<div class="links"><button type="button" id="acSwap"></button><button type="button" id="acForgot"></button></div>'+
- '<div id="acMsg" role="status" aria-live="polite"></div></div>';
+ '<div class="links"><button type="button" id="acSwap"></button><button type="button" id="acForgot"></button></div></div>';
  document.body.appendChild(g);
  $('#acGoogle').onclick=acGoogle;$('#acForm').onsubmit=e=>{e.preventDefault();acEmailGo()};
  $('#acSwap').onclick=()=>{AC.mode=AC.mode==='in'?'up':'in';acGateText();acMsg('')};
@@ -14284,18 +14321,19 @@ function acCkHtml(){const a=(h,t)=>'<a href="'+h+'" target="_blank" rel="noopene
  return acL('Acepto la '+a(ACCT_PRIV,'Política de tratamiento de datos')+' y los '+a(ACCT_TERMS,'Términos de uso')+', y autorizo el uso de mi nombre y correo para mi cuenta.','I accept the '+a(ACCT_PRIV,'Data Policy')+' and the '+a(ACCT_TERMS,'Terms of use')+', and authorize the use of my name and email for my account.')}
 function acGateText(){const up=AC.mode==='up';
  $('#acH').textContent=up?acL('Crea tu cuenta','Create your account'):acL('Bienvenido(a)','Welcome');
- $('#acSub').textContent=acL('Solo necesitas internet la primera vez. Después Creator abre aunque no tengas conexión.','You only need internet the first time. After that Creator opens even offline.');
+ $('#acSub').textContent=up?acL('Solo necesitas internet esta vez.','You only need internet this time.'):acL('Entra para crear tus videos.','Sign in to make your videos.');
  $('#acGoogle span').textContent=acL('Continuar con Google','Continue with Google');
  $('#acOr').textContent=acL('o con tu correo','or with your email');
  $('#acNameW').hidden=!up;$('[for=acName]').textContent=acL('Nombre','Name');
  $('[for=acEmail]').textContent=acL('Correo','Email');$('[for=acPass]').textContent=acL('Contraseña','Password');
+ $('#acName').placeholder=acL('Nombre','Name');$('#acEmail').placeholder=acL('Correo','Email');$('#acPass').placeholder=acL('Contraseña','Password');
  $('#acPass').autocomplete=up?'new-password':'current-password';
  $('#acCkT').innerHTML=acCkHtml();
  $('#acGo').textContent=up?acL('Crear cuenta','Create account'):acL('Entrar','Sign in');
  $('#acSwap').textContent=up?acL('Ya tengo cuenta','I have an account'):acL('Crear una cuenta','Create an account');
  $('#acForgot').textContent=acL('¿Olvidaste tu contraseña?','Forgot your password?');$('#acForgot').hidden=up}
 function acMsg(m,c){const e=$('#acMsg');if(!e)return;e.textContent=m||'';e.className=c||''}
-function acGateShow(m,c){acGateBuild();acGateText();$('#acGate').hidden=false;acMsg(m||'',c);setTimeout(()=>{try{$('#acGoogle').focus()}catch(e){}},30)}
+function acGateShow(m,c){acGateBuild();acGateText();$('#acGate').hidden=false;acMsg(m||'',c);setTimeout(()=>{try{const b=$('#acGate .box');b.tabIndex=-1;b.focus({preventScroll:true})}catch(e){}},30)}
 function acGateHide(){const g=$('#acGate');if(g)g.hidden=true}
 function acBusy(b){AC.busy=b;['#acGoogle','#acGo','#acSwap','#acForgot'].forEach(q=>{const e=$(q);if(e)e.disabled=b})}
 function acNeedConsent(){if($('#acCk').checked)return true;acMsg(acL('Para continuar, marca la casilla de la Política de datos y los Términos.','To continue, tick the Data Policy and Terms box.'),'err');$('#acCk').focus();return false}
