@@ -1391,6 +1391,28 @@ html.camOnly #cmGal{font-size:17px;padding:14px 24px;min-height:52px;background:
 #acMenu .who b{display:block}#acMenu .who small{color:var(--mu)}
 #acMenu .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px}
 #acMenu .danger{color:var(--err,#ff8a6b)}
+/* botón de Google en blanco, como pide la guía de marca de Google */
+#acGate .acG{background:#fff;color:#1f1f1f;border:1px solid #747775;box-shadow:none}
+#acGate .acG:hover{background:#f2f2f2}
+#acGate .acG:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#acGate .acG:disabled{opacity:.6}
+/* la ventana de entrar cabe siempre dentro de la pantalla (marca compacta, se centra sin cortarse) */
+#acGate{display:flex;place-items:initial;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+#acGate .box{margin:auto;padding:20px 20px 16px}
+#acGate .brandH{display:flex;flex-direction:row;align-items:center;gap:10px;margin:0 0 14px}
+#acGate .brandH .mark{width:40px;height:40px;font-size:22px;border-radius:11px;box-shadow:none}
+#acGate .brandH .bfam{font-size:10.5px;margin-bottom:2px}
+#acGate .brandH .bname{font-size:26px;letter-spacing:-.02em}
+#acGate h2{font-size:21px}
+#acGate p{font-size:14px;margin-bottom:12px}
+#acGate .or{margin:10px 0}
+#acGate label{margin:6px 0 3px}
+#acGate .ck{margin-top:10px}
+#acGate .acGo{margin-top:12px}
+#acGate .links{margin-top:6px}
+#acMsg{min-height:0}#acMsg:not(:empty){margin-top:8px}
+@media (max-height:620px){#acGate p#acSub{display:none}#acGate .brandH{margin-bottom:8px}#acGate h2{margin-bottom:10px}}
+@media (max-height:600px){#acGate .box{padding:14px 16px 10px}#acGate .acG,#acGate .acGo{height:40px}#acGate input[type=email],#acGate input[type=password],#acGate input[type=text]{height:38px}#acGate .or{margin:8px 0}#acGate label{margin:4px 0 2px}#acGate .ck{font-size:13px;margin-top:8px}#acGate .brandH .mark{width:34px;height:34px;font-size:19px}#acGate .brandH .bname{font-size:22px}}
 
 </style></head><body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><defs>
@@ -14295,9 +14317,9 @@ async function acEmailGo(){if(AC.busy)return;const em=$('#acEmail').value.trim()
 async function acForgot(){const em=$('#acEmail').value.trim();if(!em){acMsg(acL('Escribe tu correo arriba y vuelve a pulsar «¿Olvidaste tu contraseña?».','Type your email above and press «Forgot your password?» again.'),'err');$('#acEmail').focus();return}
  acBusy(true);try{const a=await acReady();await window.MPTFB.sendPasswordResetEmail(a,em);acMsg(acL('Te enviamos un correo para crear una contraseña nueva. Revisa también la carpeta de spam.','We sent you an email to set a new password. Check your spam folder too.'),'ok')}
  catch(e){acMsg(acErr(e),'err')}finally{acBusy(false)}}
-function acSignedIn(u){if(!u)return;AC.user=u;acCacheSet(u);acGateHide();acBtns();try{status(acL('Sesión iniciada','Signed in')+(u.email?' · '+u.email:''))}catch(e){}}
+function acSignedIn(u){if(!u)return;AC.user=u;acCacheSet(u);acGateHide();acBtns();acPendRun();try{status(acL('Sesión iniciada','Signed in')+(u.email?' · '+u.email:''))}catch(e){}}
 function acOnUser(u){AC.ready=true;
- if(u){AC.user=u;acCacheSet(u);acGateHide();acBtns();return}
+ if(u){AC.user=u;acCacheSet(u);const w=acGateOn();acGateHide();acBtns();if(w)acPendRun();return}
  AC.user=null;
  /* sin usuario: si hay red, la sesión se cerró o venció → pedir entrar. Sin red se respeta la copia guardada. */
  if(navigator.onLine===false&&AC.cache){acBtns();return}
@@ -14352,6 +14374,13 @@ function acStart(){AC.on=acWanted();if(!AC.on)return;
  addEventListener('offline',acBtns);
  /* al cambiar de idioma se rehacen los textos de la cuenta */
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.langSw button'))setTimeout(()=>{acBtns();if($('#acGate')&&!$('#acGate').hidden)acGateText()},0)},true)}
+/* el aviso «Graba con tu celular» (v110) y el tutorial (v106) esperan a que la persona entre */
+const acGateOn=()=>{const g=$('#acGate');return AC.on&&!!g&&!g.hidden};
+AC.pend={};
+if(typeof pqOpen==='function'){var _pqOpen115=pqOpen;pqOpen=function(){if(acGateOn()){AC.pend.pq=true;return}return _pqOpen115.apply(this,arguments)};window.pqOpen=pqOpen}
+if(typeof tourOpen==='function'){var _tourOpen115=tourOpen;tourOpen=function(){if(acGateOn()){AC.pend.tour=[...arguments];return}return _tourOpen115.apply(this,arguments)};window.tourOpen=tourOpen}
+function acPendRun(){const P=AC.pend;AC.pend={};
+ setTimeout(()=>{try{if(P.pq)pqOpen();else if(P.tour)tourOpen.apply(null,P.tour)}catch(e){console.warn('cuenta: aviso',e)}},350)}
 try{acStart()}catch(e){console.warn('cuenta',e)}
 
 i18nBoot();
