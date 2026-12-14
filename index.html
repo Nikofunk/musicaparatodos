@@ -1414,6 +1414,9 @@ html.camOnly #cmGal{font-size:17px;padding:14px 24px;min-height:52px;background:
 @media (max-height:620px){#acGate p#acSub{display:none}#acGate .brandH{margin-bottom:8px}#acGate h2{margin-bottom:10px}}
 @media (max-height:600px){#acGate .box{padding:14px 16px 10px}#acGate .acG,#acGate .acGo{height:40px}#acGate input[type=email],#acGate input[type=password],#acGate input[type=text]{height:38px}#acGate .or{margin:8px 0}#acGate label{margin:4px 0 2px}#acGate .ck{font-size:13px;margin-top:8px}#acGate .brandH .mark{width:34px;height:34px;font-size:19px}#acGate .brandH .bname{font-size:22px}}
 
+/* título de bienvenida liviano (la fuente incrustada más delgada es la 400) */
+#acGate h2{font-weight:400;letter-spacing:-.01em}
+
 </style></head><body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
@@ -14280,7 +14283,7 @@ function acGateBuild(){if($('#acGate'))return;const g=document.createElement('di
 function acCkHtml(){const a=(h,t)=>'<a href="'+h+'" target="_blank" rel="noopener">'+t+'</a>';
  return acL('Acepto la '+a(ACCT_PRIV,'Política de tratamiento de datos')+' y los '+a(ACCT_TERMS,'Términos de uso')+', y autorizo el uso de mi nombre y correo para mi cuenta.','I accept the '+a(ACCT_PRIV,'Data Policy')+' and the '+a(ACCT_TERMS,'Terms of use')+', and authorize the use of my name and email for my account.')}
 function acGateText(){const up=AC.mode==='up';
- $('#acH').textContent=up?acL('Crea tu cuenta','Create your account'):acL('Entra para usar Creator','Sign in to use Creator');
+ $('#acH').textContent=up?acL('Crea tu cuenta','Create your account'):acL('Bienvenido(a)','Welcome');
  $('#acSub').textContent=acL('Solo necesitas internet la primera vez. Después Creator abre aunque no tengas conexión.','You only need internet the first time. After that Creator opens even offline.');
  $('#acGoogle span').textContent=acL('Continuar con Google','Continue with Google');
  $('#acOr').textContent=acL('o con tu correo','or with your email');
