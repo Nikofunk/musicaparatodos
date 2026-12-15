@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creator · Música para Todos · v115</title><meta name="claude:search" content="Editor de video vertical 9:16 y horizontal 16:9 para músicos: tablaturas Guitar Pro, partituras, acordes y videos sincronizados en una línea de tiempo con canales de video y audio. Se importan tomas, se graban con la cámara y se alinean por su sonido. Parecido a CapCut o Premiere Rush para guitarristas.">
+<title>Creator · Música para Todos · v117</title><meta name="claude:search" content="Editor de video vertical 9:16 y horizontal 16:9 para músicos: tablaturas Guitar Pro, partituras, acordes y videos sincronizados en una línea de tiempo con canales de video y audio. Se importan tomas, se graban con la cámara y se alinean por su sonido. Parecido a CapCut o Premiere Rush para guitarristas.">
 <style>
 :root{--ac:#08b9e5;--bg:#0a0b0e;--p1:#111318;--p2:#171a20;--bd:#252a32;--tx:#e8edf0;--mu:#8793a0}
 *{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
@@ -1454,6 +1454,110 @@ html.camOnly #cmGal{font-size:17px;padding:14px 24px;min-height:52px;background:
 @media (max-height:600px){#acGate .ck{min-height:40px;padding:6px 0}#acGate .links button{min-height:40px}}
 #acGate .box:focus{outline:none}
 
+/* v116 · máscara de video */
+.vmkTy .vmkT[aria-pressed=true]{outline:2px solid var(--ac);outline-offset:-2px}
+.vmkCk{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13.5px;cursor:pointer}
+.vmkCk input{width:16px;height:16px}
+/* revisión de diseño: inicio de Creator y aviso «Graba con tu celular» */
+@media (max-width:560px){#home{padding-top:max(64px,calc(env(safe-area-inset-top) + 56px))}}
+#pqDlg .pqBx:focus{outline:none}
+#pqDlg h2{font-weight:400;letter-spacing:-.015em;text-wrap:balance}
+@media (min-width:721px){#pqDlg h2{font-size:26px}}
+#pqDlg .pqActs .pqNo{min-height:44px;padding:0 2px}
+#pqDlg .pqNo input{width:16px;height:16px}
+#pqDlg .pqActs button{height:44px;line-height:44px}
+
+/* v117 · editor en el celular (pantallas de hasta 600 px). El computador y la tablet no cambian. */
+#phMore,#phNewLane,#mbMore,#phMenu{display:none}
+@media (max-width:600px){
+ /* cabecera: nombre completo, formato solo con ícono, 44 px */
+ html body #app #top{gap:4px;padding:3px 6px;min-height:50px;flex-wrap:nowrap}
+ html body #app #top .brand,html body #app #top>.sp{display:none!important}
+ html body #app #top button{min-height:44px;min-width:44px}
+ html body #app #projName{flex:1 1 auto;min-width:0!important;width:0;height:44px;text-overflow:ellipsis;padding:6px 6px}
+ html body #app #fmtBtn{padding:0 10px;justify-content:center}html body #app #fmtBtn .t{display:none}
+ html body #app #exportBtn.cta{padding:0 14px;min-height:44px}
+ /* un solo reproductor: el de la línea de tiempo se oculta (mismas funciones en el de abajo del lienzo) */
+ html body #app #tlBar .tlTp,html body #app #tlBar .tlTp+.tlSep{display:none!important}
+ html body #app #transport{flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:4px 6px;min-height:0}
+ html body #app #transport .tpL{display:none}
+ html body #app #transport .tpC{display:flex;align-items:center;gap:4px;flex:none}
+ html body #app #transport .tbGrp{display:flex;gap:4px;border:0;padding:0;margin:0;flex:none}
+ html body #app #transport button{min-height:44px;min-width:44px;margin:0;padding-left:8px;padding-right:8px}
+ html body #app #transport .tbGrp .lbl{display:none}
+ html body #app #transport .tbGrp button{background:none;border-color:transparent;padding:0;justify-content:center}
+ html body #app #transport{flex-wrap:wrap;gap:2px}
+ html body #app #transport .tpC{gap:2px}
+ html body #app #transport #play{width:48px;height:48px;min-width:48px}
+ html body #app #transport #recBtn{padding:0 10px;flex:none;gap:6px;margin-left:4px}
+ html body #app:not(.phx) #zoomBox{display:none!important}
+ html body #app.phx #tlBar>#zoomBox{display:flex;gap:4px;flex:none}
+ html body #app.phx #tlBar>#zoomBox button{min-height:44px;min-width:44px}
+ /* barra de la línea de tiempo en una fila; lo demás en «Más» */
+ html body #app #tlBar.tlWrap{flex-wrap:wrap;justify-content:flex-start;gap:4px!important;padding:4px 6px;overflow:visible}
+ html body #app #tlBar>*{order:2}
+ html body #app #tlBar>#bLane{order:0}html body #app #tlBar>#bSplit{order:0}html body #app #tlBar>#bDel{order:0}html body #app #tlBar>#bASync{order:0}
+ html body #app #tlBar>#phMore{order:1;display:inline-flex;margin-left:auto}
+ html body #app:not(.phx) #tlBar>:not(#bLane):not(#bSplit):not(#bDel):not(#bASync):not(#phMore){display:none!important}
+ html body #app.phx #tlBar>.tlSep{display:none!important}
+ html body #app.phx #tlBar.tlWrap{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+ html body #app.phx #tlBar>#phMore{margin-left:0}
+ html body #app.phx #tlBar>*{flex:none}
+ html body #app.phx #tlMini{display:none}
+ html body #app.phx #tlNav{height:auto;padding:0 6px;display:flex;flex-wrap:nowrap;align-items:center;gap:6px}
+ html body #app.phx #tlNav .tfG{flex-wrap:nowrap;gap:2px;min-width:0}
+ html body #app.phx #tlNav .tfG:first-of-type{flex:1 1 auto}
+ html body #app.phx #tlNav .tfG:first-of-type>svg{display:none}
+ html body #app.phx #tlNav #tlZoom{flex:1 1 auto;width:auto;min-width:50px;height:44px}
+ html body #app.phx #tlNav #tlH{width:56px;height:44px}
+ html body #app.phx #tlNav .tfSep{display:none}
+ html body #app.phx #timeline{height:calc(var(--th,200px) + 96px)!important}
+ html body #app.phx #mstRow{height:44px}html body #app.phx #mstHd{height:44px}
+ html body #app.phx #tlBar>#phNewLane{display:inline-flex}
+ html body #app.phx #tlBar>#tlInfo{padding:0 8px}
+ html body #app #tlBar button{min-height:44px;min-width:44px}
+ html body #app #tlBar .tlIO{display:inline-flex;gap:4px}
+ html body #app #phMore[aria-expanded=true]{color:var(--ac);border-color:color-mix(in srgb,var(--ac) 55%,transparent)}
+ html body #app #bNewLane{display:none!important}
+ /* Master y minibarra plegados hasta abrir «Más» */
+ html body #app:not(.phx) #mstRow,html body #app:not(.phx) #tlNav{display:none!important}
+ html body #app.phx #tlNav button{min-height:44px;min-width:44px}
+ html body #app.phx #mstOn{min-height:44px;min-width:44px}
+ /* accesos rápidos: un botón «+ Agregar» que abre la lista */
+ html body #app #qaDock{left:8px;top:8px}
+ html body #app #qaDock.off{width:auto!important}
+ html body #app #qaDock.off{padding:0;border-radius:50%}
+ html body #app #qaDock.off #qaTog{flex-direction:row!important;min-height:44px;min-width:44px;width:44px;height:44px;padding:0;justify-content:center;border-radius:50%}
+ html body #app #qaDock.off #qaTog span{display:none}
+ html body #app #qaDock.off #qaTog .i{width:22px;height:22px}
+ html body #app #qaDock:not(.off){width:58px;max-height:calc(100% - 16px);overflow-y:auto}
+ html body #app #qaDock .qaD,html body #app #qaDock.fitH .qaD,html body #app #qaDock:not(.off) #qaTog{min-height:44px!important;height:auto!important;min-width:44px}
+ /* barra de abajo: 5 pestañas y «Más» */
+ html body #app #rail{overflow:visible!important;display:flex}
+ html body #app #libTabs{flex:4 1 0!important;display:flex;min-width:0}
+ html body #app #rail .rb{flex:1 1 0!important;width:auto!important;min-width:0!important;min-height:48px}
+ html body #app #rail #tabScore,html body #app #rail #tabAudio,html body #app #rail #tabTpl,html body #app #rail #tabProj,html body #app #rail #tabSkins,html body #app #rail #tourBtn{display:none!important}
+ html body #app #rail #mbIns,html body #app #rail #mbMore{flex:1 1 0!important;display:flex}
+ html body #app #rail #mbMore.sel,html body #app #rail #mbMore[aria-expanded=true]{color:var(--ac)}
+ #phMenu:not([hidden]){display:flex;flex-direction:column;position:fixed;right:6px;bottom:70px;z-index:60;min-width:210px;padding:6px;gap:2px;border-radius:14px;background:var(--p2);border:1px solid var(--bd3,var(--bd));box-shadow:0 12px 40px #000c}
+ #phMenu button{display:flex;align-items:center;justify-content:flex-start!important;width:100%;gap:12px;min-height:48px;padding:0 14px;border:0;border-radius:10px;background:none;color:var(--tx);font:500 15px/1.2 var(--sans);text-align:left}
+ #phMenu button .i{width:20px;height:20px;color:var(--mu)}
+ #phMenu button[aria-current=true]{color:var(--ac)}#phMenu button[aria-current=true] .i{color:var(--ac)}
+ #phMenu button:active,#phMenu button:focus-visible{background:var(--p3)}
+ /* hojas y ventanas */
+ html body #app .sheetHead button{min-height:44px}
+ html body #useDlg .acts{display:flex;margin-top:16px;justify-content:flex-end}
+ html body #useDlg button{min-height:44px}
+ html body #useDlg .box:focus{outline:none}
+ html body #tourBox button{min-height:44px}
+ /* master apagado legible */
+ html body #mstIns.off .mstMeters,html body #mstIns.off .mstTgt,html body #mstIns.off .mstGr{opacity:.85}
+}
+@media (max-width:380px){
+ html body #app #transport #recBtn span{display:none}html body #app #transport #recBtn{padding:0 10px}
+ html body #app #tlBar>#bASync span,html body #app #tlBar>#phMore span{display:none}
+}
+
 </style></head><body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
@@ -1498,7 +1602,7 @@ html.camOnly #cmGal{font-size:17px;padding:14px 24px;min-height:52px;background:
 <symbol id="i-tpl" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 12v9"/></symbol>
 <symbol id="i-media" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol>
 <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 9h10M7 12h10M7 15h10"/></symbol><symbol id="i-frz" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/><path d="M9.3 4.3 12 7l2.7-2.7M9.3 19.7 12 17l2.7 2.7M4.2 11.1l3.6 1-1 3.6M19.8 12.9l-3.6-1 1-3.6M6.8 4.7l1 3.6-3.6 1M17.2 19.3l-1-3.6 3.6-1"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol>
-<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.5-5.5L5 20"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h7"/></symbol><symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 3h12v11l-6 6-6-6z"/><path d="M12 8v5" opacity=".55"/></symbol><symbol id="i-markx" viewBox="0 0 24 24"><path d="M5 3h10v9l-5 5-5-5z"/><path d="M15.5 14.5l5 5M20.5 14.5l-5 5"/></symbol><symbol id="i-in" viewBox="0 0 24 24"><path d="M5 4v16M5 4h4M5 20h4"/><path d="M10 12h10M16 8l4 4-4 4"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M19 4v16M19 4h-4M19 20h-4"/><path d="M4 12h10M10 8l4 4-4 4"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1.6"/><path d="M2.5 19h19"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><path d="M12 16.8v.2"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></symbol><symbol id="i-stretch" viewBox="0 0 24 24"><path d="M4 12h16M7 8l-4 4 4 4M17 8l4 4-4 4"/><path d="M10 6v12M14 6v12" opacity=".55"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.1-.9-1.4-.9-2.4 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.5-4-8.2-9-8.2z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="7.8" r="1.2"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol></defs></svg>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5.5-5.5L5 20"/></symbol><symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h7"/></symbol><symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 3h12v11l-6 6-6-6z"/><path d="M12 8v5" opacity=".55"/></symbol><symbol id="i-markx" viewBox="0 0 24 24"><path d="M5 3h10v9l-5 5-5-5z"/><path d="M15.5 14.5l5 5M20.5 14.5l-5 5"/></symbol><symbol id="i-in" viewBox="0 0 24 24"><path d="M5 4v16M5 4h4M5 20h4"/><path d="M10 12h10M16 8l4 4-4 4"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M19 4v16M19 4h-4M19 20h-4"/><path d="M4 12h10M10 8l4 4-4 4"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1.6"/><path d="M2.5 19h19"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><path d="M12 16.8v.2"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></symbol><symbol id="i-stretch" viewBox="0 0 24 24"><path d="M4 12h16M7 8l-4 4 4 4M17 8l4 4-4 4"/><path d="M10 6v12M14 6v12" opacity=".55"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.1-.9-1.4-.9-2.4 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.5-4-8.2-9-8.2z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="7.8" r="1.2"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol></defs></svg>
 <section id="home"><div class="langSw" role="group" aria-label="Idioma · Language" translate="no"><button type="button" class="sec" data-l="es" aria-pressed="true">Español</button><button type="button" class="sec" data-l="en" aria-pressed="false">English</button></div><div class="hwrap"><div class="hero"><div class="brand brandH" translate="no"><span class="mark">C</span><span class="bw"><span class="bfam">Música para Todos</span><span class="bname">Creator</span></span></div>
 <h1>Tu música.<br><span>Tu espacio.</span></h1><p>Un estudio para crear videos verticales (9:16) u horizontales (16:9) para músicos: tablaturas, partituras, acordes e imágenes, sincronizados al milisegundo con tu video.</p><small>Para guitarristas, pianistas, bajistas, cantantes y todo músico que crea contenido.</small></div>
 <div id="projArea"><div class="phead"><h2>Mis proyectos</h2><div class="pacts"><button class="sec" id="impProj" title="Abrir un archivo .riff exportado desde Creator"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg>Importar proyecto</button><input type="file" id="projPicker" accept=".riff" hidden aria-label="Archivo de proyecto .riff"><button id="newProj"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Nuevo proyecto</button></div></div><div id="projGrid" role="list" aria-label="Proyectos guardados"></div><p class="hint" id="projNote"></p></div></div></section>
@@ -6547,7 +6651,7 @@ function loadRec(rec){
 }
 const RIFF_MAGIC='RIFFPROJ',RIFF_VER=1,fmtMB=n=>(n/1048576).toFixed(n<10485760?1:0)+' MB';
 function packProject(rec){
- const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Creator v115',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
+ const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Creator v117',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
   data:{clips:d.clips,ch:d.ch,nid:d.nid,tpl:d.tpl||null,fmt:d.fmt||'v',lv:d.lv||[],xl:d.xl||[],lm:d.lm||[],ls:d.ls||[],io:d.io||null,lo:d.lo||null,look:d.look||null,sk:d.sk||[],lvol:d.lvol||null,vs:d.vs||[],mst:d.mst||null,tabs:[],medias:[]}};let off=0;
  d.tabs.forEach(tb=>{const o={id:tb.id,name:tb.name,kind:tb.kind,off:0,len:0};if(tb.bytes){const u=tb.bytes instanceof Uint8Array?tb.bytes:new Uint8Array(tb.bytes);o.off=off;o.len=u.byteLength;off+=u.byteLength;parts.push(u)}head.data.tabs.push(o)});
  d.medias.forEach(m=>{if(!m.blob)return;head.data.medias.push({id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h,au:!!m.au,sc:!!m.sc,im:!!m.im,sys:m.sys||null,type:m.blob.type||'video/mp4',off,len:m.blob.size});off+=m.blob.size;parts.push(m.blob)});
@@ -12837,7 +12941,7 @@ function tourPlace(){const s=TOUR_STEPS[TOUR.i];if(!s)return;const hi=$('#tourHi
  else{x=r.left+r.width/2-bw/2;y=r.top-M-4-bh}
  bx.style.left=Math.round(Math.max(M,Math.min(W-bw-M,x)))+'px';bx.style.top=Math.round(Math.max(M,Math.min(H-bh-M,y)))+'px'}
 function tourGo(i){i=Math.max(0,Math.min(TOUR_STEPS.length-1,i));TOUR.i=i;const s=TOUR_STEPS[i],secs=tourSecs(),k=secs.findIndex((x,j)=>x.i<=i&&(j===secs.length-1||secs[j+1].i>i));
- $('#tourS').textContent=T(s[0]);const sc=secs[k],nIn=(k<secs.length-1?secs[k+1].i:TOUR_STEPS.length)-sc.i;$('#tourN').textContent=(i-sc.i+1)+' / '+nIn+' · '+T('sección')+' '+(k+1)+' '+T('de')+' '+secs.length;
+ $('#tourS').textContent=T(s[0]);const sc=secs[k],nIn=(k<secs.length-1?secs[k+1].i:TOUR_STEPS.length)-sc.i;$('#tourN').textContent=(typeof phOn==='function'&&phOn())?T('Paso')+' '+(i+1)+' '+T('de')+' '+TOUR_STEPS.length:(i-sc.i+1)+' / '+nIn+' · '+T('sección')+' '+(k+1)+' '+T('de')+' '+secs.length;
  $('#tourT').textContent=T(s[2]);$('#tourP').textContent=T(s[3]);const u=$('#tourU');u.innerHTML='';u.hidden=!s[4];(s[4]||[]).forEach(x=>{const li=document.createElement('li');li.textContent=T(x);u.appendChild(li)});
  $('#tourB').textContent=T('Atrás');$('#tourB').disabled=i===0;$('#tourF').textContent=T(i>=TOUR_STEPS.length-1?'Terminar':'Siguiente');
  $('#tourSk').textContent=T('Saltar sección');$('#tourSk').hidden=k>=secs.length-1;$('#tourX').textContent=T('Salir');$('#tourNoT').textContent=T('No volver a mostrar este mensaje');$('#tourNo').checked=LS.get('riff-tour108-off')==='1';
@@ -13269,7 +13373,7 @@ function pqBuild(){const d=document.createElement('div');d.id='pqDlg';d.hidden=t
  const it=(ic,b,s)=>'<li><i aria-hidden="true">'+ico(ic)+'</i><div><b>'+T(b)+'</b><span>'+T(s)+'</span></div></li>';
  d.innerHTML='<div class="pqBx" role="dialog" aria-modal="true" aria-labelledby="pqT" aria-describedby="pqS"><div class="pqArt">'+pqArt()+'</div>'
  +'<div class="pqTx"><span class="pqEy"><span aria-hidden="true">●</span> '+T('Nuevo · Cámara del celular')+'</span>'
- +'<h2 id="pqT">'+T('Graba con tu celular, edita aquí')+'</h2>'
+ +'<h2 id="pqT">'+T('Graba con el celular, edita aquí')+'</h2>'
  +'<p id="pqS">'+T('Escanea un código QR y tu celular se vuelve la cámara de Creator. Tocas sobre la tab y la toma queda sincronizada.')+'</p><ul>'
  +it('cam','Cámara trasera','La mejor cámara de tu celular, no la frontal.')
  +it('eye','Te ves en vivo','La imagen del celular aparece en el computador mientras te acomodas.')
@@ -13288,7 +13392,7 @@ function pqBuild(){const d=document.createElement('div');d.id='pqDlg';d.hidden=t
    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
  return d}
 function pqOpen(){if(PQ.on)return;if(PQ.el){PQ.el.remove();PQ.el=null}pqBuild();PQ.last=document.activeElement;PQ.on=true;PQ.shown=true;PQ.el.hidden=false;
- setTimeout(()=>{try{$('#pqGo').focus({preventScroll:true})}catch(e){}},30)}
+ setTimeout(()=>{try{const b=PQ.el.querySelector('.pqBx');b.tabIndex=-1;b.focus({preventScroll:true})}catch(e){}},30)}
 function pqClose(){if(!PQ.on)return;PQ.on=false;if(PQ.el)PQ.el.hidden=true;try{PQ.last&&PQ.last.focus&&PQ.last.focus({preventScroll:true})}catch(e){}}
 async function pqTry(){pqClose();if(typeof TOUR!=='undefined')TOUR.auto=true; /* no tapar el QR con el tutorial en esta carga */
  try{if(!curProj){const all=(await DB.all()).sort((a,b)=>(b.updated||0)-(a.updated||0));if(all.length)await openProject(all[0].id);else await newProject(1,'v')}
@@ -13300,7 +13404,7 @@ window.pqOpen=pqOpen;window.pqClose=pqClose;window.pqTry=pqTry;
  const h=$('#home');if(!h||getComputedStyle(h).display==='none')return; /* solo sobre la primera pantalla */
  clearInterval(tm);pqOpen()},300)})();
 if(typeof tourOpen==='function'){var _tourOpen110=tourOpen;tourOpen=function(){if(PQ.on&&TOUR&&!TOUR.on){TOUR.auto=false;return}return _tourOpen110.apply(this,arguments)};window.tourOpen=tourOpen}
-Object.assign(I18N_EN,{'Nuevo · Cámara del celular':'New · Phone camera','Graba con tu celular, edita aquí':'Record with your phone, edit here',
+Object.assign(I18N_EN,{'Nuevo · Cámara del celular':'New · Phone camera','Graba con el celular, edita aquí':'Record with your phone, edit here',
  'Escanea un código QR y tu celular se vuelve la cámara de Creator. Tocas sobre la tab y la toma queda sincronizada.':'Scan a QR code and your phone becomes Creator\'s camera. You play over the tab and the take stays in sync.',
  'Cámara trasera':'Rear camera','La mejor cámara de tu celular, no la frontal.':'Your phone\'s best camera, not the front one.',
  'Te ves en vivo':'See yourself live','La imagen del celular aparece en el computador mientras te acomodas.':'The phone\'s image shows on the computer while you get ready.',
@@ -14423,6 +14527,188 @@ if(typeof tourOpen==='function'){var _tourOpen115=tourOpen;tourOpen=function(){i
 function acPendRun(){const P=AC.pend;AC.pend={};
  setTimeout(()=>{try{if(P.pq)pqOpen();else if(P.tour)tourOpen.apply(null,P.tour)}catch(e){console.warn('cuenta: aviso',e)}},350)}
 try{acStart()}catch(e){console.warn('cuenta',e)}
+/* ═══ v116 · máscara libre en los videos ═══
+   Clip de video: mk={on:true,pts:[[x,y]…],f:0-60,inv:false}. Los puntos van normalizados al cuadro del video (vGeo: g.x,g.y,g.dw,g.dh),
+   así la máscara sigue al video al moverlo o escalarlo. Se dibuja en drawVideoClip (vista previa, miniaturas y exportación).
+   Sin borde suave: recorte con clip(). Con borde suave: capa aparte y máscara difuminada con shadowBlur (sirve en todos los navegadores).
+   Edición en el lienzo (VMK.ed): arrastrar un punto lo mueve, clic en un borde agrega un punto, doble clic (o Supr) quita el punto
+   elegido, arrastrar dentro mueve toda la máscara; en «Dibujar» cada clic agrega un punto. Esc o «Listo» termina. */
+const VMK={ed:false,draw:false,sel:-1,drag:null};
+const vmkOn=c=>!!c&&isV(c)&&!!c.mk&&c.mk.on!==false&&Array.isArray(c.mk.pts)&&c.mk.pts.length>=3;
+const vmkU=(W,H)=>Math.min(W,H)/540;
+function vmkPath(c,cl,g,W,H,inv,dx){c.beginPath();if(inv)c.rect(-W*4+(dx||0),-H*4,W*9,H*9);
+ cl.mk.pts.forEach(([x,y],i)=>{const px=g.x+x*g.dw+(dx||0),py=g.y+y*g.dh;i?c.lineTo(px,py):c.moveTo(px,py)});c.closePath()}
+let VMK_L=null,VMK_M=null;
+function vmkCv(k,W,H){let v=k==='l'?VMK_L:VMK_M;if(!v){v=document.createElement('canvas');if(k==='l')VMK_L=v;else VMK_M=v}if(v.width!==W||v.height!==H){v.width=W;v.height=H}const x=v.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.filter='none';x.shadowBlur=0;x.shadowOffsetX=0;x.shadowColor='transparent';x.clearRect(0,0,W,H);return [v,x]}
+var _drawVideoClip116=drawVideoClip;drawVideoClip=function(c,cl,W,H){
+ if(!vmkOn(cl))return _drawVideoClip116.apply(this,arguments);
+ const g=vGeo(cl,W,H);if(!g)return _drawVideoClip116.apply(this,arguments);
+ const f=Math.max(0,+cl.mk.f||0)*vmkU(W,H),inv=!!cl.mk.inv;
+ if(f<.5){c.save();vmkPath(c,cl,g,W,H,inv);c.clip(inv?'evenodd':'nonzero');try{_drawVideoClip116.call(this,c,cl,W,H)}finally{c.restore()}return}
+ /* capas del tamaño real del lienzo, con la misma transformación que el contexto de destino */
+ const T0=c.getTransform?c.getTransform():null,k=T0?Math.hypot(T0.a,T0.b)||1:1,CW=c.canvas.width,CH=c.canvas.height;
+ const [L,lx]=vmkCv('l',CW,CH),[M,mx]=vmkCv('m',CW,CH);if(T0){lx.setTransform(T0);mx.setTransform(T0)}
+ _drawVideoClip116.call(this,lx,cl,W,H);
+ /* máscara difuminada: la forma se dibuja fuera del lienzo y solo cae su sombra borrosa (la sombra va en píxeles reales) */
+ const off=W*6;mx.shadowColor='#000';mx.shadowBlur=f*k;mx.shadowOffsetX=off*k;mx.shadowOffsetY=0;mx.fillStyle='#000';vmkPath(mx,cl,g,W,H,false,-off);mx.fill();
+ lx.setTransform(1,0,0,1,0,0);lx.globalCompositeOperation=inv?'destination-out':'destination-in';lx.drawImage(M,0,0);lx.globalCompositeOperation='source-over';
+ c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(L,0,0);c.restore()};
+/* ── formas rápidas ── */
+function vmkVisN(cl){const W=stage.width,H=stage.height,g=vGeo(cl,W,H);if(!g)return {x:0,y:0,w:1,h:1};const v=g.vis||{x:g.x,y:g.y,w:g.dw,h:g.dh};
+ return {x:(v.x-g.x)/g.dw,y:(v.y-g.y)/g.dh,w:v.w/g.dw,h:v.h/g.dh}}
+function vmkShape(cl,t){const r=vmkVisN(cl),m=.12,x0=r.x+r.w*m,y0=r.y+r.h*m,w=r.w*(1-2*m),h=r.h*(1-2*m);
+ if(t==='rect')return [[x0,y0],[x0+w,y0],[x0+w,y0+h],[x0,y0+h]];
+ const n=24,cx=x0+w/2,cy=y0+h/2;return Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2-Math.PI/2;return [cx+Math.cos(a)*w/2,cy+Math.sin(a)*h/2]})}
+const vmkR=v=>Math.round(v*10000)/10000;
+function vmkSet(cl,ch){if(!cl||!isV(cl))return;if(ch===null){delete cl.mk;VMK.sel=-1}else{const n={on:true,pts:[],f:0,inv:false,...(cl.mk||{}),...ch};n.pts=(n.pts||[]).map(p=>[vmkR(p[0]),vmkR(p[1])]);cl.mk=n}
+ syncInspector(true);RS.d=1;if(typeof rsInv==='function')rsInv()}
+function vmkEdit(on,draw){VMK.ed=!!on;VMK.draw=!!(on&&draw);VMK.drag=null;if(!on)VMK.sel=-1;
+ const b=$('#vmkEd');if(b){b.setAttribute('aria-pressed',VMK.ed?'true':'false');b.querySelector('span').textContent=T(VMK.ed?'Listo':'Editar puntos')}
+ const d=$('#vmkDraw');if(d)d.setAttribute('aria-pressed',VMK.draw?'true':'false');
+ RS.d=1;if(typeof rsInv==='function')rsInv();
+ if(VMK.draw)status(T('Haz clic sobre el video para poner los puntos de la máscara · Intro o «Listo» para terminar'),'ok');
+ else if(VMK.ed)status(T('Arrastra los puntos · clic en un borde agrega un punto · doble clic o Supr quita el punto'),'ok')}
+/* ── sección «Máscara» en el inspector (debajo de Encuadre) ── */
+function vmkBuild(){if(!ISX||ISX.vmk)return;const d=ISX.vmk=isxMk('vmk','Máscara',$('#insPEs'));if(ISX.enc)ISX.enc.after(d);const b=d.querySelector('.isxB');
+ b.innerHTML='<div class="fmTy vmkTy" role="group" aria-label="Forma de la máscara"><button type="button" class="sec vmkT" data-t="">Ninguna</button>'+
+  '<button type="button" class="sec vmkT" data-t="rect"><span>Rectángulo</span></button>'+
+  '<button type="button" class="sec vmkT" data-t="elipse"><span>Círculo</span></button>'+
+  '<button type="button" class="sec vmkT" id="vmkDraw" data-t="draw" aria-pressed="false"><svg class="fmI" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 14 6 4l6 3 3 8z"/><circle cx="3" cy="14" r="1.6" fill="currentColor"/><circle cx="6" cy="4" r="1.6" fill="currentColor"/><circle cx="12" cy="7" r="1.6" fill="currentColor"/><circle cx="15" cy="15" r="1.6" fill="currentColor"/></svg><span>Dibujar</span></button></div>'+
+  '<div id="vmkBody"><div class="row caR"><label for="vmkF">Borde suave</label><input id="vmkF" type="range" min="0" max="60" step="1" value="0"><output for="vmkF" id="vmkFO">0</output></div>'+
+  '<label class="ck vmkCk"><input type="checkbox" id="vmkInv"> <span>Invertir (oculta lo de adentro)</span></label>'+
+  '<label class="ck vmkCk"><input type="checkbox" id="vmkOn" checked> <span>Máscara activa</span></label>'+
+  '<div class="btns caBtns"><button type="button" class="sec" id="vmkEd" aria-pressed="false">'+ico('edit','sm')+'<span>Editar puntos</span></button><button type="button" class="sec" id="vmkDel">Quitar máscara</button></div>'+
+  '<p class="hint" id="vmkHint">Muestra solo una parte del video. En «Editar puntos» arrastras los puntos, haces clic en un borde para agregar uno y doble clic para quitarlo. Sale igual en el video exportado.</p></div>';
+ b.addEventListener('click',e=>{const c=selClip();if(!c||!isV(c))return;const t=e.target.closest('.vmkT');if(!t)return;const k=t.dataset.t;
+  if(!k){vmkSet(c,null);vmkEdit(false);return}
+  if(k==='draw'){if(VMK.draw){vmkEdit(true,false);return}vmkSet(c,{pts:[],on:true});VMK.sel=-1;vmkEdit(true,true);return}
+  vmkSet(c,{pts:vmkShape(c,k),on:true,t:k});VMK.sel=-1;vmkEdit(true,false)});
+ const F=$('#vmkF');F.addEventListener('input',()=>{const c=selClip();if(c&&c.mk)vmkSet(c,{f:+F.value})});
+ F.addEventListener('dblclick',()=>{const c=selClip();if(c&&c.mk)vmkSet(c,{f:0})});
+ $('#vmkInv').addEventListener('change',()=>{const c=selClip();if(c&&c.mk)vmkSet(c,{inv:$('#vmkInv').checked})});
+ $('#vmkOn').addEventListener('change',()=>{const c=selClip();if(c&&c.mk)vmkSet(c,{on:$('#vmkOn').checked})});
+ $('#vmkEd').onclick=()=>{const c=selClip();if(!c||!c.mk)return;vmkEdit(!VMK.ed,false)};
+ $('#vmkDel').onclick=()=>{const c=selClip();if(c&&c.mk){vmkSet(c,null);vmkEdit(false);status(T('Máscara quitada'),'ok')}}}
+function vmkSync(c){if(!ISX)return;if(!ISX.vmk)vmkBuild();const d=ISX.vmk;if(!d)return;const on=!!c&&isV(c)&&isxVis('insVid');d.hidden=!on;
+ if(!on){if(VMK.ed)vmkEdit(false);return}
+ const m=c.mk,ty=!m?'':VMK.draw?'draw':(m.t||'draw');
+ d.querySelectorAll('.vmkT').forEach(b=>{const a=b.dataset.t===ty;b.classList.toggle('on',a);b.setAttribute('aria-pressed',a?'true':'false')});
+ $('#vmkBody').hidden=!m;
+ d.querySelector('.isxV').textContent=!m?T('Sin máscara'):m.on===false?T('Apagada'):T(m.inv?'Invertida':'Activa')+(m.pts.length>=3?'':' · '+T('faltan puntos'));
+ if(!m){if(VMK.ed)vmkEdit(false);return}
+ const F=$('#vmkF');if(F!==document.activeElement)F.value=+m.f||0;$('#vmkFO').textContent=String(+m.f||0);
+ $('#vmkInv').checked=!!m.inv;$('#vmkOn').checked=m.on!==false}
+var _isxSync116=isxSync;isxSync=function(){const r=_isxSync116.apply(this,arguments);try{vmkSync(selClip())}catch(e){console.error('máscara',e)}return r};
+/* ── dibujo de los puntos en el lienzo (solo vista previa: drawSel no sale en la exportación) ── */
+function vmkClipEd(){const c=selClip();return VMK.ed&&c&&isV(c)&&c.mk&&showsAt(c,t)?c:null}
+function vmkPx(cl){const g=vGeo(cl,stage.width,stage.height);if(!g)return null;return {g,P:cl.mk.pts.map(([x,y])=>[g.x+x*g.dw,g.y+y*g.dh])}}
+var _drawSel116=drawSel;drawSel=function(c,W,H,u){const cl=selClip();
+ if(!cl||!isV(cl)||!cl.mk||!showsAt(cl,t))return _drawSel116.apply(this,arguments);
+ if(!VMK.ed){_drawSel116.apply(this,arguments);const q=vmkPx(cl);if(q&&q.P.length>=3){c.save();c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1.2*u;c.setLineDash([5*u,4*u]);c.beginPath();q.P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.stroke();c.restore()}return}
+ const q=vmkPx(cl);if(!q)return;const A=UIC('ac');c.save();
+ const g=q.g,v=g.vis||{x:g.x,y:g.y,w:g.dw,h:g.dh};c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=u;c.setLineDash([4*u,4*u]);c.strokeRect(v.x,v.y,v.w,v.h);c.setLineDash([]);
+ if(q.P.length){c.strokeStyle='#000a';c.lineWidth=4*u;c.beginPath();q.P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));if(!VMK.draw||q.P.length>=3)c.closePath();c.stroke();
+  c.strokeStyle=A;c.lineWidth=2*u;c.stroke();
+  q.P.forEach((p,i)=>{c.beginPath();c.arc(p[0],p[1],(i===VMK.sel?8:6)*u,0,7);c.fillStyle=i===VMK.sel?'#fff':A;c.fill();c.lineWidth=1.5*u;c.strokeStyle='#000c';c.stroke()})}
+ c.restore()};
+/* ── interacción ── */
+function vmkHitPt(P,p,u){let b=-1,bd=1e9;P.forEach((q,i)=>{const d=Math.hypot(p.x-q[0],p.y-q[1]);if(d<bd){bd=d;b=i}});return bd<=14*u?b:-1}
+function vmkHitEdge(P,p,u){let b=-1,bd=1e9,bt=0;for(let i=0;i<P.length;i++){const a=P[i],z=P[(i+1)%P.length],dx=z[0]-a[0],dy=z[1]-a[1],L=dx*dx+dy*dy||1,k=clamp(((p.x-a[0])*dx+(p.y-a[1])*dy)/L,0,1),d=Math.hypot(p.x-a[0]-k*dx,p.y-a[1]-k*dy);if(d<bd){bd=d;b=i;bt=k}}return bd<=10*u?b:-1}
+function vmkInside(P,p){let o=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>p.y)!==(b[1]>p.y)&&p.x<(b[0]-a[0])*(p.y-a[1])/((b[1]-a[1])||1e-9)+a[0])o=!o}return o}
+function vmkNorm(g,p){return [clamp((p.x-g.x)/g.dw,-.5,1.5),clamp((p.y-g.y)/g.dh,-.5,1.5)]}
+stage.addEventListener('pointerdown',e=>{const cl=vmkClipEd();if(!cl)return;const q=vmkPx(cl);if(!q)return;const p=toCv(e),u=vmkU(stage.width,stage.height),P=q.P;
+ e.stopImmediatePropagation();e.preventDefault();if(playing)pause();try{stage.setPointerCapture(e.pointerId)}catch(x){}
+ const hp=vmkHitPt(P,p,u);
+ if(VMK.draw){if(hp===0&&P.length>=3){vmkEdit(true,false);return}
+  const pts=[...cl.mk.pts,vmkNorm(q.g,p)];vmkSet(cl,{pts,t:'draw'});VMK.sel=pts.length-1;VMK.drag={i:VMK.sel,g:q.g};return}
+ if(hp>=0){VMK.sel=hp;VMK.drag={i:hp,g:q.g};RS.d=1;stage.style.cursor='grabbing';return}
+ const he=P.length>=2?vmkHitEdge(P,p,u):-1;
+ if(he>=0){const pts=cl.mk.pts.slice();pts.splice(he+1,0,vmkNorm(q.g,p));vmkSet(cl,{pts,t:'draw'});VMK.sel=he+1;VMK.drag={i:he+1,g:q.g};return}
+ if(P.length>=3&&vmkInside(P,p)){VMK.sel=-1;VMK.drag={all:true,g:q.g,p0:p,o:cl.mk.pts.map(z=>z.slice())};stage.style.cursor='grabbing';RS.d=1;return}
+ /* clic fuera: termina la edición y deja que el lienzo haga lo de siempre en el próximo clic */
+ VMK.sel=-1;vmkEdit(false)},true);
+stage.addEventListener('pointermove',e=>{const cl=vmkClipEd();if(!cl)return;const p=toCv(e),D=VMK.drag;
+ if(!D){const q=vmkPx(cl);if(!q)return;const u=vmkU(stage.width,stage.height);e.stopImmediatePropagation();
+  stage.style.cursor=VMK.draw?'crosshair':vmkHitPt(q.P,p,u)>=0?'grab':(q.P.length>=2&&vmkHitEdge(q.P,p,u)>=0)?'copy':(q.P.length>=3&&vmkInside(q.P,p))?'move':'default';return}
+ e.stopImmediatePropagation();
+ if(D.all){const dx=(p.x-D.p0.x)/D.g.dw,dy=(p.y-D.p0.y)/D.g.dh;cl.mk.pts=D.o.map(([x,y])=>[vmkR(x+dx),vmkR(y+dy)])}
+ else{const n=vmkNorm(D.g,p);cl.mk.pts[D.i]=[vmkR(n[0]),vmkR(n[1])]}
+ RS.d=1;if(typeof rsInv==='function')rsInv()},true);
+const vmkEnd=e=>{if(!VMK.drag)return;e.stopImmediatePropagation();VMK.drag=null;stage.style.cursor='default';syncInspector(true)};
+stage.addEventListener('pointerup',vmkEnd,true);stage.addEventListener('pointercancel',vmkEnd,true);
+stage.addEventListener('dblclick',e=>{const cl=vmkClipEd();if(!cl||VMK.draw)return;const q=vmkPx(cl);if(!q)return;const i=vmkHitPt(q.P,toCv(e),vmkU(stage.width,stage.height));if(i<0)return;
+ e.stopImmediatePropagation();e.preventDefault();vmkDelPt(cl,i)},true);
+function vmkDelPt(cl,i){if(cl.mk.pts.length<=3){status(T('La máscara necesita al menos 3 puntos.'),'err');return}const pts=cl.mk.pts.slice();pts.splice(i,1);vmkSet(cl,{pts,t:'draw'});VMK.sel=Math.min(i,pts.length-1)}
+addEventListener('keydown',e=>{if(!VMK.ed||(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))return;const cl=vmkClipEd();
+ if(e.key==='Escape'||(e.key==='Enter'&&VMK.draw)){e.preventDefault();e.stopImmediatePropagation();if(VMK.draw&&cl&&cl.mk.pts.length>=3)vmkEdit(true,false);else{if(cl&&cl.mk&&cl.mk.pts.length<3)vmkSet(cl,null);vmkEdit(false)}return}},true);
+/* Supr/Retroceso mientras se edita la máscara: quita el punto elegido y nunca borra el clip */
+if(typeof delSel==='function'){var _delSel116=delSel;delSel=function(){const cl=vmkClipEd();if(cl){if(VMK.sel>=0)vmkDelPt(cl,VMK.sel);return}return _delSel116.apply(this,arguments)}}
+/* al cambiar de clip termina la edición */
+var _select116=select;select=function(id){const r=_select116.apply(this,arguments);try{if(VMK.ed){const c=selClip();if(!c||!isV(c)||!c.mk)vmkEdit(false)}}catch(e){}return r};
+Object.assign(I18N_EN,{'Máscara':'Mask','Forma de la máscara':'Mask shape','Ninguna':'None','Rectángulo':'Rectangle','Círculo':'Circle','Dibujar':'Draw',
+ 'Borde suave':'Soft edge','Invertir (oculta lo de adentro)':'Invert (hides what is inside)','Máscara activa':'Mask on','Editar puntos':'Edit points','Listo':'Done','Quitar máscara':'Remove mask','Máscara quitada':'Mask removed',
+ 'Muestra solo una parte del video. En «Editar puntos» arrastras los puntos, haces clic en un borde para agregar uno y doble clic para quitarlo. Sale igual en el video exportado.':'Shows only part of the video. In «Edit points» you drag the points, click an edge to add one and double-click to remove it. It looks the same in the exported video.',
+ 'Sin máscara':'No mask','Apagada':'Off','Activa':'On','Invertida':'Inverted','faltan puntos':'needs more points',
+ 'Haz clic sobre el video para poner los puntos de la máscara · Intro o «Listo» para terminar':'Click on the video to place the mask points · Enter or «Done» to finish',
+ 'Arrastra los puntos · clic en un borde agrega un punto · doble clic o Supr quita el punto':'Drag the points · click an edge to add a point · double-click or Delete removes the point',
+ 'La máscara necesita al menos 3 puntos.':'The mask needs at least 3 points.'});
+
 
 i18nBoot();
+
+/* v117 · editor en el celular (≤600 px): un reproductor, barra en una fila con «Más», Master y minibarra plegados,
+   44 px, «+ Agregar» cerrado, barra de abajo con 5 pestañas y «Más», ventanas sin anillo al abrir y «Paso N de M». */
+const PHQ=matchMedia('(max-width:600px)');function phOn(){return PHQ.matches}
+const PHS={on:false,ph:null};
+function phBtn(id,ic,txt,tip){const b=document.createElement('button');b.type='button';b.className='sec';b.id=id;b.innerHTML='<svg class="i" aria-hidden="true"><use href="#'+ic+'"/></svg><span></span>';b.lastChild.textContent=txt;if(tip){b.title=tip}return b}
+function phX(open){$('#app').classList.toggle('phx',!!open);const m=$('#phMore');if(m)m.setAttribute('aria-expanded',open?'true':'false');
+ const bar=$('#tlBar');if(bar&&open&&m){setTimeout(()=>{const x=Math.max(0,bar.scrollLeft+m.getBoundingClientRect().left-bar.getBoundingClientRect().left-6);try{bar.scrollTo({left:x,behavior:'smooth'})}catch(e){bar.scrollLeft=x}},60)}else if(bar)bar.scrollLeft=0;try{applyView()}catch(e){}}
+const PH_MORE=[['tabScore','i-score','Partituras'],['tabAudio','i-wave','Audio'],['tabTpl','i-tpl','Plantillas'],['tabProj','i-layout','Proyecto'],['tabSkins','i-palette','Skins'],['tourBtn','i-help','Tutorial']];
+function phMenu(open){const m=$('#phMenu'),b=$('#mbMore');if(!m||!b)return;if(open==null)open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');
+ if(open){phMark();const f=m.querySelector('button');f&&f.focus({preventScroll:true})}}
+function phMark(){const L=$('#left'),open=L&&L.classList.contains('open');let any=false;
+ PH_MORE.forEach(([id])=>{const t=$('#'+id),x=document.querySelector('#phMenu [data-t="'+id+'"]');const on=!!(t&&open&&t.getAttribute('aria-selected')==='true');if(x)x.setAttribute('aria-current',on?'true':'false');any=any||on});
+ const b=$('#mbMore');if(b)b.classList.toggle('sel',any)}
+function phBuild(){
+ const bar=$('#tlBar'),as=$('#bASync');
+ if(bar&&as&&!$('#phMore')){const b=phBtn('phMore','i-more','Más','Más herramientas: congelar, copiar, pegar, marcadores, Entrada/Salida, zoom del lienzo, master y nuevo canal');b.setAttribute('aria-expanded','false');b.onclick=()=>phX(!$('#app').classList.contains('phx'));as.after(b)}
+ if(bar&&!$('#phNewLane')){const b=phBtn('phNewLane','i-plus','Nuevo canal','Agrega una fila «Canal nuevo» arriba');b.onclick=()=>{const n=$('#bNewLane');n&&n.click()};bar.appendChild(b)}
+ const rail=$('#rail');
+ if(rail&&!$('#mbMore')){const b=document.createElement('button');b.type='button';b.className='rb';b.id='mbMore';b.setAttribute('aria-haspopup','true');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','phMenu');
+  b.innerHTML='<svg class="i" aria-hidden="true"><use href="#i-more"/></svg><span></span>';b.lastChild.textContent='Más';b.title='Partituras, Audio, Plantillas, Proyecto, Skins y Tutorial';
+  b.onclick=e=>{e.stopPropagation();phMenu()};rail.appendChild(b);
+  const m=document.createElement('div');m.id='phMenu';m.hidden=true;m.setAttribute('role','group');m.setAttribute('aria-label','Más secciones');
+  PH_MORE.forEach(([id,ic,t])=>{const x=document.createElement('button');x.type='button';x.dataset.t=id;x.innerHTML='<svg class="i" aria-hidden="true"><use href="#'+ic+'"/></svg><span></span>';x.lastChild.textContent=t;
+   x.onclick=()=>{phMenu(false);const o=$('#'+id);o&&o.click();setTimeout(phMark,60)};m.appendChild(x)});
+  document.body.appendChild(m);
+  window.addEventListener('keydown',e=>{if(m.hidden)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();phMenu(false);b.focus({preventScroll:true})}},true);
+  m.addEventListener('keydown',e=>{const bs=[...m.querySelectorAll('button')],i=bs.indexOf(document.activeElement);
+   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();phMenu(false);b.focus()}
+   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();bs[(i+(e.key==='ArrowUp'?-1:1)+bs.length)%bs.length].focus()}
+   else if(e.key==='Tab'){phMenu(false)}},true);
+  document.addEventListener('pointerdown',e=>{if(!m.hidden&&!m.contains(e.target)&&e.target!==b&&!b.contains(e.target))phMenu(false)},true);
+  const mo=new MutationObserver(phMark);const L=$('#left');if(L)mo.observe(L,{attributes:true,attributeFilter:['class']});
+  PH_MORE.forEach(([id])=>{const t=$('#'+id);t&&mo.observe(t,{attributes:true,attributeFilter:['aria-selected']})})}
+}
+/* mover Deshacer/Rehacer y Grabar a la fila del reproductor en el celular, y devolverlos al salir */
+function phPlace(on){const g=document.querySelector('#top .tbGrp')||document.querySelector('#transport .tbGrp'),r=$('#recBtn'),tpC=document.querySelector('#transport .tpC'),zb=$('#zoomBox'),mo=$('#phMore');if(!g||!r||!tpC||!zb||!mo)return;
+ if(!PHS.ph){PHS.ph={g:document.createComment('tbGrp'),r:document.createComment('recBtn'),z:document.createComment('zoomBox')};g.before(PHS.ph.g);r.before(PHS.ph.r);zb.before(PHS.ph.z)}
+ if(on){tpC.after(g);g.after(r);mo.after(zb)}else{PHS.ph.g.after(g);PHS.ph.r.after(r);PHS.ph.z.after(zb)}}
+function phApply(){const on=phOn();if(on===PHS.on)return;PHS.on=on;phPlace(on);
+ if(on){const d=$('#qaDock');if(d&&!d.classList.contains('off')){d.classList.add('off');const t=$('#qaTog');if(t){t.setAttribute('aria-expanded','false');t.title='Agregar: tab, partitura, acordes, texto, imagen, audio, skin o grabar';t.setAttribute('aria-label',t.title)}}}
+ else{phX(false);phMenu(false);try{qaSet(qaIsOpen())}catch(e){}}
+ try{qaFit();applyView()}catch(e){}}
+/* en el celular la lista de accesos se cierra al elegir y no empuja el lienzo */
+{const _qp=qaPad;qaPad=function(){if(phOn()){const w=$('#stageWrap');if(w&&w.style.paddingLeft)w.style.paddingLeft='';return 0}return _qp.apply(this,arguments)}}
+{const _qs=qaSet;qaSet=function(open){if(phOn()){const d=$('#qaDock'),t=$('#qaTog');d.classList.toggle('off',!open);t.setAttribute('aria-expanded',open?'true':'false');t.title=open?'Ocultar los accesos rápidos':'Agregar: tab, partitura, acordes, texto, imagen, audio, skin o grabar';t.setAttribute('aria-label',t.title);try{qaFit();applyView()}catch(e){}return}return _qs.apply(this,arguments)}}
+{const _qa=qaAct;qaAct=function(k){if(phOn())qaSet(false);return _qa.apply(this,arguments)}
+ const L=$('#qaList');if(L)L.querySelectorAll('.qaD').forEach(b=>{const k=b.dataset.k;b.onclick=()=>qaAct(k)});const t=$('#qaTog');if(t)t.onclick=()=>qaSet($('#qaDock').classList.contains('off'))}
+/* ventanas de elegir: en el celular el foco va a la ventana, no al primer botón (sin anillo amarillo al abrir) */
+{const _ac=askChoice;askChoice=function(){const r=_ac.apply(this,arguments);if(phOn()){try{const bx=document.querySelector('#useDlg .box');bx.tabIndex=-1;bx.focus({preventScroll:true})}catch(e){}}return r}}
+Object.assign(I18N_EN,{'Más':'More','Más herramientas: congelar, copiar, pegar, marcadores, Entrada/Salida, zoom del lienzo, master y nuevo canal':'More tools: freeze, copy, paste, markers, In/Out, canvas zoom, master and new track',
+ 'Nuevo canal':'New track','Agrega una fila «Canal nuevo» arriba':'Adds a “New track” row at the top','Partituras, Audio, Plantillas, Proyecto, Skins y Tutorial':'Scores, Audio, Templates, Project, Skins and Tutorial',
+ 'Más secciones':'More sections','Agregar: tab, partitura, acordes, texto, imagen, audio, skin o grabar':'Add: tab, score, chords, text, image, audio, skin or record','Paso':'Step'});
+phBuild();phApply();
+PHQ.addEventListener?PHQ.addEventListener('change',phApply):PHQ.addListener(phApply);
+
 </script></body></html>
