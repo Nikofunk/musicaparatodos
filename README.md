@@ -8,7 +8,7 @@ Sitio: https://creator.musicaparatodos.app
 - `CNAME`: dominio propio para GitHub Pages.
 
 Para publicar una versión nueva, reemplaza `index.html` por el nuevo `riff_studio_vNN.html` y sube el cambio.
-- `cam/index.html`: destino del QR. Con la app Android «Creator Cámara» instalada, Android abre la app; Android sin la app va a `cam/instalar.html` (pasos para instalarla) y el iPhone a la página del celular en modo «enviar videos de la galería».
+- `cam/index.html`: destino del QR. Con la app Android «Riser Cámara» instalada, Android abre la app; Android sin la app va a `cam/instalar.html` (pasos para instalarla) y el iPhone a la página del celular en modo «enviar videos de la galería».
 - `cam/instalar.html`: cómo descargar e instalar la app (incluye «Instalar apps desconocidas») y botón «Abrir la app».
-- `app/creator-camara.apk`: la app Android «Creator Cámara» 1.1 (cámara nativa; la persona pulsa Grabar en la app).
+- `app/creator-camara.apk`: la app Android «Riser Cámara» 1.1 (cámara nativa; la persona pulsa Grabar en la app).
 - `.well-known/assetlinks.json`: verifica que la app puede abrir los enlaces `/cam/` del sitio.
