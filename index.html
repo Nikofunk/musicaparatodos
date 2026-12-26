@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Riser · Música para Todos · v128</title><meta name="claude:search" content="Editor de video vertical 9:16 y horizontal 16:9 para músicos: tablaturas Guitar Pro, partituras, acordes y videos sincronizados en una línea de tiempo con canales de video y audio. Se importan tomas, se graban con la cámara y se alinean por su sonido. Incluye un piano MIDI que muestra y graba lo que se toca, y grabación de voz. Parecido a CapCut o Premiere Rush para guitarristas.">
+<title>Riser · Música para Todos · v129</title><meta name="claude:search" content="Editor de video vertical 9:16 y horizontal 16:9 para músicos: tablaturas Guitar Pro, partituras, acordes y videos sincronizados en una línea de tiempo con canales de video y audio. Se importan tomas, se graban con la cámara y se alinean por su sonido. Incluye un piano MIDI que muestra y graba lo que se toca, y grabación de voz. Parecido a CapCut o Premiere Rush para guitarristas.">
 <style>
 :root{--ac:#08b9e5;--bg:#0a0b0e;--p1:#111318;--p2:#171a20;--bd:#252a32;--tx:#e8edf0;--mu:#8793a0}
 *{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
@@ -1788,6 +1788,13 @@ html body #tlBar #glRec:disabled{opacity:.55}
 @keyframes glP{50%{box-shadow:0 0 0 4px #e5484d99}}
 #tlLabels .lb.arm.glHi{animation:glP .7s ease-in-out 4;border-radius:7px}
 @media(prefers-reduced-motion:reduce){#tlLabels .lb.arm.glHi{animation:none;box-shadow:0 0 0 3px #e5484d}}
+/* ═══ v129 · medidor de voz ═══ */
+#libVoz .vzTiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+#vzEx{border:1px solid var(--bd);border-radius:10px;padding:10px;margin:10px 0;display:grid;gap:8px}
+#vzEx h5{margin:0;font-size:13px;font-weight:700}
+#vzEx .hint{margin:0}
+#vzEx .btns{margin:0}
+#vzTO.ter #vzTry[aria-pressed=false]{background:var(--ac);color:#14110a;border-color:var(--ac)}
 </style></head><body>
 <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
@@ -6287,7 +6294,7 @@ const SAFE={top:.103,bot:.725,left:.056,right:.17};
 function drawGuide(c,W,H,u){c.save();const Z=FMT==='h'?SAFE_H:SAFE,tp=H*Z.top,b=H*Z.bot,l=W*Z.left,r=W*Z.right;
  c.strokeStyle='rgba(255,255,255,.55)';c.setLineDash([8*u,6*u]);c.lineWidth=1.2*u;c.strokeRect(l,tp,W-l-r,b-tp);c.restore()}
 let snapV=false,snapH=false;
-function selGeo(cl,W,H){if(cl.kind==='a')return null;return isV(cl)?(vGeo(cl,W,H)||{}).vis:tabPx(cl,W,H)}
+function selGeo(cl,W,H){if(cl.kind==='a')return null;return isV(cl)?(vGeo(cl,W,H)||{}).vis:cl.kind==='p'?pnBox(cl,W,H):tabPx(cl,W,H)}
 function drawSel(c,W,H,u){const cl=selClip();if(!cl||!showsAt(cl,t))return;const r=selGeo(cl,W,H);if(!r)return;
  c.save();c.strokeStyle=UIC('ac');c.lineWidth=2*u;c.setLineDash([7*u,4*u]);c.strokeRect(r.x,r.y,r.w,r.h);c.setLineDash([]);c.fillStyle=UIC('ac');
  hpts(r,W,H,u).forEach(([px,py])=>{c.fillRect(px-6*u,py-6*u,12*u,12*u)});
@@ -6343,7 +6350,7 @@ stage.addEventListener('pointermove',e=>{
   frameResize(c,{x:(p.x<a[0]?a[0]-w:a[0])/W,y:(p.y<a[1]?a[1]-h:a[1])/H,w:w/W,h:h/H},drag.o)}
  else if(isV(c)){const d0=Math.hypot(drag.p0.x-drag.o.cx,drag.p0.y-drag.o.cy)||1,d1=Math.hypot(p.x-drag.o.cx,p.y-drag.o.cy);c.s=clamp(drag.o.s*d1/d0,.1,6)}
  else{const a=drag.anchor,x=Math.min(p.x,a[0]),y=Math.min(p.y,a[1]),w=Math.max(.12*W,Math.abs(p.x-a[0])),h=Math.max((c.kind==='x'?.03:.08)*H,Math.abs(p.y-a[1]));
-  c.rect={x:(p.x<a[0]?a[0]-w:a[0])/W,y:(p.y<a[1]?a[1]-h:a[1])/H,w:w/W,h:h/H}}
+  c.rect={x:(p.x<a[0]?a[0]-w:a[0])/W,y:(p.y<a[1]?a[1]-h:a[1])/H,w:w/W,h:h/H};if(c.kind==='p')pnUnbox(c)}
  syncInspector(true)});
 const endDrag=()=>{drag=null;snapV=snapH=false;stage.style.cursor='default'};stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
 stage.addEventListener('dragover',e=>e.preventDefault());
@@ -6884,7 +6891,7 @@ function loadRec(rec){
 }
 const RIFF_MAGIC='RIFFPROJ',RIFF_VER=1,fmtMB=n=>(n/1048576).toFixed(n<10485760?1:0)+' MB';
 function packProject(rec){
- const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Riser v128',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
+ const d=rec.data,parts=[],head={format:'riff-studio-project',v:RIFF_VER,app:'Riser v129',name:rec.name,thumb:rec.thumb||null,exported:Date.now(),
   data:{clips:d.clips,ch:d.ch,nid:d.nid,tpl:d.tpl||null,fmt:d.fmt||'v',lv:d.lv||[],xl:d.xl||[],lm:d.lm||[],ls:d.ls||[],io:d.io||null,lo:d.lo||null,look:d.look||null,sk:d.sk||[],lvol:d.lvol||null,vs:d.vs||[],mst:d.mst||null,tabs:[],medias:[]}};let off=0;
  d.tabs.forEach(tb=>{const o={id:tb.id,name:tb.name,kind:tb.kind,off:0,len:0};if(tb.bytes){const u=tb.bytes instanceof Uint8Array?tb.bytes:new Uint8Array(tb.bytes);o.off=off;o.len=u.byteLength;off+=u.byteLength;parts.push(u)}head.data.tabs.push(o)});
  d.medias.forEach(m=>{if(!m.blob)return;head.data.medias.push({id:m.id,name:m.name,dur:m.dur,w:m.w,h:m.h,au:!!m.au,sc:!!m.sc,im:!!m.im,sys:m.sys||null,type:m.blob.type||'video/mp4',off,len:m.blob.size});off+=m.blob.size;parts.push(m.blob)});
@@ -15157,7 +15164,7 @@ function drawPianoClip(x,c,tm,u,W,H){if(!c.rect)c.rect=defRect('p');const p=pnO(
  
  const inX=r.x+pad,inW=r.w-pad*2;let y=r.y+pad,avail=r.h-pad*2;
  let hc=p.ch?Math.max(18*u,Math.min(avail*(p.sc?.2:.3),inW*.16)):0,hs=p.sc?avail*.42:0;const gap=pad*.6;
- let hk=avail-hc-hs-(p.ch?gap:0)-(p.sc?gap:0);const [lo,hi]=pnRange(c,W,H);let off=0;{let nw=0;for(let n=lo;n<=hi;n++)if(PN_WH.includes(n%12))nw++;const khM=inW/Math.max(1,nw)*PN_KH;if(hk>khM){const ex=hk-khM;hk=khM;if(p.sc)hs+=ex;else{const h2=p.ch?Math.min(hc+ex,Math.max(hc,khM*.55)):hc;off=ex-(h2-hc);hc=h2}}}y+=off;if(p.bg!=='none'){pnRR(x,r.x,r.y+off,r.w,r.h-off,rad);x.fillStyle=pnPanelFill(p);x.fill();x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=Math.max(1,u);x.stroke()}
+ let hk=avail-hc-hs-(p.ch?gap:0)-(p.sc?gap:0);const [lo,hi]=pnRange(c,W,H);let off=0;{let nw=0;for(let n=lo;n<=hi;n++)if(PN_WH.includes(n%12))nw++;const khM=inW/Math.max(1,nw)*PN_KH;if(hk>khM){const ex=hk-khM;hk=khM;if(p.sc)hs+=ex;else{const h2=p.ch?Math.min(hc+ex,Math.max(hc,khM*.55)):hc;off=ex-(h2-hc);hc=h2}}}y+=off;const cg=pnCsFit(c,p,inX,inW,hk,lo,hi,r,off,pad,W,H);y+=cg?cg.dy:0;if(p.bg!=='none'){if(cg)pnRR(x,cg.x,cg.y,cg.w,cg.h,rad);else pnRR(x,r.x,r.y+off,r.w,r.h-off,rad);x.fillStyle=pnPanelFill(p);x.fill();x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=Math.max(1,u);x.stroke()}
  /* acorde + notas */
  if(p.ch){const ks=[...down.keys()].sort((a,b)=>a-b);let nm='',sub='',dim=false;
   if(ks.length){nm=pnChord(ks,es)||(ks.length<=4?ks.map(n=>pnNm(n,es)).join(' '):'—');sub=ks.map(n=>pnNmO(n,es)).join(' · ')}
@@ -15175,7 +15182,8 @@ function drawPianoClip(x,c,tm,u,W,H){if(!c.rect)c.rect=defRect('p');const p=pnO(
   try{if(p.sm==='fig')pnDrawFig(x,c,R,s,pap,capL);else pnDrawRoll(x,c,R,s,pap,near,down)}catch(e){}
   x.restore();y+=hs+gap}
  /* teclado */
- pnDrawKbC(x,inX,y,inW,Math.max(10,hk),lo,hi,down,held,p,u);
+ if(cg){const e=pnCsImg(cg.id,cg.cw,cg.ch),q=e.g,fx=inW/q.kw,fy=hk/q.kh;y+=cg.top;x.drawImage(e.c,inX-q.kx*fx,y-q.ky*fy,e.c.width*fx,e.c.height*fy);pnDrawKb(x,inX,y,inW,hk,lo,hi,down,held,p,u)}
+ else pnDrawKbC(x,inX,y,inW,Math.max(10,hk),lo,hi,down,held,p,u);
  x.restore()}
 function pnDrawKb(x,X0,Y0,W,H,lo,hi,down,held,p,u){const whites=[];for(let n=lo;n<=hi;n++)if(PN_WH.includes(n%12))whites.push(n);if(!whites.length)return;
  let kw=W/whites.length,kh=Math.min(H,kw*PN_KH);const ox=X0,oy=Y0+(H-kh);const es=p.nm==='es',names=p.nm!=='off',col=pnKeyCol(p);
@@ -16097,10 +16105,10 @@ CHK.l=['mic'];
 const VZ_DEF={tx:'',un:'s',w:null,st:'kar',ac:'',fg:'#ffffff',f:'mont',up:false,nx:true,bg:'none',tun:false,src:0,ref:0,nm:'es',a4:440};
 DEF_R.v.l={x:.055,y:.54,w:.775,h:.165};DEF_R.h.l={x:.14,y:.66,w:.72,h:.26};
 function vzO(c){if(!c.vz||typeof c.vz!=='object')c.vz={};for(const k in VZ_DEF)if(c.vz[k]===undefined)c.vz[k]=k==='w'?[]:VZ_DEF[k];if(!Array.isArray(c.vz.w))c.vz.w=[];return c.vz}
-function vzName(c){const p=vzO(c),a=(p.tx||'').replace(/[_]/g,' ').replace(/(\S)-(\S)/g,'$1$2').replace(/\s+/g,' ').trim(),m=c.media!=null&&medias[c.media];return(m?m.name.replace(/\.\w+$/,''):T('Voz'))+(a?' · '+a.slice(0,60):'')}
+function vzName(c){const p=vzO(c);if(p.tv==='ter'){const m=c.media!=null&&medias[c.media];return T('Medidor de voz')+(m?' · '+m.name.replace(/\.\w+$/,''):'')}const a=(p.tx||'').replace(/[_]/g,' ').replace(/(\S)-(\S)/g,'$1$2').replace(/\s+/g,' ').trim(),m=c.media!=null&&medias[c.media];return(m?m.name.replace(/\.\w+$/,''):T('Voz'))+(a?' · '+a.slice(0,60):'')}
 /* al abrir un proyecto: datos sanos; si falta el archivo de la voz queda la letra */
 var VZ_AF=false;
-function vzFix(n){const p=vzO(n);if(!VZ_AF&&p.tun){p.tun=false;const r=n.rect;if(r&&p.h0&&p.h0<r.h){r.y+=r.h-p.h0;r.h=p.h0}delete p.h0}p.w=p.w.filter(o=>o&&typeof o.s==='string'&&Number.isInteger(o.l)).map(o=>({s:o.s,n:o.n?1:0,l:o.l,t:typeof o.t==='number'&&isFinite(o.t)?o.t:null}));
+function vzFix(n){const p=vzO(n);if(!VZ_AF&&p.tun&&p.tv!=='ter'){p.tun=false;const r=n.rect;if(r&&p.h0&&p.h0<r.h){r.y+=r.h-p.h0;r.h=p.h0}delete p.h0}p.w=p.w.filter(o=>o&&typeof o.s==='string'&&Number.isInteger(o.l)).map(o=>({s:o.s,n:o.n?1:0,l:o.l,t:typeof o.t==='number'&&isFinite(o.t)?o.t:null}));
  if(!n.rect)n.rect=defRect('l');if(n.media!=null&&!medias[n.media])delete n.media;
  if(!LANES('l').includes(n.lane))n.lane=addLane('l',true);return n.lane!=null}
 
@@ -16161,8 +16169,8 @@ const VZ_SR=16000,VZ_W=512,VZ_TM=246,VZ_HOP=160,VZ_NEED=VZ_W+VZ_TM+2,vzD=new Flo
 function vzYin(x,o){let e=0;for(let j=0;j<VZ_W;j+=2)e+=x[o+j]*x[o+j];if(e/(VZ_W/2)<1e-5)return NaN;
  const D=vzD;let sum=0;D[0]=1;const raw=vzYin.r||(vzYin.r=new Float32Array(VZ_TM+2));
  for(let k=1;k<=VZ_TM+1;k++){let s=0;for(let j=0;j<VZ_W;j++){const d=x[o+j]-x[o+j+k];s+=d*d}raw[k]=s;sum+=s;D[k]=sum>0?s*k/sum:1}
- let T0=0;for(let k=15;k<=VZ_TM;k++)if(D[k]<.15){while(k<VZ_TM&&D[k+1]<D[k])k++;T0=k;break}
- if(!T0){let m=1;for(let k=15;k<=VZ_TM;k++)if(D[k]<m){m=D[k];T0=k}if(m>.3)return NaN}
+ let T0=0;for(let k=11;k<=VZ_TM;k++)if(D[k]<.15){while(k<VZ_TM&&D[k+1]<D[k])k++;T0=k;break}
+ if(!T0){let m=1;for(let k=11;k<=VZ_TM;k++)if(D[k]<m){m=D[k];T0=k}if(m>.3)return NaN}
  /* más precisión: el mismo mínimo varios periodos después */
  const par=k=>{const a=raw[k-1],b=raw[k],c=raw[k+1],q=a-2*b+c;return q>0?k+clamp((a-c)/(2*q),-1,1):k};let per=par(T0);
  for(let n=2;n<=6&&per*n<VZ_TM-1;n++){let k=Math.round(per*n),b=k;for(let j=k-2;j<=k+2;j++)if(j>1&&j<=VZ_TM&&raw[j]<raw[b])b=j;if(D[b]>.3)break;per=par(b)/n}
@@ -16277,9 +16285,9 @@ function vzDrawTun(x,c,p,R,tm,u){const ac=vzAc(p),es=p.nm==='es',off=12*Math.log
  if(s0===s0){const d=dev(tm),tgt=Math.round(s0-d),good=Math.abs(d)<=.25,cents=Math.round(d*100),col=good?ac:VZ_BAD;x.fillStyle='#fff';x.font='800 '+big+'px '+PN_FONT;const nm=vzNN(tgt,es&&p.nm!=='off')+(Math.floor(tgt/12)-1);x.fillText(nm,R.x+pad*1.4,by);
   const tx=T(good?'Afinada':d<0?'Un poco baja':'Un poco alta');x.font='700 '+big*.6+'px '+PN_FONT;x.fillStyle=col;x.textAlign='right';x.fillText(tx,R.x+R.w-pad*1.4,by-big*.04);
   const gx=cx,gw=R.w*.13,gy=R.y+hd*.52;x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=Math.max(1.5,2*u);x.beginPath();x.moveTo(gx-gw,gy);x.lineTo(gx+gw,gy);x.stroke();x.fillStyle='rgba(255,255,255,.6)';x.fillRect(gx-.8*u,gy-hd*.2,1.6*u,hd*.4);x.fillStyle=col;x.beginPath();x.arc(gx+gw*clamp(d*2,-1,1),gy,hd*.13,0,7);x.fill()}
- else if(!ok&&!exporting){x.fillStyle='rgba(255,255,255,.72)';x.font='600 '+Math.min(big*.6,R.w*.036)+'px '+PN_FONT;x.textAlign='center';const tx=!src?T('Graba tu voz o elige un audio para verla en el afinador.'):P&&P.st==='run'?T('Analizando la voz')+' · '+Math.round(P.p*100)+' %':T(P&&P.st==='err'?'No se pudo leer el sonido de ese archivo.':'No se encontró una voz clara en ese audio.');const f=pnFit(x,tx,R.w*.94,Math.min(big*.6,R.w*.036),600);x.fillText(f,R.x+R.w/2,R.y+R.h*.55)}
+ else if(!ok&&!exporting){x.fillStyle='rgba(255,255,255,.72)';x.font='600 '+Math.min(big*.6,R.w*.036)+'px '+PN_FONT;x.textAlign='center';const tx=!src?T('Prueba con tu micrófono, graba tu voz o elige un audio.'):P&&P.st==='run'?T('Analizando la voz')+' · '+Math.round(P.p*100)+' %':T(P&&P.st==='err'?'No se pudo leer el sonido de ese archivo.':'No se encontró una voz clara en ese audio.');const f=pnFit(x,tx,R.w*.94,Math.min(big*.6,R.w*.036),600);x.fillText(f,R.x+R.w/2,R.y+R.h*.55)}
  x.restore()}
-function drawVoiceClip(x,c,tm,u,W,H){if(!c.rect)c.rect=defRect('l');const p=vzO(c),r=tabPx(c,W,H);if(r.w<20||r.h<16)return;x.save();x.globalAlpha*=typeof fadeF==='function'&&c.media==null?fadeF(c,tm):1;
+function drawVoiceClip(x,c,tm,u,W,H){if(!c.rect)c.rect=defRect('l');const p=vzO(c),r=tabPx(c,W,H);if(r.w<20||r.h<16)return;if(p.tv==='ter')return vzDrawTer(x,c,p,r,tm,u);x.save();x.globalAlpha*=typeof fadeF==='function'&&c.media==null?fadeF(c,tm):1;
  const s=srcT(c,tm),has=p.w.length>0,hint=!has&&!p.tun&&!exporting;let R={x:r.x,y:r.y,w:r.w,h:r.h};
  if(p.tun){const h=has?r.h*.6:r.h;vzDrawTun(x,c,p,{x:r.x,y:r.y,w:r.w,h},tm,u);R={x:r.x,y:r.y+h+r.h*.03,w:r.w,h:r.h*.37}}
  if(has){const S=vzState(p,s),un=!p.w.some(o=>o.t!=null);
@@ -16291,7 +16299,7 @@ function drawVoiceClip(x,c,tm,u,W,H){if(!c.rect)c.rect=defRect('l');const p=vzO(
 
 /* ── 5 · afinador en vivo mientras se graba en el canal ── */
 var VZL=null;
-function vzLiveFor(c){if(VZL&&VZL.free)return !exporting&&c.id===VZL.cid?VZL:null;return VZL&&PNM.cap&&PNM.cap===VZL.cap&&c.lane===VZL.lane?VZL:null}
+function vzLiveFor(c){if(VZL&&VZL.free)return !exporting&&c.id===VZL.cid?VZL:null;return VZL&&PNM.cap&&PNM.cap===VZL.cap&&(c.lane===VZL.lane||vzO(c).tv==='ter')?VZL:null}
 function vzLiveStart(P){if(VZL)vzLiveStop();try{const q=P.mic&&P.mic.L.find(x=>laneK(x.lane)==='l');if(!q||!ac)return;const lane=q.lane,s=ac.createMediaStreamSource(q.st),an=ac.createAnalyser();an.fftSize=4096;s.connect(an);
   const buf=new Float32Array(4096),x=new Float32Array(VZ_NEED),R=ac.sampleRate/VZ_SR,o={cap:P,lane,pts:[],s,an};
   o.idx=t=>{let a=0,b=o.pts.length;while(a<b){const m=(a+b)>>1;if(o.pts[m][0]<t)a=m+1;else b=m}return a};
@@ -16376,7 +16384,7 @@ addEventListener('keyup',e=>{if(VZS&&e.code==='Space'&&!(e.target.closest&&e.tar
 /* ── 8 · inspector, panel de la biblioteca y menús ── */
 const VZ_STY=[['kar','Karaoke'],['caja','Recuadro'],['sua','Suave'],['pal','Palabra a palabra'],['lista','Lista'],['imp','Impacto'],['neon','Neón'],['sube','Aparece'],['cine','Cine'],['sub','Subrayado'],['cinta','Cinta'],['borde','Contorno'],['degra','Degradado'],['maq','Máquina']];
 function vzStyDraw(cv,k,c,tm){const x=cv.getContext('2d'),p={...VZ_DEF,...(c?vzO(c):{}),st:k,bg:'none',un:'w',nx:true};vzStyFont(p,c?vzO(c).st:'kar',k);p.w=(LANG==='en'?[['Si',1,0,0],['lent ',0,0,200],['night',1,0,500],['holy',1,1,2000]]:[['No',1,0,0],['che',0,0,200],['de',1,0,420],['paz',1,0,620],['noche',1,1,2000]]).map(([s,n,l,t])=>({s:s.trim(),n,l,t}));x.clearRect(0,0,cv.width,cv.height);vzDrawLyr(x,p,{x:10,y:4,w:cv.width-20,h:cv.height-8},tm!=null?tm:k==='sube'||k==='maq'?900:LANG==='en'?330:560,.6)}
-function vzStySet(k){const s=selClip(),L=s&&s.kind==='l'?[s]:clips.filter(c=>c.kind==='l');let q=L;if(!q.length){const c=vzAddClip(null);if(!c)return;q=[c]}q.forEach(c=>{const p=vzO(c),o=p.st;p.st=k;vzStyFont(p,o,k)});try{localStorage.setItem('riser-vzst',k)}catch(e){}RS.d=1;vzInsSync();vzGrids();status(T('Estilo aplicado')+': '+T(VZ_STY.find(o=>o[0]===k)[1]),'ok')}
+function vzStySet(k){const s=selClip(),L=s&&s.kind==='l'&&vzO(s).tv!=='ter'?[s]:clips.filter(c=>c.kind==='l'&&vzO(c).tv!=='ter');let q=L;if(!q.length){const c=vzAddClip(null);if(!c)return;q=[c]}q.forEach(c=>{const p=vzO(c),o=p.st;p.st=k;vzStyFont(p,o,k)});try{localStorage.setItem('riser-vzst',k)}catch(e){}RS.d=1;vzInsSync();vzGrids();status(T('Estilo aplicado')+': '+T(VZ_STY.find(o=>o[0]===k)[1]),'ok')}
 function vzGrids(){const s=selClip(),c=s&&s.kind==='l'?s:null;document.querySelectorAll('.vzStG').forEach(G=>{if(!G.children.length)VZ_STY.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML='<canvas width="200" height="84" aria-hidden="true"></canvas><span></span>';b.lastChild.textContent=T(n);b.onclick=()=>vzStySet(k);vzStyHov(b,k);G.appendChild(b)});
   if(!G.offsetParent)return;[...G.children].forEach(b=>{b.setAttribute('aria-pressed',c&&vzO(c).st===b.dataset.k?'true':'false');vzStyDraw(b.firstChild,b.dataset.k,c)})})}
 var VISX=null;
@@ -16387,9 +16395,9 @@ function vzInsBuild(){if(VISX)return true;if(typeof isxBuild==='function'&&!ISX)
   two('vzUn','Sincronizar por','<select id="vzUn">'+opt([['s','Sílabas'],['w','Palabras'],['l','Líneas de texto']])+'</select>')+
   '<div class="row two" id="vzOfR"><span>'+T('Adelantar o atrasar')+'</span><span class="btns"><button type="button" class="sec" id="vzE" title="'+T('Toda la letra, en milisegundos')+'">−50 ms</button><button type="button" class="sec" id="vzL" title="'+T('Toda la letra, en milisegundos')+'">+50 ms</button></span></div>'+
   '<p class="hint">'+T('Un guion separa sílabas a tu gusto (a-mor) y un guion bajo las une (de_a). También puedes pegar una letra LRC con tiempos.')+'</p>');
- S('vzt','Afinador',AJ,chk('vzTun','Mostrar','Mostrar el afinador')+'<div id="vzTO"><p class="vzSt" id="vzPs" role="status"></p>'+two('vzSr','Voz que escucha','<select id="vzSr"></select>')+two('vzRf','Comparar con','<select id="vzRf"></select>')+
+ S('vzt','Medidor de voz',AJ,chk('vzTun','Mostrar','Mostrar el afinador')+'<div id="vzTO"><p class="vzSt" id="vzPs" role="status"></p>'+two('vzSr','Voz que escucha','<select id="vzSr"></select>')+two('vzRf','Comparar con','<select id="vzRf"></select>')+
   two('vzNm','Nombres','<select id="vzNm"><option value="es">Do Re Mi</option><option value="en">C D E</option><option value="off">'+T('Sin nombres')+'</option></select>')+two('vzA4','Afinación de La (Hz)','<input id="vzA4" type="number" min="415" max="466" step="1">')+'</div>'+
-  '<p class="hint">'+T('El afinador dibuja tu voz; no la cambia. Necesita la voz sola: si está mezclada con música puede equivocarse.')+'</p>');
+  '<p class="hint">'+T('Mide tu voz; no la cambia. Necesita la voz sola: si está mezclada con música puede equivocarse.')+'</p>');
  S('vzr','Grabar voz',AJ,'<div class="btns"><button type="button" class="sec" id="vzArm" aria-pressed="false">'+ico('rec','sm')+'<span></span></button></div><p class="hint">'+T('Activa el botón rojo del canal y pulsa Grabar arriba. La letra ya puesta se queda en su sitio.')+'</p>');
  S('vzs','Estilo de la letra',ES,'<div class="vzStG" id="vzStI"></div>'+two('vzF','Fuente','<select id="vzF">'+Object.keys(FONTS).map(k=>'<option value="'+k+'">'+FONTS[k].n+'</option>').join('')+'</select>')+two('vzAc','Color encendido','<input id="vzAc" type="color">')+two('vzFg','Color del texto','<input id="vzFg" type="color">')+
   two('vzBg','Fondo','<select id="vzBg">'+opt([['none','Sin fondo'],['glass','Cristal'],['solid','Sólido']])+'</select>')+chk('vzNx','Línea que sigue','Mostrar')+chk('vzUp','Mayúsculas','Todo en mayúsculas'));
@@ -16403,8 +16411,8 @@ function vzInsBuild(){if(VISX)return true;if(typeof isxBuild==='function'&&!ISX)
  $('#vzArm').onclick=()=>{const c=C();if(c)armTog(c.lane)};
  $('#vzF').onchange=P((p,e)=>{p.f=e.value});$('#vzAc').oninput=P((p,e)=>{p.ac=e.value});$('#vzFg').oninput=P((p,e)=>{p.fg=e.value});$('#vzBg').onchange=P((p,e)=>{p.bg=e.value});$('#vzNx').onchange=P((p,e)=>{p.nx=e.checked});$('#vzUp').onchange=P((p,e)=>{p.up=e.checked});
  return true}
-function vzStat(){const c=selClip(),e=$('#vzPs');if(!e||!c||c.kind!=='l'||!vzO(c).tun)return;const s=vzSrc(c),P=s&&vzPitch(s.media);const tx=!s?T('Graba tu voz o elige un audio para verla en el afinador.'):!P||P.st==='err'?T('No se pudo leer el sonido de ese archivo.'):P.st==='run'?T('Analizando la voz')+' · '+Math.round(P.p*100)+' %':P.st==='none'?T('No se encontró una voz clara en ese audio.'):T('Voz analizada')+': '+asName(s);if(e.textContent!==tx)e.textContent=tx;e.classList.toggle('ok',!!P&&P.st==='ok')}
-function vzInsSync(force){const c=selClip(),on=!!(c&&c.kind==='l');if(!VISX&&!on)return;if(!vzInsBuild())return;['vzl','vzt','vzr','vzs'].forEach(k=>VISX[k].hidden=!on||k==='vzt'&&!VZ_AF);if(!on)return;const p=vzO(c);
+function vzStat(){const c=selClip(),e=$('#vzPs');if(!e||!c||c.kind!=='l'||!vzO(c).tun)return;const s=vzSrc(c),P=s&&vzPitch(s.media);const tx=!s?T('Prueba con tu micrófono, graba tu voz o elige un audio.'):!P||P.st==='err'?T('No se pudo leer el sonido de ese archivo.'):P.st==='run'?T('Analizando la voz')+' · '+Math.round(P.p*100)+' %':P.st==='none'?T('No se encontró una voz clara en ese audio.'):T('Voz analizada')+': '+asName(s);if(e.textContent!==tx)e.textContent=tx;e.classList.toggle('ok',!!P&&P.st==='ok')}
+function vzInsSync(force){const c=selClip(),on=!!(c&&c.kind==='l');if(!VISX&&!on)return;if(!vzInsBuild())return;['vzl','vzt','vzr','vzs'].forEach(k=>VISX[k].hidden=!on||(vzO(c).tv==='ter'?k==='vzl'||k==='vzs':k==='vzt'&&!VZ_AF));if(!on)return;const p=vzO(c);
  const set=(id,v)=>{const e=$('#'+id);if(!e)return;if(e.type==='checkbox')e.checked=!!v;else if(e.value!==String(v))e.value=v};
  set('vzTx',p.tx);$('#vzTx').dataset.c=c.id;const n=p.w.filter(o=>o.t!=null).length,u=T(vzUnN(p));$('#vzLs').textContent=p.w.length?n+' '+T('de')+' '+p.w.length+' '+u+' '+T('sincronizadas'):T('Escribe la letra y luego sincronízala.');$('#vzLs').classList.toggle('ok',n>0&&n===p.w.length);
  $('#vzGoB').querySelector('span').textContent=T(p.w.length&&n===p.w.length?'Volver a sincronizar':'Sincronizar con toques');$('#vzGoB').disabled=!p.w.length;$('#vzGp').hidden=!vzGpFind();$('#vzOfR').hidden=!n;set('vzUn',p.un);
@@ -16508,23 +16516,23 @@ function glUi(){const b=$('#glRec');if(!b)return;const rec=REC.state==='rec'&&!R
 
 /* ── afinador, letra y grabar a la vista en «Voz y letra» ── */
 (function(){const V=$('#libVoz');if(!V||V.querySelector('.vzTiles'))return;const d=document.createElement('div');d.className='tTiles vzTiles';
- [['vzl','text','Letra','Pégala y sincronízala'],['vzs','palette','Estilo','Cómo se ve la letra'],['vzr','rec','Grabar mi voz','En el canal de voz']].forEach(([k,ic,t,s])=>{const b=document.createElement('button');b.type='button';b.className='sec tTile';b.dataset.k=k;b.innerHTML=ico(ic)+'<b></b><small></small>';b.children[1].textContent=t;b.lastChild.textContent=s;b.onclick=()=>vzGoSec(k);d.appendChild(b)});
+ [['vzl','text','Letra','Pégala y sincronízala'],['vzs','palette','Estilo','Cómo se ve la letra'],['vzr','rec','Grabar mi voz','En el canal de voz'],['ter','mic','Medidor','Ejercicios y afinación en vivo']].forEach(([k,ic,t,s])=>{const b=document.createElement('button');b.type='button';b.className='sec tTile';b.dataset.k=k;b.innerHTML=ico(ic)+'<b></b><small></small>';b.children[1].textContent=t;b.lastChild.textContent=s;b.onclick=()=>k==='ter'?vzTerAdd():vzGoSec(k);d.appendChild(b)});
  V.prepend(d);if(LANG==='en')try{i18Walk(d)}catch(e){}})();
 function vzGoSec(k){if(PNM.rec!=='off'||PNM.cap||exporting)return status(T('Espera a que termine la grabación.'),'err');
- let c=selClip();if(!c||c.kind!=='l')c=clips.filter(q=>q.kind==='l').sort((a,b)=>a.start-b.start)[0];
+ let c=selClip();if(!c||c.kind!=='l'||vzO(c).tv==='ter')c=clips.filter(q=>q.kind==='l'&&vzO(q).tv!=='ter').sort((a,b)=>a.start-b.start)[0];
  if(c){select(c.id);if(innerWidth<=1000){$('#left').classList.remove('open');$('#right').classList.add('open')}else pnSet('ins');if(t<c.start||t>=cEnd(c))seek(c.start)}else c=vzAddClip(null);if(!c)return;syncInspector();
  if(k==='vzt'&&!vzO(c).tun)$('#vzTun').click();if(k==='vzr'&&!ARM.has(c.lane))armTog(c.lane);
  const d=VISX&&VISX[k];if(!d)return;if(!d.classList.contains('open')){const h=d.querySelector('.isxH');if(h)h.click()}
  setTimeout(()=>{const e=$(k==='vzl'?'#vzTx':k==='vzt'?'#vzTry':k==='vzs'?'#vzStI button':'#vzArm');d.scrollIntoView({block:'start'});if(e&&(k!=='vzl'||innerWidth>1000))e.focus({preventScroll:true})},60)}
 /* probar el afinador cantando, sin grabar */
 async function vzTry(){if(VZL&&VZL.free)return vzTryStop();const c=selClip();if(!c||c.kind!=='l')return;if(PNM.cap||PNM.rec!=='off'||REC.state!=='off'||exporting)return status(T('Espera a que termine la grabación.'),'err');
- if(playing)pause();ensureAudio();try{await ac.resume()}catch(e){}const md=navigator.mediaDevices;if(!md||!md.getUserMedia)return status(T('Este navegador no deja usar el micrófono.'),'err');
+ if(playing&&vzO(c).tv!=='ter')pause();ensureAudio();try{await ac.resume()}catch(e){}const md=navigator.mediaDevices;if(!md||!md.getUserMedia)return status(T('Este navegador no deja usar el micrófono.'),'err');
  let st=null;const e=chGet(c.lane),raw={echoCancellation:false,noiseSuppression:false,autoGainControl:false};try{let id='';if(e&&e.id){await inScan();const d=inFind(e);id=d?d.deviceId:''}st=await md.getUserMedia({audio:id?{deviceId:{exact:id},...raw}:raw,video:false})}
  catch(x){return status(T('No se pudo abrir el micrófono')+': '+((x&&x.message)||x)+' · '+T('revisa el permiso del navegador'),'err')}
  if(byId(c.id)!==c||PNM.cap||PNM.rec!=='off'){st.getTracks().forEach(k=>k.stop());return}
  vzLiveStop();const s=ac.createMediaStreamSource(st),an=ac.createAnalyser();an.fftSize=4096;s.connect(an);const buf=new Float32Array(4096),x=new Float32Array(VZ_NEED),R=ac.sampleRate/VZ_SR,o={free:true,cid:c.id,st,s,an,pts:[],now:()=>performance.now()};
  o.at=(t,sm)=>{let a=0,b=o.pts.length;while(a<b){const m=(a+b)>>1;if(o.pts[m][0]<t)a=m+1;else b=m}const q=o.pts[a]||o.pts[a-1];if(!q||Math.abs(q[0]-t)>90)return NaN;if(!sm)return q[1];let S=0,n=0;for(let k=a-3;k<=a+3;k++){const z=o.pts[k];if(z&&z[1]===z[1]&&Math.abs(z[1]-q[1])<.9){S+=z[1];n++}}return n?S/n:NaN};o.shift=()=>0;
- o.tm=setInterval(()=>{const k=byId(o.cid);if(!k||!vzO(k).tun||playing||exporting||document.hidden||PNM.rec!=='off'||REC.state!=='off'||sel!==o.cid)return vzTryStop();
+ o.tm=setInterval(()=>{const k=byId(o.cid);if(!k||!vzO(k).tun||playing&&vzO(k).tv!=='ter'||exporting||document.hidden||PNM.rec!=='off'||REC.state!=='off'||sel!==o.cid)return vzTryStop();
   an.getFloatTimeDomainData(buf);const q0=buf.length-VZ_NEED*R-R-1;if(q0<0)return;for(let i=0;i<VZ_NEED;i++){const a=q0+i*R;let v=0,n=0;for(let j=Math.floor(a);j<a+R;j++){v+=buf[j];n++}x[i]=v/n}o.pts.push([performance.now(),vzYin(x,0)]);if(o.pts.length>400)o.pts.splice(0,150);RS.d=1},33);
  VZL=o;if(t<c.start||t>=cEnd(c))seek(c.start);vzTryUi()}
 function vzTryStop(){if(VZL&&VZL.free)vzLiveStop();vzTryUi()}
@@ -16625,5 +16633,114 @@ function vzDrawNew(x,p,R,s,u,S){const w=p.w,q=S.L[S.i],st=p.st,ac=vzAc(p),fg=vzH
 /* las miniaturas se mueven al pasar el cursor o al enfocarlas */
 function vzStyHov(b,k){let id=0,t0=0;const cv=b.firstChild,C=()=>{const s=selClip();return s&&s.kind==='l'?s:null},go=n=>{if(!b.isConnected||!b.offsetParent)return off();vzStyDraw(cv,k,C(),((n-t0)*1)%3400);id=requestAnimationFrame(go)},on=()=>{if(id||matchMedia('(prefers-reduced-motion:reduce)').matches)return;t0=performance.now();id=requestAnimationFrame(go)},off=()=>{if(!id)return;cancelAnimationFrame(id);id=0;vzStyDraw(cv,k,C())};
  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')on()});b.addEventListener('pointerleave',off);b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))on()});b.addEventListener('blur',off)}
+
+
+/* ═══ v129 · carcasas del piano al mismo tamaño y termómetro de voz ═══ */
+try{Object.assign(I18N_EN,{'Medidor':'Meter','Medidor de voz':'Voice meter','Ejercicios y afinación en vivo':'Exercises and live pitch','Prueba con tu micrófono, graba tu voz o elige un audio.':'Try it with your microphone, record your voice or choose an audio.',
+ 'Mide tu voz; no la cambia. Necesita la voz sola: si está mezclada con música puede equivocarse.':'It measures your voice; it does not change it. It needs the voice alone: if it is mixed with music it can be wrong.',
+ 'Regla':'Ruler','Arco':'Arc','Trazo':'Trace','Diseño':'Design','Canta':'Sing','Tu rango':'Your range','Automático':'Automatic','Bajo (Mi2 a Mi4)':'Bass (E2 to E4)','Tenor (Do3 a Do5)':'Tenor (C3 to C5)','Contralto (Fa3 a Fa5)':'Alto (F3 to F5)','Soprano (Do4 a Do6)':'Soprano (C4 to C6)',
+ 'Ejercicios vocales':'Vocal exercises','Ejercicio':'Exercise','Escala de 5 notas':'5-note scale','Arpegio':'Arpeggio','Escala mayor':'Major scale','Salto de octava':'Octave leap','Notas largas':'Long notes','Empieza en':'Starts on','Tempo (BPM)':'Tempo (BPM)','Repetir subiendo medio tono':'Repeat, up a semitone','veces':'times','Solo una vez':'Just once','Repeticiones':'Repeats',
+ 'Crear ejercicio':'Create exercise','Cambiar ejercicio':'Change exercise','Escuchar y cantar':'Listen and sing','El piano toca la guía y el medidor marca la nota que sigue. Usa audífonos para que el micrófono solo oiga tu voz.':'The piano plays the guide and the meter marks the note to sing. Use headphones so the microphone only hears your voice.',
+ 'Ejercicio listo':'Exercise ready','pulsa «Escuchar y cantar»':'press “Listen and sing”','Medidor agregado en':'Meter added on','pruébalo con tu micrófono':'try it with your microphone'});I18.cache.clear();I18.rx=null}catch(e){}
+
+/* ── carcasa alrededor de las teclas: las teclas miden lo mismo que con un skin sin carcasa ── */
+var PNBX=new WeakMap();
+function pnCsFit(c,p,inX,inW,hk,lo,hi,r,off,pad,W,H){const id=p.skd&&p.skd.cs;if(!id||!PN_CS[id]||inW<60||hk<24){PNBX.delete(c);return null}
+ /* medida exterior de la carcasa para que su hueco sea el del teclado */
+ let cw=inW,ch=hk/.722;for(let i=0;i<4;i++){const g=pnCsGeo(id,Math.round(cw),Math.round(ch));cw+=inW-g.kw;ch+=hk-g.kh}cw=Math.round(cw);ch=Math.round(ch);
+ const g=pnCsGeo(id,cw,ch),top=g.ky,bot=ch-g.ky-g.kh,ex=top+bot,m=pad*.45;let y0=r.y+off-ex,dy=-ex;if(y0<0){const d=Math.min(-y0,ex);dy+=d;y0+=d}
+ const X=Math.min(r.x,inX-g.kx-m),w=Math.max(r.x+r.w,inX+inW+g.kx+m)-X,o={id,cw,ch,top,dy,x:X,y:y0,w,h:r.h-off+ex};
+ /* lo que sobresale del recuadro guardado, para el marco de selección */
+ const yt=Math.min(r.y,y0);PNBX.set(c,{l:(r.x-X)/W,t:(r.y-yt)/H,r:(X+w-r.x-r.w)/W,b:(Math.max(r.y+r.h,y0+o.h)-r.y-r.h)/H});return o}
+function pnBox(c,W,H){const r=tabPx(c,W,H),b=PNBX.get(c);if(!b||!(c.pn&&c.pn.skd&&c.pn.skd.cs))return r;return{x:r.x-b.l*W,y:r.y-b.t*H,w:r.w+(b.l+b.r)*W,h:r.h+(b.t+b.b)*H}}
+function pnUnbox(c){const b=PNBX.get(c),r=c.rect;if(!b||!(c.pn&&c.pn.skd&&c.pn.skd.cs))return;c.rect={x:r.x+b.l,y:r.y+b.t,w:Math.max(.1,r.w-b.l-b.r),h:Math.max(.06,r.h-b.t-b.b)}}
+
+/* ── termómetro de voz: un clip de voz con tv:'ter' ── */
+const VZ_RG={auto:null,bajo:[40,64],tenor:[48,72],alto:[53,77],sop:[60,84]};
+const VZ_EJ={e5:{n:'Escala de 5 notas',p:[0,2,4,5,7,5,4,2,0]},arp:{n:'Arpegio',p:[0,4,7,12,7,4,0]},may:{n:'Escala mayor',p:[0,2,4,5,7,9,11,12,11,9,7,5,4,2,0]},oct:{n:'Salto de octava',p:[0,12,0],l:2},lar:{n:'Notas largas',p:[0],l:4}};
+function vzTerAdd(){if(PNM.rec!=='off'||PNM.cap||exporting)return status(T('Espera a que termine la grabación.'),'err');let c=clips.find(q=>q.kind==='l'&&vzO(q).tv==='ter');
+ if(c){select(c.id);if(innerWidth<=1000){$('#left').classList.remove('open');$('#right').classList.add('open')}else pnSet('ins');if(t<c.start||t>=cEnd(c))seek(c.start)}
+ else{c=vzAddClip(null);if(!c)return;Object.assign(vzO(c),{tun:true,tv:'ter',rg:'auto'});c.rect={...VZ_TR[FMT][VZ_TS0]};renderTL();status(T('Medidor agregado en')+' '+laneName(c.lane)+' · '+T('pruébalo con tu micrófono'),'ok')}
+ syncInspector();RS.d=1;setTimeout(()=>{const d=VISX&&VISX.vzt;if(d&&!d.classList.contains('open'))d.querySelector('.isxH').click();if(d)d.scrollIntoView({block:'start'});const e=$('#vzTry');if(e)e.focus({preventScroll:true})},60);return c}
+/* notas de la guía: del ejercicio (sin los acordes de entrada) o de la referencia elegida */
+function vzTerRef(c){const p=vzO(c),r=p.ref&&byId(p.ref);if(!r)return null;if(r.kind==='p'&&r.vj){const sp=SP(r),G={};(r.ev||[]).forEach(e=>{G[e.t]=(G[e.t]||0)+1});return(r.ev||[]).filter(e=>G[e.t]===1&&e.t>=r.in&&e.t<r.in+r.dur*sp).sort((a,b)=>a.t-b.t).map(e=>({a:r.start+(e.t-r.in)/sp,b:r.start+(e.t+e.d-r.in)/sp,m:e.n}))}return vzRef(c)}
+/* escala visible: el rango elegido, el del ejercicio, el de la voz analizada o el que se va cantando */
+function vzTerRg(c,p,ref,live,P,off){const f=VZ_RG[p.rg];if(f)return f;let a=1e9,b=-1e9;if(ref)ref.forEach(n=>{a=Math.min(a,n.m);b=Math.max(b,n.m)});
+ else if(live){let n0=0;const L=live;if(!L.rg)L.rg=[1e9,-1e9,0];for(let i=L.rg[2];i<L.pts.length;i++){const q=L.pts,z=q[i][1];if(i>1&&z===z&&Math.abs(z-q[i-1][1])<.8&&Math.abs(z-q[i-2][1])<.8){L.rg[0]=Math.min(L.rg[0],z-off);L.rg[1]=Math.max(L.rg[1],z-off)}}L.rg[2]=L.pts.length;a=L.rg[0];b=L.rg[1]}
+ else if(P&&P.st==='ok'){vzNotes(P,p.a4).forEach(n=>{a=Math.min(a,n.m);b=Math.max(b,n.m)})}
+ if(a>b){a=57;b=69}a=Math.floor(a)-2;b=Math.ceil(b)+2;while(b-a<16){b++;if(b-a<16)a--}return[a,b]}
+/* diseños del medidor: regla vertical, arco de cents y trazo. Un solo acento de color; lo demás, blanco sobre un fondo tenue */
+const VZ_TS=[['regla','Regla'],['trazo','Trazo'],['arco','Arco']],VZ_TS0='regla',VZ_TR={v:{regla:{x:.055,y:.5,w:.89,h:.072},arco:{x:.055,y:.17,w:.44,h:.235},trazo:{x:.055,y:.17,w:.775,h:.2}},h:{regla:{x:.2,y:.08,w:.6,h:.12},arco:{x:.04,y:.1,w:.26,h:.44},trazo:{x:.14,y:.08,w:.72,h:.3}}};
+const vzTs=p=>VZ_TS.some(q=>q[0]===p.ts)?p.ts:VZ_TS0;
+function vzTsSet(c,k){const p=vzO(c),o=VZ_TR[FMT][vzTs(p)],r=c.rect,same=o&&['x','y','w','h'].every(z=>Math.abs(o[z]-r[z])<.002);p.ts=k;if(same)c.rect={...VZ_TR[FMT][k]};else{const n=VZ_TR[FMT][k];c.rect={...n,x:clamp(r.x,0,1-n.w),y:clamp(r.y,0,1-n.h)}};RS.d=1}
+function vzDrawTer(x,c,p,R,tm,u){const es=p.nm!=='en',off=12*Math.log2(p.a4/440),live=vzLiveFor(c),free=live&&live.free,src=live?null:vzSrc(c),P=src?vzPitch(src.media):null,ok=!!(live||P&&P.st==='ok'),vt=free?live.now():tm,ac=vzAc(p),ref=vzTerRef(c),ts=vzTs(p);
+ let at=()=>NaN,sa=at;if(live){at=k=>live.at(k)-off;sa=k=>live.at(k,1)-off}
+ else if(ok){const g=(A,k)=>{if(k<src.start||k>=cEnd(src))return NaN;const i=Math.round(srcT(src,k)/10);return i>=0&&i<P.n?A[i]-off:NaN};at=k=>g(P.m,k);sa=k=>g(P.sm,k)}
+ let[lo,hi]=vzTerRg(c,p,ref,live,P,off);if(live){/* el rango automático crece suave */const q=live.vr||(live.vr=[lo,hi]);q[0]+=(lo-q[0])*.12;q[1]+=(hi-q[1])*.12;lo=q[0];hi=q[1]}
+ const s0=sa(vt),on=s0===s0,v=on?s0+(at(vt)-s0)*.3:NaN,n=ref?ref[vzFind(ref,tm)]:null,tg=n&&n.a<=tm&&n.b>tm?n:null,nx=ref&&!tg?ref.find(q=>q.a>tm&&q.a-tm<1600):null,T0=tg||nx,near=on?Math.round(s0):null,base=tg?tg.m:near,d=on?s0-base:NaN,good=on&&Math.abs(d)<=.25;
+ /* cuánto lleva afinada (hasta 1 s): el acento entra suave */
+ let hold=0;if(good)for(let k=0;k<=360;k+=30){const z=sa(vt-k);if(z!==z||Math.abs(z-base)>.25)break;hold=k/360}
+ const W=a=>'rgba(255,255,255,'+a+')',free0=p.bgm==='none',ink=good?ac:'#ffffff',oct=m=>Math.floor(m/12)-1,F=(w,s)=>{x.font=w+' '+s+'px '+PN_FONT};
+ x.save();x.textBaseline='alphabetic';if(!free0){rr(x,R.x,R.y,R.w,R.h,Math.min(14*u,Math.min(R.w,R.h)*.1));x.fillStyle='rgba(12,13,16,.72)';x.fill();x.clip()}else{x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=6*u}x.lineCap='round';x.lineJoin='round';
+ /* nombre de la nota con la octava pequeña */
+ const name=(m,X,Y,s,al,w=500)=>{const a=vzNN(m,es),b=String(oct(m));F(w,s);const wa=x.measureText(a).width;F(500,s*.42);const wb=x.measureText(b).width,X0=al==='center'?X-wa/2:al==='right'?X-wa-wb-s*.06:X;x.textAlign='left';F(w,s);x.fillText(a,X0,Y);F(500,s*.42);const f=x.fillStyle;x.globalAlpha*=.6;x.fillText(b,X0+wa+s*.06,Y);x.globalAlpha/=.6;x.fillStyle=f};
+ const cts=on?(Math.abs(d)>1.5?(d>0?'+':'−')+Math.abs(d).toFixed(1)+' st':(Math.round(d*100)>0?'+':Math.round(d*100)<0?'−':'')+Math.abs(Math.round(d*100))+' cents'):'',msg=on?'':exporting?'':P&&P.st==='run'?T('Analizando la voz')+' · '+Math.round(P.p*100)+' %':T('Canta');
+ const nat=m=>PN_WH.includes(((m%12)+12)%12),hair=(X1,Y1,X2,Y2,a,w)=>{x.strokeStyle=typeof a==='string'?a:W(a);x.lineWidth=w||Math.max(1,.9*u);x.beginPath();x.moveTo(X1,Y1);x.lineTo(X2,Y2);x.stroke()},dot=(X,Y,r)=>{x.save();if(good){x.shadowColor=ac;x.shadowBlur=12*u*hold}x.fillStyle=ink;x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.restore()};
+ /* rastro de la voz: blanco, y en el acento donde estuvo afinada */
+ const trail=(X,Y,ms,fade)=>{let pv=null;const st=ms>1500?20:15;for(let k=ms;k>=0;k-=st){const q=vt-k,z=at(q);if(z!==z||pv&&Math.abs(z-pv.z)>3){pv=null;if(z!==z)continue}const X1=X(k),Y1=Y(z);if(pv){const zz=sa(q),rq=ref?ref[vzFind(ref,tm-k)]:null,b=rq&&rq.a<=tm-k?rq.m:Math.round(zz),g=Math.abs(zz-b)<=.25;x.strokeStyle=g?ac:'#ffffff';x.globalAlpha=(fade?1-k/ms:1-.45*k/ms)*(g?1:.6);x.lineWidth=(ms>1500?2.4:1.8)*u;x.beginPath();x.moveTo(pv.X,pv.Y);x.lineTo(X1,Y1);x.stroke()}pv={X:X1,Y:Y1,z}}x.globalAlpha=1};
+ if(ts==='arco'){const cx=R.x+R.w/2,ra=Math.min(R.w*.42,R.h*.56),cy=R.y+R.h*.1+ra,A=k=>-Math.PI/2+k*Math.PI*.42*2,pt=(k,r)=>[cx+Math.cos(A(k))*r,cy+Math.sin(A(k))*r];
+  x.strokeStyle=W(.22);x.lineWidth=Math.max(1,u);x.beginPath();x.arc(cx,cy,ra,A(-.5),A(.5));x.stroke();for(let i=-5;i<=5;i++){const k=i/10,big=i===0,[a,b]=pt(k,ra),[e,f]=pt(k,ra-(big?11:i%5===0?8:5)*u);hair(a,b,e,f,big?.95:.4,(big?1.6:1)*u)}
+  /* zona afinada */x.strokeStyle=good?ac:W(.55);x.lineWidth=2.4*u;x.beginPath();x.arc(cx,cy,ra,A(-.25/1),A(.25/1));x.globalAlpha=good?.45+.55*hold:.35;x.stroke();x.globalAlpha=1;
+  if(on){const k=clamp(d,-.5,.5),[a,b]=pt(k,ra);dot(a,b,4.6*u)}
+  const s=ra*.62,by=cy+s*.18;x.fillStyle=on?ink:W(.45);if(on)name(base,cx,by,s,'center');else if(T0)name(T0.m,cx,by,s,'center');else{F(500,s*.42);x.textAlign='center';x.fillText(msg,cx,by-s*.12)}
+  x.textAlign='center';F(500,Math.max(9*u,ra*.15));x.fillStyle=W(.7);x.fillText(on?cts:T0?msg:'',cx,by+s*.42);
+  if(ref){const L=ref.filter(q=>q.b>tm).slice(0,5),w=Math.min(R.w*.86/5,34*u),y=R.y+R.h-Math.max(9*u,R.h*.07);L.forEach((q,i)=>{const X=cx+(i-(L.length-1)/2)*w,now=q===tg;F(now?700:500,11.5*u);x.textAlign='center';x.fillStyle=now?'#fff':W(.42);x.fillText(vzNN(q.m,es),X,y);if(now){const k=(tm-q.a)/(q.b-q.a);hair(X-w*.3,y+4.5*u,X+w*.3,y+4.5*u,.2,1.4*u);hair(X-w*.3,y+4.5*u,X-w*.3+w*.6*k,y+4.5*u,'#ffffff',1.4*u)}})}}
+ else if(ts==='trazo'){const pad=14*u,hd=Math.min(38*u,R.h*.26),x0=R.x+pad,x1=R.x+R.w-pad,y0=R.y+hd+pad*.7,y1=R.y+R.h-pad*.9,nowX=x0+(x1-x0)*.56,pps=(x1-x0)/5200,Y=m=>y1-(m-lo)/(hi-lo)*(y1-y0),X=k=>nowX+k*pps;
+  for(let m=Math.ceil(lo);m<=hi;m++)if(((m%12)+12)%12===0){hair(x0+20*u,Y(m),x1,Y(m),.1);x.fillStyle=W(.4);F(500,9*u);x.textAlign='left';x.fillText(vzNN(m,es)+oct(m),x0,Y(m)+3*u)}
+  if(ref){x.save();x.beginPath();x.rect(x0+20*u,R.y,x1-x0-20*u,R.h);x.clip();ref.forEach(q=>{const a=X(q.a-tm),b=X(q.b-tm);if(b<x0||a>x1)return;const now=q===tg;hair(a+2*u,Y(q.m),b-3*u,Y(q.m),now?.95:q.b<=tm?.22:.42,(now?3.4:2.4)*u);if(q.b>tm&&p.nm!=='off'){x.fillStyle=W(now?.95:.45);F(now?600:500,9.5*u);x.textAlign='left';x.fillText(vzNN(q.m,es),a+2*u,Y(q.m)-6*u)}});x.restore()}
+  x.save();x.beginPath();x.rect(x0+20*u,R.y,x1-x0,R.h);x.clip();trail(k=>X(-k),Y,2900,false);x.restore();hair(nowX,y0-4*u,nowX,y1+2*u,.16);if(on)dot(nowX,Y(v),4.2*u);
+  const by=R.y+pad*.55+hd*.72;x.fillStyle=on?ink:W(.45);if(on){name(base,x0,by,hd*.82,'left');x.textAlign='right';F(500,hd*.36);x.fillStyle=W(.7);x.fillText(cts,x1,by)}else{F(500,hd*.46);x.textAlign='left';x.fillText(msg,x0,by-hd*.08)}}
+ else if(R.w>R.h*1.6){/* regla horizontal y delgada: a la izquierda la nota y el desvío; las notas graves a la izquierda, las agudas a la derecha */
+  const pad=Math.max(8*u,R.h*.17),lw=Math.min(R.w*.21,Math.max(R.h*1.25,62*u)),x0=R.x+pad+lw+pad*.6,x1=R.x+R.w-pad*1.1,X=m=>x0+(clamp(m,lo-.4,hi+.4)-lo)/(hi-lo)*(x1-x0),sp=(x1-x0)/(hi-lo),fs=clamp(Math.min(R.h*.17,sp*.78),7.5*u,13*u),yb=R.y+R.h*.62,k0=R.h/70;
+  hair(x0-sp*.3,yb,x1+sp*.3,yb,.16);let lx=-1e9;
+  for(let m=Math.ceil(lo);m<=Math.floor(hi);m++){const q=X(m),C=((m%12)+12)%12===0,N=nat(m),k=on?Math.max(0,1-Math.abs(m-s0)/2.2):0,l=(C?13:N?9:5)*k0;hair(q,yb,q,yb-l,Math.min(1,(C?.75:N?.4:.2)+k*.5));
+   if(N&&p.nm!=='off'){x.fillStyle=W(Math.min(1,(C?.85:.42)+k*.55));F(C?600:500,fs);const s=vzNN(m,es)+(C?oct(m):''),w=x.measureText(s).width;if(q-w/2>lx+1.5*u){x.textAlign='center';x.fillText(s,q,yb+fs*1.35);lx=q+w/2}}}
+  if(T0){const q=X(T0.m),w=Math.max(4*u,sp*.25),a=tg?.95:.4,yt=yb-20*k0;x.strokeStyle=W(a);x.lineWidth=1.2*u;rr(x,q-w,yt,w*2,yb-yt,2*u);x.stroke();if(tg){const k=clamp((tm-tg.a)/(tg.b-tg.a),0,1);x.save();rr(x,q-w,yt,w*2,yb-yt,2*u);x.clip();x.fillStyle=W(.26);x.fillRect(q-w,yb-(yb-yt)*k,w*2,(yb-yt)*k);x.restore()}}
+  if(on){const q=X(v);hair(q,yb+1.5*k0,q,yb-25*k0,ink,1.8*u);dot(q,yb-27*k0,3.4*u)}
+  hair(R.x+pad+lw,R.y+R.h*.24,R.x+pad+lw,R.y+R.h*.76,.14);const cx=R.x+pad*.7+lw/2,s=Math.min(R.h*.46,lw*.46);x.fillStyle=on?ink:W(.45);if(on){name(base,cx,R.y+R.h*.55,s,'center');F(500,Math.max(7.5*u,R.h*.155));x.textAlign='center';x.fillStyle=W(.68);x.fillText(cts,cx,R.y+R.h*.8)}else{const f=pnFit(x,msg,lw*.9,s*.6,500);x.textAlign='center';x.fillText(f,cx,R.y+R.h*.57)}}
+ else{const pad=Math.max(9*u,R.w*.085),hd=Math.min(R.h*.23,R.w*.62),rx=R.x+R.w*.55,y0=R.y+hd+pad*1.1,y1=R.y+R.h-pad*1.3,Y=m=>y1-(clamp(m,lo-.4,hi+.4)-lo)/(hi-lo)*(y1-y0),sp=(y1-y0)/(hi-lo),fs=clamp(sp*1.15,8.5*u,12*u);
+  /* regla: las marcas cercanas a la voz se aclaran */
+  let ly=1e9;for(let m=Math.ceil(lo);m<=Math.floor(hi);m++){const y=Y(m),C=((m%12)+12)%12===0,N=nat(m),k=on?Math.max(0,1-Math.abs(m-s0)/2.2):0,l=(C?13:N?9:5)*u;hair(rx,y,rx+l,y,Math.min(1,(C?.7:N?.38:.18)+k*.5));if(N&&p.nm!=='off'&&(C||ly-y>=fs*1.12&&!(((m%12)+12)%12===11&&sp<fs*1.05))){x.fillStyle=W(Math.min(1,(C?.8:.36)+k*.6));F(C?600:500,fs);x.textAlign='left';x.fillText(vzNN(m,es)+(C?oct(m):''),rx+18*u,y+fs*.35);ly=y}}
+  if(T0){const y=Y(T0.m),h=Math.max(3.5*u,sp*.25),a=tg?.95:.4,X1=rx-10*u,X2=rx+4*u;x.strokeStyle=W(a);x.lineWidth=1.3*u;rr(x,X1,y-h,X2-X1,h*2,2*u);x.stroke();if(tg){const k=clamp((tm-tg.a)/(tg.b-tg.a),0,1);x.fillStyle=W(.28);x.save();rr(x,X1,y-h,X2-X1,h*2,2*u);x.clip();x.fillRect(X1,y-h,(X2-X1)*k,h*2);x.restore()}if(p.nm!=='off'){x.fillStyle=W(tg?.95:.5);F(600,fs*1.08);x.textAlign='right';x.fillText(vzNN(T0.m,es)+oct(T0.m),R.x+pad+x.measureText('Sol4').width,y+(on&&Math.abs(Y(v)-y)<fs?-fs*.75:fs*.36))}}
+  trail(k=>rx-11*u-(rx-11*u-R.x-pad)*k/900,Y,900,true);
+  if(on){const y=Y(v);hair(rx-11*u,y,rx+13*u,y,ink,1.8*u);dot(rx-11*u,y,3.8*u)}
+  /* lectura: nota, y desvío en una línea de ±50 cents */
+  const cx=R.x+R.w/2,s=hd*.56,by=R.y+pad*.7+s*.8;x.fillStyle=on?ink:W(.45);if(on)name(base,cx,by,s,'center');else{F(500,s*.46);x.textAlign='center';x.fillText(msg,cx,by-s*.15)}
+  const w=(R.w-pad*2)*.36,yy=by+s*.36;hair(cx-w,yy,cx+w,yy,.2);hair(cx,yy-3*u,cx,yy+3*u,.7);if(on){dot(cx+w*clamp(d*2,-1,1),yy,2.8*u);F(500,Math.max(8.5*u,s*.27));x.textAlign='center';x.fillStyle=W(.65);x.fillText(cts,cx,yy+s*.42)}}
+ x.restore()}
+
+/* ── ejercicios: un clip de piano con la guía, enlazado al termómetro ── */
+function vzEjEv(o){const e=VZ_EJ[o.k]||VZ_EJ.e5,bt=60000/o.bpm,ev=[],l=(e.l||1)*bt;let q=0;for(let r=0;r<o.rep;r++){const n=o.n+r;
+  /* acorde de entrada, un tiempo de aire y la frase */
+  [0,4,7].forEach(k=>ev.push({n:n+k,v:62,t:Math.round(q),d:Math.round(bt*1.4),r:0}));q+=bt*2;
+  e.p.forEach((k,i)=>{const L=i===e.p.length-1&&e.p.length>3?l*2:l;ev.push({n:n+k,v:84,t:Math.round(q),d:Math.round(L*.96),r:0});q+=L});q+=bt}return{ev,dur:Math.round(q)}}
+function vzEjMake(c,o){const p=vzO(c);p.ej={...o};const g=vzEjEv(o);let r=p.ref&&byId(p.ref);if(!r||r.kind!=='p'||!r.vj){const st=c.start;r={id:nid++,kind:'p',start:st,in:0,dur:g.dur,lane:0,rect:defRect('p'),vol:.9,mute:false,ev:[],pn:{...PN_DEF,nm:p.nm==='off'?'off':p.nm==='en'?'en':'es'},vj:1};r.lane=freeLane('p',st,g.dur);if(r.lane==null){const nl=addLane('p',true);if(nl==null)return status(T('Ya hay demasiados canales (máximo 24 adicionales).'),'err');r.lane=nl}clips.push(r);if(typeof ARMOFF!=='undefined')ARMOFF.add(r.lane)}
+ r.ev=g.ev;r.in=0;r.dur=g.dur;p.ref=r.id;if(c.media==null)c.dur=Math.max(g.dur+500,cEnd(r)-c.start);pnSamples();renderTL();syncInspector();RS.d=1;status(T('Ejercicio listo')+' · '+T('pulsa «Escuchar y cantar»'),'ok');return r}
+var _vzInsBuild129=vzInsBuild;vzInsBuild=function(){const r=_vzInsBuild129.apply(this,arguments);if(r&&!$('#vzEx')){const a=$('#vzTry').closest('.btns').parentNode,d=document.createElement('div'),row=(id,l,h)=>'<div class="row two"><label for="'+id+'">'+T(l)+'</label>'+h+'</div>';d.id='vzEx';let nn='';for(let m=40;m<=72;m++)nn+='<option value="'+m+'"></option>';
+  d.innerHTML='<h5>'+T('Ejercicios vocales')+'</h5>'+row('vzEk','Ejercicio','<select id="vzEk">'+Object.keys(VZ_EJ).map(k=>'<option value="'+k+'">'+T(VZ_EJ[k].n)+'</option>').join('')+'</select>')+row('vzEn','Empieza en','<select id="vzEn">'+nn+'</select>')+row('vzEb','Tempo (BPM)','<input id="vzEb" type="number" min="40" max="180" step="5">')+row('vzEr','Repetir subiendo medio tono','<select id="vzEr">'+[1,3,5,8,12].map(n=>'<option value="'+n+'">'+n+' '+T('veces')+'</option>').join('')+'</select>')+
+   '<div class="btns"><button type="button" class="sec" id="vzEc"><span></span></button><button type="button" id="vzEp">'+ico('play','sm')+'<span></span></button></div><p class="hint">'+T('El piano toca la guía y el medidor marca la nota que sigue. Usa audífonos para que el micrófono solo oiga tu voz.')+'</p>';a.after(d);
+  const rg=document.createElement('div');rg.innerHTML=row('vzTs','Diseño','<select id="vzTs">'+VZ_TS.map(([k,n])=>'<option value="'+k+'">'+T(n)+'</option>').join('')+'</select>')+row('vzBm','Fondo','<select id="vzBm"><option value="glass">'+T('Cristal')+'</option><option value="none">'+T('Sin fondo')+'</option></select>')+row('vzRg','Tu rango','<select id="vzRg">'+[['auto','Automático'],['bajo','Bajo (Mi2 a Mi4)'],['tenor','Tenor (Do3 a Do5)'],['alto','Contralto (Fa3 a Fa5)'],['sop','Soprano (Do4 a Do6)']].map(([k,n])=>'<option value="'+k+'">'+T(n)+'</option>').join('')+'</select>');d.after(rg);
+  const C=()=>{const c=selClip();return c&&c.kind==='l'?c:null},O=()=>({k:$('#vzEk').value,n:+$('#vzEn').value,bpm:clamp(Math.round(+$('#vzEb').value)||90,40,180),rep:+$('#vzEr').value});
+  $('#vzRg').onchange=e=>{const c=C();if(c){vzO(c).rg=e.target.value;RS.d=1}};$('#vzTs').onchange=e=>{const c=C();if(c)vzTsSet(c,e.target.value)};$('#vzBm').onchange=e=>{const c=C();if(c){vzO(c).bgm=e.target.value;RS.d=1}};$('#vzEc').onclick=()=>{const c=C();if(!c)return;if(playing)pause();vzEjMake(c,O())};
+  ['vzEk','vzEn','vzEb','vzEr'].forEach(i=>$('#'+i).onchange=()=>{const c=C();if(!c)return;if(vzTerEj(c)){if(playing)pause();vzEjMake(c,O())}else vzO(c).ej=O()});
+  $('#vzEp').onclick=async()=>{const c=C();if(!c)return;if(playing){pause();vzTryStop();return}if(!vzTerEj(c))vzEjMake(c,O());const r=vzTerEj(c);if(!r)return;if(!(VZL&&VZL.free))await vzTry();select(c.id);seek(r.start);play();vzTerUi()}}return r};
+const vzTerEj=c=>{const r=c&&vzO(c).ref&&byId(vzO(c).ref);return r&&r.kind==='p'&&r.vj?r:null};
+function vzTerUi(){const c=selClip();if(!c||c.kind!=='l'||!$('#vzEx'))return;const p=vzO(c),ter=p.tv==='ter';$('#vzEx').hidden=!ter;['vzRg','vzTs','vzBm'].forEach(i=>$('#'+i).closest('.row').hidden=!ter);$('#vzTO').classList.toggle('ter',ter);$('#vzTun').closest('.row').hidden=ter;if(!ter)return;
+ const o={k:'e5',n:48,bpm:90,rep:5,...p.ej},s=(i,v)=>{const e=$('#'+i);if(document.activeElement!==e&&e.value!==String(v))e.value=v},es=p.nm!=='en';[...$('#vzEn').options].forEach(q=>{const m=+q.value,x=vzNN(m,es)+(Math.floor(m/12)-1);if(q.textContent!==x)q.textContent=x});
+ [...$('#vzEr').options].forEach(q=>{const x=T(q.value==='1'?'Solo una vez':'veces'),y=q.value==='1'?x:q.value+' '+x;if(q.textContent!==y)q.textContent=y});s('vzEk',o.k);s('vzEn',o.n);s('vzEb',o.bpm);s('vzEr',o.rep);s('vzRg',p.rg||'auto');s('vzTs',vzTs(p));s('vzBm',p.bgm||'glass');$('#vzEc').querySelector('span').textContent=T(vzTerEj(c)?'Cambiar ejercicio':'Crear ejercicio');$('#vzEc').hidden=!!vzTerEj(c);const b=$('#vzEp');b.querySelector('span').textContent=T(playing?'Detener':'Escuchar y cantar');b.querySelector('use').setAttribute('href',playing?'#i-stop':'#i-play')}
+var _vzInsSync129=vzInsSync;vzInsSync=function(){const r=_vzInsSync129.apply(this,arguments);try{vzTerUi()}catch(e){console.warn('voz',e)}return r};
+setInterval(()=>{if(vzTerUi.p!==playing){vzTerUi.p=playing;try{vzTerUi()}catch(e){}}},150);
+/* ── el botón de grabar del previsualizador es de cámara: ícono de cámara de video ── */
+(function(){const b=$('#recBtn');if(!b)return;const u=b.querySelector('use');if(u)u.setAttribute('href','#i-cam');try{Object.assign(I18N_EN,{'Grabar con cámara':'Record with camera'});I18.cache.clear();I18.rx=null}catch(e){}b.title='Grabar con cámara';b.setAttribute('aria-label','Grabar con cámara');if(LANG==='en')try{i18Walk(b)}catch(e){b.title=T('Grabar con cámara');b.setAttribute('aria-label',T('Grabar con cámara'))}})();
 
 </script></body></html>
