@@ -1,14 +1,8 @@
-# Creator · Música para Todos
+# creator.musicaparatodos.app (dirección anterior)
 
-Editor web para crear videos verticales (9:16) y horizontales (16:9) para músicos: importa tablaturas Guitar Pro, partituras, acordes y video, y todo avanza sincronizado.
+Riser se mudó a https://riser.musicaparatodos.app (repositorio privado `riser`, publicado en Cloudflare).
 
-Sitio: https://creator.musicaparatodos.app
+Esta dirección solo redirige, conservando ruta, parámetros y `#cam=…` de los QR viejos (`/c/CÓDIGO`, `/cam/`).
+Se quedan aquí, sin redirigir, `.well-known/assetlinks.json` y `app/creator-camara.apk`, para que la app Android ya instalada siga verificando y abriendo los enlaces de creator.
 
-- `index.html`: la app completa en un solo archivo (versión v130). Funciona sin servidor; solo la función «Celular» (usar la cámara del celular por QR) se conecta a servidores públicos de enlace (0.peerjs.com y los brókeres MQTT broker.emqx.io / broker.hivemq.com) para presentar los dos equipos.
-- `CNAME`: dominio propio para GitHub Pages.
-
-Para publicar una versión nueva, reemplaza `index.html` por el nuevo `riff_studio_vNN.html` y sube el cambio.
-- `cam/index.html`: destino del QR. Con la app Android «Riser Cámara» instalada, Android abre la app; Android sin la app va a `cam/instalar.html` (pasos para instalarla) y el iPhone a la página del celular en modo «enviar videos de la galería».
-- `cam/instalar.html`: cómo descargar e instalar la app (incluye «Instalar apps desconocidas») y botón «Abrir la app».
-- `app/creator-camara.apk`: la app Android «Riser Cámara» 1.4 (cámara nativa; la persona pulsa Grabar en la app).
-- `.well-known/assetlinks.json`: verifica que la app puede abrir los enlaces `/cam/` del sitio.
+Para deshacer: `git revert` del commit «Redirigir creator a riser».
